@@ -54,11 +54,9 @@ V2_ORDER = ["NeuMF-F", "LateFusion-F", "GMF-F", "MLP-F", "NeuMF", "GMF", "MLP", 
             "ItemKNN", "MostPopular-Recent", "Content", "MostPopular"]
 HYBRID = "Hybrid-CBCF"
 BPR_CHECKPOINT = "bpr.npz"
-ARTICLES_PATH = PROJECT_ROOT / "data" / "raw" / "hm" / "articles.csv"
-CUSTOMERS_PATH = PROJECT_ROOT / "data" / "raw" / "hm" / "customers.csv"
+ARTICLES_PATH = PROJECT_ROOT / "data" / "processed" / "hm" / "articles.csv.gz"
+CUSTOMERS_PATH = PROJECT_ROOT / CONFIGS["hm"]["features"]["customers"]
 DEMO_K = (10, 15, 20)
-ARTICLE_COLUMNS = ["article_id", "product_code", "prod_name", "product_type_name", "product_group_name",
-                   "index_group_name", "colour_group_name", "detail_desc"]
 
 
 def v2_data_mismatch(v2_dir: Path = V2_DIR, seed: int = SEED, cfg: dict | None = None) -> str | None:
@@ -257,9 +255,9 @@ class DataContext:
                                         "amazon-data`.")
             return amazon_table(pd.read_csv(path, index_col="item", dtype={"asin": str}), self.item_product)
         if not ARTICLES_PATH.exists():
-            raise FileNotFoundError(f"Thiếu {ARTICLES_PATH} — chép articles.csv (và customers.csv) của bộ H&M "
-                                    "vào data/raw/hm/ cạnh transactions_train.csv (demo/README.md mục 1).")
-        arts = pd.read_csv(ARTICLES_PATH, dtype={"article_id": "string"}, usecols=ARTICLE_COLUMNS)
+            raise FileNotFoundError(f"Thiếu {ARTICLES_PATH} — chạy `python run.py v2-data` (hoặc "
+                                    "`python scripts/3_features.py --subsets-only`) khi còn dữ liệu gốc H&M.")
+        arts = pd.read_csv(ARTICLES_PATH, dtype={"article_id": "string"})
         arts["article_id"] = arts["article_id"].str.zfill(10)
         out = product_table(arts, self.item_product)
         out["subtitle"] = out["product_type_name"].astype(str) + " · " + out["n_colours"].astype(str) + " màu"
@@ -270,11 +268,7 @@ class DataContext:
         """Tuổi theo user idx (chỉ user có trong dữ liệu), hiện trong danh sách chọn khách; thiếu file thì trả rỗng."""
         if not CUSTOMERS_PATH.exists():
             return pd.Series(dtype=float)
-        with CUSTOMERS_PATH.open(encoding="utf-8") as f:
-            first = f.readline()
-        sep = ";" if ";" in first else ","
-        skip = 1 if first.startswith("Column1") else 0
-        cust = pd.read_csv(CUSTOMERS_PATH, sep=sep, skiprows=skip, usecols=["customer_id", "age"])
+        cust = pd.read_csv(CUSTOMERS_PATH, usecols=["customer_id", "age"])
         cust = cust.dropna(subset=["age"])
         cust = cust[cust["customer_id"].isin(self.user2idx)]
         return pd.Series(cust["age"].to_numpy(dtype=float), index=cust["customer_id"].map(self.user2idx).to_numpy())

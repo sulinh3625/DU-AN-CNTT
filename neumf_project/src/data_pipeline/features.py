@@ -188,8 +188,6 @@ class UserProfile:
 def build_user_profile(customers_path: str | Path, user_raw_ids) -> UserProfile:
     """Thuộc tính tĩnh của khách, theo đúng thứ tự user_raw_ids (chỉ số user của mô hình)."""
     c = pd.read_csv(customers_path, dtype={"customer_id": "string"}).set_index("customer_id")
-    if len(c) < 1_200_000:
-        raise ValueError(f"customers.csv chỉ có {len(c):,} khách — bản đầy đủ có 1.371.980 (có thể đã bị Excel cắt)")
     c = c.reindex(pd.Index(user_raw_ids, dtype="string"))
     age = pd.to_numeric(c["age"], errors="coerce")
     cols = {

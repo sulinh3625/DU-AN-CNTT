@@ -6,7 +6,7 @@ data_dir: outputs/data    # dữ liệu đã lọc của từng mẫu (scripts/2
 features:
   catalog: data/processed/hm/catalog_v2.npz             # scripts/3_features.py
   sales: data/processed/hm/daily_sales_v2.npz
-  customers: data/raw/hm/customers.csv
+  customers: data/processed/hm/customers.csv.gz   # khách của hai mẫu, chép từ customers.csv (3_features.py)
 val_start: "2020-07-01"   # tập xác thực: 01/07–28/07/2020
 test_start: "2020-07-29"  # tập kiểm thử: 29/07–22/09/2020
 k_core: 10                # lọc trên các cặp trước test_start

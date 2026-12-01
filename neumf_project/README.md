@@ -1,36 +1,43 @@
-# neumf_project — mã nguồn của đề tài
+# Mã nguồn đồ án NeuMF-F
 
-**Đề tài:** Xây dựng mô hình khuyến nghị lai kết hợp nhân tử hoá ma trận và mạng lưới thần kinh sâu.
+**Đề tài:** Xây dựng mô hình khuyến nghị lai kết hợp nhân tử hoá ma trận và mạng nơ-ron sâu.
 
-Kết quả chính (kế hoạch đăng ký trước: `audit/PREREG_v2.md`):
+Mô hình đề xuất **NeuMF-F** giữ khung NeuMF (nhánh GMF và nhánh MLP, hợp nhất sớm) và bổ sung đặc trưng cho khách và sản
+phẩm: thuộc tính và mô tả văn bản của sản phẩm, thông tin khách, doanh số và thời gian (tính theo thời điểm, không dùng
+thông tin tương lai). Mô hình được so sánh với 13 mô hình đối chứng trên dữ liệu H&M, sau đó kiểm chứng lại trên Amazon
+Beauty 2014.
 
-- **Mô hình đề xuất NeuMF-F:** hai nhánh GMF-F và MLP-F hợp nhất sớm như NeuMF. Vector của khách và sản phẩm =
-  embedding ID + phép chiếu của đặc trưng (thuộc tính và mô tả văn bản của sản phẩm, thông tin khách, doanh số và thời
-  gian — tính theo thời điểm, không dùng thông tin tương lai).
-- **Dữ liệu:** hai mẫu khách hàng không giao nhau của H&M — **mẫu phát triển** chỉ để tinh chỉnh (trên tập xác thực),
-  **mẫu kiểm định** chỉ để đánh giá cuối (mở tập kiểm thử đúng một lần). Một sản phẩm là một mẫu (`product_code`, mọi màu
-  gộp lại); tập ứng viên là các sản phẩm có dữ liệu huấn luyện trước mốc.
-- **So sánh:** 14 mô hình, 5 seed, họ 10 so sánh có hiệu chỉnh Holm; bốn độ đo ở K = 5, 10, 15, 20. Kết quả:
-  `outputs/v2/final/ket_qua.txt`.
-- **Kiểm chứng trên Amazon Beauty 2014** (`audit/PREREG_amazon.md`): cùng mã, cùng 14 mô hình và họ 10 so sánh, dùng
-  cấu hình đã chọn trên H&M (không tinh chỉnh lại). Kết quả: `outputs/amazon/final/ket_qua.txt`.
+Phương pháp, kết quả chi tiết và tiến độ: [`../tong_hop.md`](../tong_hop.md). Mọi lệnh dưới đây chạy từ thư mục
+`neumf_project/`.
 
-Phương pháp, kết quả và tiến độ: `../tong_hop.md`. Mọi lệnh dưới đây chạy từ thư mục `neumf_project/`.
+## Mục lục
 
-| Mục | Nội dung |
-|---|---|
-| 1 | Cài đặt |
-| 2 | Dữ liệu |
-| 3 | Chạy thực nghiệm (H&M; Amazon Beauty ở mục 3.5) |
-| 4 | Kiểm thử |
-| 5 | Demo |
-| 6 | Cấu trúc thư mục |
+1. [Kết quả chính](#1-kết-quả-chính)
+2. [Cài đặt](#2-cài-đặt)
+3. [Dữ liệu](#3-dữ-liệu)
+4. [Chạy thực nghiệm](#4-chạy-thực-nghiệm)
+5. [Kiểm thử](#5-kiểm-thử)
+6. [Demo](#6-demo)
+7. [Cấu trúc thư mục](#7-cấu-trúc-thư-mục)
+8. [Quá trình phát triển](#8-quá-trình-phát-triển)
 
 ---
 
-## 1. Cài đặt
+## 1. Kết quả chính
 
-Python 3.11 trở lên (đã chạy với 3.12 và 3.13), RAM 16 GB. GPU NVIDIA không bắt buộc nhưng nhanh hơn nhiều.
+| Bộ dữ liệu | Kết quả |
+|---|---|
+| H&M (mẫu kiểm định) | NeuMF-F đứng 2/14 (NDCG@10 = 0,04003), tốt hơn có ý nghĩa 7/9 đối thủ trong họ kiểm định; không khác biệt có ý nghĩa với GMF-F và LateFusion-F (0,04093, cao nhất) |
+| Amazon Beauty | Lợi ích của đặc trưng vẫn còn; LateFusion-F tốt hơn NeuMF-F có ý nghĩa (NeuMF-F thấp hơn 12,5%) |
+| Đóng góp của đặc trưng | NeuMF-F hơn NeuMF chỉ dùng ID 43,8% trên H&M và 65,7% trên Amazon, đều có ý nghĩa |
+
+Thiết lập đánh giá: 14 mô hình, 5 seed, họ 10 so sánh đăng ký trước có hiệu chỉnh Holm, xếp hạng toàn bộ ứng viên
+(*full ranking*), bốn độ đo HR, NDCG, Recall, Precision ở K = 10, 15, 20. Kết quả đầy đủ:
+`outputs/v2/final/ket_qua.txt` (H&M) và `outputs/amazon/final/ket_qua.txt` (Amazon).
+
+## 2. Cài đặt
+
+Yêu cầu: Python 3.11 trở lên (đã chạy với 3.12, 3.13), RAM 16 GB. GPU NVIDIA không bắt buộc.
 
 ```bash
 python -m venv .venv
@@ -38,263 +45,175 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
-Có GPU: cài PyTorch bản CUDA **trước** `requirements.txt`, ví dụ
-`pip install torch --index-url https://download.pytorch.org/whl/cu124`, rồi kiểm tra
-`python -c "import torch; print(torch.cuda.is_available())"`. Cấu hình để `device: auto` nên tự dùng GPU nếu có.
+Có GPU thì cài PyTorch bản CUDA trước `requirements.txt`, ví dụ
+`pip install torch --index-url https://download.pytorch.org/whl/cu124`. Cấu hình để `device: auto` nên tự dùng GPU nếu
+có.
 
-## 2. Dữ liệu
+## 3. Dữ liệu
 
-Tải 3 file của cuộc thi Kaggle
+Dữ liệu gốc chỉ cần ở **bước chuẩn bị**. Bước này ghi mọi thứ mô hình và demo cần vào `data/processed/` và
+`outputs/*/data/`; sau đó huấn luyện, đánh giá và demo không đọc `data/raw/` nữa.
+
+**H&M:** tải 3 file của cuộc thi Kaggle
 [H&M Personalized Fashion Recommendations](https://www.kaggle.com/competitions/h-and-m-personalized-fashion-recommendations/data)
-(phải bấm *I Understand and Accept* ở trang Rules) vào `data/raw/hm/`:
-
-| File | Dùng cho |
-|---|---|
-| `transactions_train.csv` (3,5 GB) | Lịch sử mua; doanh số theo ngày của toàn H&M (đặc trưng) |
-| `articles.csv` | Thuộc tính và mô tả văn bản của sản phẩm (đặc trưng); tên, loại sản phẩm trên demo |
-| `customers.csv` | Thuộc tính khách (đặc trưng); tuổi trong danh sách chọn khách của demo |
-
-Không dùng bản `.xlsx`: Excel cắt ở 1.048.576 dòng. `customers.csv` đúng có 1.371.980 khách; bản chỉ có 1.048.575 dòng
-là bản đã bị Excel cắt, cần tải lại (code báo lỗi nếu thiếu dòng).
-
-Tải bằng Kaggle CLI (cần `~/.kaggle/kaggle.json`):
+vào `data/raw/hm/` (cần chấp nhận luật cuộc thi trên Kaggle trước khi tải).
 
 ```bash
-pip install kaggle
+pip install kaggle   # cần ~/.kaggle/kaggle.json
 kaggle competitions download -c h-and-m-personalized-fashion-recommendations -f transactions_train.csv -p data/raw/hm
+# làm tương tự với articles.csv, customers.csv
 ```
 
-(làm tương tự với `articles.csv`, `customers.csv`). Sau đó tạo hai mẫu, đặc trưng và dữ liệu đã lọc — chạy một lần:
+Không dùng bản `.xlsx` vì Excel cắt ở 1.048.576 dòng (`customers.csv` đúng có 1.371.980 khách; code báo lỗi nếu thiếu).
+
+Chuẩn bị (chạy một lần):
 
 ```bash
-python run.py sample-hm     # mẫu phát triển (khối 0) → data/processed/hm/mau_phat_trien.csv
-python run.py v2-data       # mẫu kiểm định (khối 2) → mau_kiem_dinh.csv; đặc trưng → catalog_v2.npz, daily_sales_v2.npz;
-                            # dữ liệu đã lọc → outputs/data/<mẫu>.csv.gz + manifest.json (MD5)
+python run.py sample-hm     # mẫu phát triển (khối 0)
+python run.py v2-data       # mẫu kiểm định (khối 2), đặc trưng, dữ liệu đã lọc + MD5
 ```
 
-Mẫu lấy theo băm `customer_id` với khoá cố định nên chạy lại luôn ra đúng cùng file (MD5 ghi trong
+| Tệp sinh ra | Nội dung | Dùng cho |
+|---|---|---|
+| `data/processed/hm/mau_phat_trien.csv`, `mau_kiem_dinh.csv` | Giao dịch của hai mẫu khách | Bước lọc dữ liệu |
+| `outputs/data/<mẫu>.csv.gz` + `manifest.json` | Dữ liệu đã lọc (gộp màu, k-core) kèm MD5 | Mọi mô hình, demo |
+| `data/processed/hm/catalog_v2.npz`, `daily_sales_v2.npz` | Đặc trưng sản phẩm, doanh số theo ngày | Mô hình có đặc trưng, demo |
+| `data/processed/hm/customers.csv.gz` | Thông tin khách của hai mẫu | Mô hình có đặc trưng, tuổi khách trên demo |
+| `data/processed/hm/articles.csv.gz` | Tên, loại, màu, mô tả sản phẩm | Hiển thị sản phẩm trên demo |
+
+Máy đã có `data/processed/hm/` từ trước ngày 01/12/2026 chỉ cần sinh thêm hai tệp `articles.csv.gz`, `customers.csv.gz`
+(không dựng lại catalog): `python scripts/3_features.py --subsets-only`.
+
+Mẫu lấy theo băm `customer_id` với khoá cố định nên chạy lại luôn ra cùng một tập khách (MD5 ghi trong
 `audit/PREREG_v2.md` mục 1). Khối 1 đã bị mở trong lúc phát triển nên không dùng. Thư mục `data/` không được commit.
 
-Dữ liệu Amazon Beauty (chỉ cần để chạy lại phần kiểm chứng, mục 3.5): `reviews_Beauty_5.json.gz` và
-`meta_Beauty.json.gz` vào `data/raw/amazon/`.
+**Amazon Beauty** (chỉ cần cho phần kiểm chứng): tải `reviews_Beauty_5.json.gz` và `meta_Beauty.json.gz` từ
+`http://snap.stanford.edu/data/amazon/productGraph/categoryFiles/` vào `data/raw/amazon/`, rồi chạy
+`python run.py amazon-data`.
 
-## 3. Chạy thực nghiệm
+## 4. Chạy thực nghiệm
+
+Tập kiểm thử của mỗi bộ dữ liệu đã được mở **một lần** (ghi ở `audit/test_access_log.csv`): H&M ngày 10/10/2026, Amazon
+ngày 10–11/10/2026, mô hình bổ sung Hybrid-CBCF ngày 13/10/2026. Không chạy lại các lệnh đánh giá cuối.
 
 | Bước | Lệnh | Việc | Thời gian |
 |---|---|---|---|
 | 1 | `python run.py v2-tune --resume` | Tinh chỉnh trên tập xác thực của mẫu phát triển | khoảng 7 giờ (CPU 4 nhân) |
-| 2 | `python run.py v2-dry-run` | Tuỳ chọn: chạy thử trọn đường ống, không mở tập kiểm thử | khoảng 1 giờ |
-| 3 | `python run.py v2-final --reason "..."` | Đánh giá cuối trên tập kiểm thử của mẫu kiểm định + xuất bảng, hình cho báo cáo | khoảng 7,5 giờ (RTX 3050 Laptop) |
-| 4 | `python run.py check-report` | Đối chiếu câu chữ báo cáo với số liệu | dưới 1 phút |
+| 2 | `python run.py v2-dry-run` | Chạy thử trọn đường ống, không mở tập kiểm thử | khoảng 1 giờ |
+| 3 | `python run.py v2-final --reason "..."` | Đánh giá cuối trên tập kiểm thử của mẫu kiểm định | khoảng 7,5 giờ (RTX 3050 Laptop) |
+| 4 | `python run.py v2-report` | Tính lại kiểm định, bảng, hình, macro LaTeX từ kết quả đã lưu | vài phút |
+| 5 | `python run.py check-report` | Đối chiếu câu chữ báo cáo với số liệu | dưới 1 phút |
 
-Chạy qua đêm một lệnh: `python run.py all` = `prepare` → bước 1 (`--resume`) → bước 2; thêm `--final --reason "..."`
-để chạy luôn bước 3 ở cuối (khoá kiểm thử của bước 3 vẫn áp dụng). Bị ngắt thì chạy lại đúng lệnh đó: tinh chỉnh đi
-tiếp từ cấu hình còn thiếu.
+- **Amazon:** `amazon-dry-run`, `amazon-final`, `amazon-report`. Không tinh chỉnh lại: mọi mô hình dùng cấu hình đã chọn
+  trên H&M (`audit/v2/best_configs.json`). Script đọc bộ dữ liệu từ biến `NEUMF_CONFIG` (mặc định `configs/v2.yaml`);
+  các lệnh `amazon-*` tự đặt biến này.
+- **Hybrid-CBCF (bổ sung sau đánh giá cuối):** `bosung-tune`, `bosung-dry-run`, `bosung-final`, `amazon-bosung-final`.
+  Kết quả ở `outputs/*/final/bosung/`; các tệp của 14 mô hình đăng ký trước không đổi.
+- **Báo cáo:** `7_report.py` ghi bảng, hình và macro số liệu vào `../Report DACNTT/`; số trong báo cáo đọc qua macro.
+- Xem toàn bộ lệnh: `python run.py -h`.
 
-### 3.1 Tinh chỉnh — chỉ trên tập xác thực của mẫu phát triển
+**Quy trình chống thiên lệch:**
 
-- Mỗi mô hình có học thử 6 cấu hình (seed 42); mô hình một tham số thử đủ lưới. Lưới: `audit/PREREG_v2.md` mục 4.
-- Mỗi cấu hình ghi một dòng `audit/v2/tuning_log.csv` kèm commit và **mã băm mã nguồn** (`code_hash`, tính trên
-  `src/`, `scripts/common.py`, `scripts/4_tune.py`, `scripts/2_prepare.py`, `configs/v2.yaml`). Cấu hình
-  tốt nhất ghi vào `audit/v2/best_configs.json`.
-- Bị ngắt thì chạy lại đúng lệnh trên: cấu hình đã có được bỏ qua.
-- Xong thì đưa bảng tinh chỉnh vào báo cáo: `python scripts/7_report.py --tuning-only`.
+- Mọi quyết định (chọn cấu hình) làm trên tập xác thực của **mẫu phát triển**; kết luận lấy trên **mẫu kiểm định**, một
+  nhóm khách không giao với mẫu phát triển.
+- Kế hoạch đăng ký trước: `audit/PREREG_v2.md` (H&M), `audit/PREREG_amazon.md` (Amazon), `audit/PREREG_bosung.md`
+  (Hybrid-CBCF). Thay đổi kế hoạch ghi ở mục "lệch kế hoạch" của từng tệp.
+- Mỗi cấu hình tinh chỉnh ghi vào `audit/v2/tuning_log.csv` kèm mã băm mã nguồn. `5_final.py` từ chối chạy khi kế hoạch
+  chưa commit, có thay đổi chưa commit, tinh chỉnh chưa đủ, mã băm khác lúc tinh chỉnh hoặc seed đã mở tập kiểm thử.
+  Mã đã được dọn và mở rộng sau đánh giá cuối nên mã băm hiện tại khác `0f1ea1eec5a86c31`; chạy lại cần
+  `--allow-code-change` và phải ghi vào mục lệch kế hoạch.
 
-### 3.2 Chạy thử (tuỳ chọn)
-
-`python run.py v2-dry-run` chạy trọn đường ống đánh giá cuối nhưng trên tập xác thực của mẫu phát triển, mỗi mạng nơ-ron
-1 epoch — không mở tập kiểm thử nào. Kết quả ở `outputs/v2/dry_run/` (không commit).
-
-### 3.3 Đánh giá cuối — mở tập kiểm thử đúng một lần
-
-**Đã chạy ngày 10/10/2026** (commit `e4e4f25`, `code_hash` `0f1ea1eec5a86c31`; seed 42 chạy lại theo
-`audit/PREREG_v2.md` mục 10). Kết quả: `outputs/v2/final/` — đọc nhanh ở `ket_qua.txt`.
-
-```bash
-git status       # mọi thay đổi (kể cả audit/PREREG_v2.md, audit/v2/) phải đã commit
-python run.py v2-final --reason "Đánh giá cuối theo PREREG_v2"
-```
-
-Lệnh chạy hai script:
-
-1. `scripts/5_final.py` — 5 seed (42, 2024, 2025, 2026, 3407). Mỗi seed: mạng nơ-ron chọn số epoch trên tập xác thực
-   của mẫu kiểm định, huấn luyện lại từ đầu trên mọi cặp trước 29/07/2020, rồi chấm tập kiểm thử và lưu hạng của từng
-   sản phẩm đúng (`seed*/per_user.csv.gz`). Seed 42 thêm ablation của NeuMF-F (bỏ biến thể trùng NeuMF-F), top-20 và
-   checkpoint cho demo. Ra: `outputs/v2/final/seed*/`; thư mục này còn kết quả của dữ liệu khác thì script dừng.
-2. `scripts/7_report.py` — trung bình ± độ lệch chuẩn, bốn độ đo ở K = 5, 10, 15, 20 (`by_k.csv`), kiểm định
-   (Wilcoxon + bootstrap + Holm, 10 so sánh), ablation, độ phủ. Ra: `outputs/v2/final/*.csv`, `ket_qua.txt`, hình, bảng
-   `.tex` và macro số liệu trong `../Report DACNTT/`.
-
-**Khoá kiểm thử.** `5_final.py` từ chối chạy nếu:
-
-- `audit/PREREG_v2.md` chưa commit, hoặc thiếu `--reason`;
-- có file đã theo dõi bị sửa mà chưa commit (trừ `outputs/` và `audit/test_access_log.csv`), hoặc có file mã nguồn chưa
-  theo dõi trong `src/`, `scripts/`, `configs/`;
-- tinh chỉnh chưa đủ mô hình, hoặc mã băm mã nguồn khác lúc tinh chỉnh;
-- seed đã từng mở tập kiểm thử.
-
-Mỗi seed ghi một dòng `audit/test_access_log.csv` **trước** khi chấm. Bị ngắt giữa chừng: chạy tiếp các seed còn thiếu
-bằng `--seeds ...`. Seed đang chạy dở đã mở tập kiểm thử, nên chạy lại seed đó cần `--allow-rerun` và phải ghi vào
-`audit/PREREG_v2.md` mục 10 (lệch kế hoạch).
-
-Sau đánh giá cuối, mã của giai đoạn phát triển ban đầu (chỉ dùng ID) đã được xoá khỏi `src/` và mã được mở rộng để chạy
-Amazon Beauty, nên mã băm hiện tại khác `0f1ea1eec5a86c31`; với H&M, mặc định vẫn cho đúng hành vi cũ (các test cũ đều
-qua). Chạy lại `5_final.py` vì vậy cần `--allow-code-change` (và ghi vào mục 10).
-
-### 3.4 Sau khi chạy
-
-1. `python run.py check-report`: báo câu nhận xét bằng chữ trong báo cáo không còn đúng với số liệu (H&M và Amazon),
-   dòng tài liệu còn ghi số cũ, macro/bảng/hình còn thiếu.
-2. Số liệu trong báo cáo đọc qua macro nên tự cập nhật; phần thảo luận Chương 4–5 viết theo
-   `outputs/v2/final/significance.csv` và `summary.csv` — sửa lại nếu kết luận đổi.
-3. Chụp ảnh demo (mục 5), biên dịch báo cáo (`../Report DACNTT/compile.bat`), commit.
-
-Cần tính lại bảng/hình mà không mở lại tập kiểm thử: `python run.py v2-report`. Bảng theo K đọc cột hạng `ranks` đã lưu
-trong `seed*/per_user.csv.gz`: K = 15 tính từ đó, và số @5/@10/@20 tính lại phải trùng `summary.csv` (lệch thì script
-dừng).
-
-### 3.5 Kiểm chứng trên Amazon Beauty (dữ liệu đối chứng)
-
-Chạy lại cùng giao thức trên Amazon Beauty 2014 5-core: cùng mã, cùng 14 mô hình, cùng họ 10 so sánh. **Không tinh
-chỉnh lại:** mọi mô hình dùng cấu hình đã chọn trên H&M (`audit/v2/best_configs.json`); chỉ số epoch được chọn trên tập
-xác thực Amazon, ngay trong lần đánh giá cuối. Đặc trưng khác H&M: Amazon không có thông tin khách; đặc trưng sản phẩm
-gồm thương hiệu, danh mục, nhóm giá và văn bản. Kế hoạch đăng ký trước: `audit/PREREG_amazon.md`; cấu hình:
-`configs/amazon.yaml`.
-
-**Đã chạy ngày 10–11/10/2026** (commit `f866337`, 5 seed, GPU RTX 3050 Laptop, tổng khoảng 3 giờ). Kết quả:
-`outputs/amazon/final/` — đọc nhanh ở `ket_qua.txt`.
-
-Mọi script đọc bộ dữ liệu từ biến môi trường `NEUMF_CONFIG`, mặc định `configs/v2.yaml` (H&M). Các lệnh `amazon-*`
-tự đặt biến này cho script con, nên không cần đặt tay.
+## 5. Kiểm thử
 
 ```bash
-python run.py amazon-data                     # đặc trưng + dữ liệu đã lọc + MD5 (cần data/raw/amazon/, ~1 phút)
-python run.py amazon-dry-run                  # thử trọn đường ống trên tập xác thực, 1 epoch (không mở tập kiểm thử)
-python run.py amazon-final --reason "..."     # đánh giá cuối: mở tập kiểm thử Amazon đúng một lần
-python run.py amazon-report                   # chỉ tính lại kiểm định, bảng theo K, hình, macro LaTeX, ket_qua.txt
+python -m pytest -q -p no:cacheprovider   # tests/ (110 test), không cần dữ liệu thật
+python -m pytest demo/tests -q            # demo (21 test); test nạp checkpoint bỏ qua khi chưa chuẩn bị dữ liệu
 ```
 
-- **Dữ liệu thô:** `data/raw/amazon/reviews_Beauty_5.json.gz` và `meta_Beauty.json.gz`, tải từ
-  `http://snap.stanford.edu/data/amazon/productGraph/categoryFiles/`.
-- **Nơi ghi:** `outputs/amazon/final/`, gồm `ket_qua.txt`, các CSV (kể cả `by_k.csv`), hình và checkpoint seed 42 cho
-  demo.
-- **Khoá kiểm thử:** như H&M — `PREREG_amazon.md` phải được commit trước, tree sạch, nhật ký ghi
-  `amazon_kiemdinh_seed<N>`. Không so mã băm với nhật ký tinh chỉnh vì không tinh chỉnh trên Amazon.
-- **Báo cáo LaTeX:** `7_report.py` với Amazon ghi bảng và macro (`\ARes`, `\ASig`, ...) vào
-  `content/tables/amazon/`, hình vào `media/figures/amazon/` — không đụng bảng của H&M. `--tuning-only` bị từ chối vì
-  Amazon không có bước tinh chỉnh.
-- **Gọi thẳng script (Git Bash):** thêm `NEUMF_CONFIG=configs/amazon.yaml` trước lệnh, ví dụ
-  `NEUMF_CONFIG=configs/amazon.yaml python scripts/5_final.py --dry-run --max-epochs 1`.
+Ngày 01/12/2026: `tests/` 110/110 qua, `demo/tests` 21/21 qua, kể cả khi không có `data/raw/hm/`.
 
-### 3.6 Bổ sung sau đánh giá cuối: mô hình lai truyền thống Hybrid-CBCF
+**Tái lập trên máy khác.** Mô hình không dùng vector văn bản cho đúng từng hạng đã lưu khi chấm lại, kể cả checkpoint
+tạo trên GPU chấm lại trên CPU. Vector văn bản nằm trong `catalog_v2.npz` (Amazon: `catalog.npz`), mỗi máy tự dựng bằng
+TF-IDF và TruncatedSVD; phiên bản thư viện khác cho vector khác. Vì vậy bốn mô hình có đặc trưng, Content và
+Hybrid-CBCF chỉ khớp tuyệt đối khi dùng đúng tệp đặc trưng của máy đã chạy đánh giá cuối. Demo đối chiếu từng kết quả
+với hạng đã lưu và báo khi lệch.
 
-Theo góp ý của GVHD (baseline ba nhóm), nhóm học máy truyền thống có thêm một mô hình lai truyền thống: kết hợp
-Content, UserKNN, ItemKNN (cấu hình đã chọn, giữ nguyên) theo mô hình lai trong chương 3 luận án của cô. Điểm từng thành
-phần chuẩn hoá min–max trên tập ứng viên; thử 4 cách kết hợp — trung bình, max, min, tổng có trọng số học bằng hồi quy
-logistic theo cặp — trên tập xác thực của mẫu phát triển. Kế hoạch đăng ký bổ sung: `audit/PREREG_bosung.md`; mã:
-`src/baselines/hybrid.py`, `scripts/6_bosung.py`. Mô hình tất định, không cần GPU, chạy vài phút trên CPU.
-
-```bash
-python run.py bosung-tune                     # chọn cách kết hợp trên tập xác thực (H&M) -> audit/v2/bosung_*
-python run.py bosung-dry-run                  # thử đường ống trên tập xác thực (không mở tập kiểm thử)
-python run.py bosung-final --reason "..."     # chấm tập kiểm thử H&M một lần, rồi xuất lại bảng (7)
-python run.py amazon-bosung-final --reason "..."   # như trên cho Amazon (cách kết hợp chọn trên H&M)
-```
-
-- **Khoá kiểm thử:** `PREREG_bosung.md` và hai tệp `audit/v2/bosung_*` phải được commit; tree sạch; mã băm mã nguồn trùng
-  lúc chạy `bosung-tune` (H&M); nhật ký ghi `bosung_hybrid_hm` / `bosung_hybrid_amazon`, mỗi bộ dữ liệu một lần. Vì
-  vậy sau khi commit, chạy `bosung-final` **trước** khi sửa file nào khác.
-- **Nơi ghi:** `outputs/v2/final/bosung/`, `outputs/amazon/final/bosung/`. Các tệp của 14 mô hình đăng ký trước
-  (`summary.csv`, `significance.csv`, `by_k.csv`, ...) không đổi; `7_report.py` thêm Hybrid-CBCF (dấu *) vào bảng
-  kết quả xếp theo ba nhóm, bảng theo K, bảng độ phủ, và ghi bảng kiểm định họ bổ sung `tab_*_sigbs.tex`.
-- **Đối chiếu thành phần:** lần chấm bổ sung chấm lại Content, UserKNN, ItemKNN và so hạng của từng khách với lần
-  đánh giá cuối. Tệp đặc trưng văn bản (`data/processed/hm/catalog_v2.npz`) không nằm trong git, mỗi máy tự dựng, nên
-  Content có thể lệch nhẹ; UserKNN, ItemKNN phải trùng khớp.
-
-## 4. Kiểm thử
-
-```bash
-pytest -q              # tests/ (108 test) — không cần dữ liệu thật
-pytest demo/tests -q   # demo (21 test) — test nạp checkpoint bỏ qua khi chưa có dữ liệu và outputs/v2/final/seed42/
-```
-
-Ngày 06/11/2026, trên máy GPU đã chạy đánh giá cuối: `tests/` 108/108 qua; `demo/tests` 20/20 qua. Ngày 12/11/2026,
-trên máy chỉ có CPU: `tests/` 110/110 qua; `demo/tests` 21/21 qua.
-
-**Tái lập trên máy khác.** Mô hình không dùng vector văn bản (NeuMF, GMF, MLP, BPR-MF, UserKNN, ItemKNN, hai mô hình
-phổ biến) cho đúng từng hạng đã lưu khi chấm lại, kể cả checkpoint tạo trên GPU chấm lại trên CPU. Vector văn bản thì
-nằm trong tệp đặc trưng `data/processed/hm/catalog_v2.npz` (Amazon: `data/processed/amazon/catalog.npz`). Tệp này
-không nằm trong git; mỗi máy tự dựng bằng TF-IDF và TruncatedSVD của scikit-learn, và phiên bản thư viện khác cho vector
-khác. Vì vậy bốn mô hình có đặc trưng, Content và Hybrid-CBCF chỉ cho đúng hạng đã lưu khi dùng đúng tệp đặc trưng của
-máy đã tạo kết quả. Muốn khớp tuyệt đối với đánh giá cuối, chép tệp này từ máy đã chạy đánh giá cuối. Demo đối chiếu
-từng kết quả với hạng đã lưu và báo khi lệch (mục 5); test `test_metrics_match_per_user_file` kiểm tra điều đó.
-Hybrid-CBCF được chấm trên một máy chỉ có CPU với tệp đặc trưng khác, nên trên máy GPU nó chỉ trùng hạng đã lưu ở
-khoảng 36% khách H&M và 61% khách Amazon (`demo/README.md` mục 4).
-
-## 5. Demo
+## 6. Demo
 
 ```bash
 python run.py demo     # http://localhost:8000
 ```
 
-Dùng đúng các mô hình của đánh giá cuối, chỉ nạp checkpoint, không huấn luyện lại:
-- H&M: `outputs/v2/final/seed42/`;
-- Amazon Beauty: `outputs/amazon/final/seed42/`.
+Demo là một web shop mô phỏng trên H&M và Amazon Beauty, dùng đúng checkpoint của đánh giá cuối (seed 42) và không huấn
+luyện lại. Demo cần các tệp đã chuẩn bị ở mục 3, không cần `data/raw/`. Ảnh sản phẩm trong `demo/static/images/` không
+được commit: tải bằng `demo/scripts/download_hm_images.py` và `demo/scripts/download_amazon_images.py`. Chi tiết:
+[demo/README.md](demo/README.md).
 
-Chọn bộ dữ liệu trên thanh đầu trang. **Luôn có gợi ý:** khách chưa có trong dữ liệu đã học nhận 10 sản phẩm phổ biến
-nhất (Most Popular, nhãn "Gợi ý phổ biến") thay cho lỗi; khách có lịch sử nhưng không có sản phẩm đích vẫn nhận gợi ý
-của mô hình. K chọn được 5, 10, 15, 20. Chi tiết: `demo/README.md`.
+Khách mẫu (NeuMF-F khuyến nghị đúng, NeuMF sai): H&M `KH0028`, `KH0303`; Amazon `KH0376`, `KH0039`. Mở thẳng bằng
+`http://localhost:8000/?user=KH0028&b=NeuMF#/shop`.
 
-Khách có sản phẩm đích mang mã ngắn cố định `KH0001`, `KH0002`, … (thứ tự mã nội bộ); demo chỉ hiện mã này, không hiện
-`customer_id` dài. Gõ mã ngắn trong ô tìm, hoặc mở thẳng `?user=KH0028&b=NeuMF#/shop`. Khách mẫu cho buổi bảo vệ
-(NeuMF-F khuyến nghị đúng, NeuMF sai): H&M `KH0028`, `KH0303`; Amazon `KH0376`, `KH0039`.
-
-## 6. Cấu trúc thư mục
+## 7. Cấu trúc thư mục
 
 ```text
 neumf_project/
 ├── configs/      v2.yaml (H&M), amazon.yaml (Amazon Beauty)
-├── data/         raw/hm/ (3 file Kaggle), raw/amazon/, processed/ (mẫu, đặc trưng) — không commit
+├── data/         raw/ (dữ liệu gốc), processed/ (mẫu, đặc trưng, thông tin sản phẩm và khách) — không commit
 ├── src/
-│   ├── data_pipeline/   adapters/ (hm.py, amazon.py: đọc dữ liệu), gộp cặp, k-core, mẫu âm; features.py (đặc
-│   │                    trưng, gộp theo product_code), protocol_v2.py (giai đoạn xác thực / kiểm thử),
-│   │                    feature_dataset.py
-│   ├── models/          neumf.py (GMF, MLP, NeuMF), late_fusion.py,
-│   │                    hybrid_features.py (NeuMF-F, GMF-F, MLP-F, MostPopular-Recent, Content)
-│   ├── baselines/       Random, Most Popular, BPR-MF, ItemKNN, UserKNN; hybrid.py (Hybrid-CBCF, bổ sung)
+│   ├── data_pipeline/   đọc dữ liệu (adapters/), k-core, mẫu âm, đặc trưng theo thời điểm, chia giai đoạn đánh giá
+│   ├── models/          GMF, MLP, NeuMF; NeuMF-F, GMF-F, MLP-F; LateFusion-F; Content, MostPopular-Recent
+│   ├── baselines/       Random, Most Popular, BPR-MF, ItemKNN, UserKNN, Hybrid-CBCF
 │   ├── training/        vòng lặp huấn luyện, dừng sớm
-│   └── evaluation/      xếp hạng toàn bộ, độ đo; v2.py (chấm theo kế hoạch đánh giá)
-├── scripts/      xem bảng dưới
-├── audit/        bằng chứng thực nghiệm đã commit (bảng dưới)
-├── outputs/      data/ (manifest dữ liệu đã lọc), v2/final/ (kết quả H&M; v2-tune ghi lại checkpoint vào v2/tuning/),
-│                 amazon/ (dữ liệu đã lọc và kết quả Amazon)
-├── demo/         web demo
-├── tests/
-└── run.py        lệnh tắt — python run.py -h
+│   └── evaluation/      xếp hạng toàn bộ, độ đo, chấm theo kế hoạch đánh giá
+├── scripts/      các bước của đường ống (bảng dưới)
+├── audit/        kế hoạch đăng ký trước, nhật ký tinh chỉnh, nhật ký mở tập kiểm thử
+├── outputs/      dữ liệu đã lọc, kết quả đánh giá cuối và checkpoint seed 42 (H&M: v2/, Amazon: amazon/)
+├── demo/         web demo (FastAPI + HTML tĩnh)
+├── tests/        kiểm thử tự động
+└── run.py        lệnh tắt cho toàn bộ đường ống
 ```
 
 | Script | Việc |
 |---|---|
-| `1_sample.py` | Lấy mẫu khách theo khối: `--block 0` mẫu phát triển, `--block 2` mẫu kiểm định |
-| `2_prepare.py` | Gộp màu theo `product_code` (H&M), k-core trước mốc kiểm thử → file dữ liệu đã lọc + MD5 |
-| `3_features.py` | Danh mục sản phẩm (thuộc tính + vector văn bản), doanh số theo ngày (H&M) hoặc số đánh giá theo ngày (Amazon) |
-| `4_tune.py` | Tinh chỉnh trên tập xác thực của mẫu phát triển → `audit/v2/` (chỉ H&M) |
+| `1_sample.py` | Lấy mẫu khách theo khối: khối 0 là mẫu phát triển, khối 2 là mẫu kiểm định |
+| `2_prepare.py` | Gộp màu theo `product_code`, lọc k-core trước mốc kiểm thử, ghi dữ liệu đã lọc kèm MD5 |
+| `3_features.py` | Đặc trưng sản phẩm (thuộc tính, vector văn bản), doanh số theo ngày; chép thông tin sản phẩm và khách sang `data/processed/` |
+| `4_tune.py` | Tinh chỉnh trên tập xác thực của mẫu phát triển (chỉ H&M) |
 | `5_final.py` | Đánh giá cuối trên tập kiểm thử (có khoá kiểm thử); `--dry-run`: chạy thử |
-| `6_bosung.py` | Mô hình lai truyền thống bổ sung: `tune` (tập xác thực), `final` (tập kiểm thử, có khoá kiểm thử riêng) |
-| `7_report.py` | Kiểm định, bảng theo K (`by_k.csv`), bảng, hình, macro LaTeX, `ket_qua.txt`; `--tuning-only`: chỉ bảng tinh chỉnh |
-| `8_check_report.py` | Đối chiếu câu chữ báo cáo và tài liệu với số liệu của H&M và Amazon |
-| `common.py` | Nạp dữ liệu, dựng, huấn luyện, chấm mô hình — dùng chung cho 4, 5 và demo |
+| `6_bosung.py` | Mô hình lai truyền thống Hybrid-CBCF: `tune` (tập xác thực), `final` (tập kiểm thử) |
+| `7_report.py` | Kiểm định thống kê, bảng theo K, bảng, hình, macro LaTeX, `ket_qua.txt` |
+| `8_check_report.py` | Đối chiếu câu chữ báo cáo và tài liệu với số liệu |
+| `common.py` | Nạp dữ liệu, dựng, huấn luyện, chấm mô hình; dùng chung cho các script và demo |
 
-Tên script đổi ngày 27/11/2026 cho gọn; `audit/PREREG*.md`, `audit/test_access_log.csv` và `results.json` đã lưu vẫn ghi
-tên cũ: `00_sample_hm` → `1_sample`, `02_prepare_data` → `2_prepare`, `21_build_features` → `3_features`,
-`22_tune_v2` → `4_tune`, `23_final_v2` → `5_final`, `25_bosung` → `6_bosung`, `24_report_v2` → `7_report`,
-`19_check_report` → `8_check_report`, `v2_common` → `common`. Chỉ đổi tên, không đổi nội dung xử lý.
+Các tệp trong `audit/` và `outputs/` được code đọc, ghi trực tiếp; không sửa tay. Tên script đổi ngày 27/11/2026, nhưng
+`audit/PREREG*.md`, `audit/test_access_log.csv` và `results.json` vẫn ghi tên cũ (ví dụ `23_final_v2` nay là
+`5_final`, `v2_common` nay là `common`) vì đó là vết của lúc chạy.
 
-`audit/` gồm: `PREREG_v2.md` (kế hoạch H&M, bản cuối), `PREREG_amazon.md` (kế hoạch kiểm chứng Amazon),
-`PREREG_bosung.md` (kế hoạch bổ sung: mô hình lai truyền thống), `v2/tuning_log.csv`, `v2/best_configs.json`,
-`v2/data_dev.json` (tinh chỉnh), `v2/bosung_tuning_log.csv`, `v2/bosung_best_configs.json` (tinh chỉnh bổ sung),
-`test_access_log.csv` (mọi lần mở tập
-kiểm thử, kể cả của giai đoạn phát triển). Lịch sử: `PREREG.md` (giai đoạn phát triển ban đầu, mô hình chỉ dùng ID —
-trong mã gọi là "v1"; báo cáo mục 3.7) và `PREREG_v2_cu.md` (bản đầu của kế hoạch đánh giá, đánh giá trên khối 1). Mã
-nguồn và kết quả của hai giai đoạn này nằm trong lịch sử git: commit `9799f1a` (tag cục bộ `truoc-don-dep`). Code
-đọc/ghi trực tiếp các file trong `audit/` — không sửa tay.
+## 8. Quá trình phát triển
+
+| Thời gian | Giai đoạn | Nội dung chính |
+|---|---|---|
+| 07–08/2026 | Khởi tạo | Lập đề cương sơ bộ và đề cương chi tiết của đồ án |
+| 09/2026 | Phát triển ban đầu (chỉ dùng ID) | Dựng đường ống NeuMF (GMF, MLP) trên hai bộ DataCo và H&M, sau đó chọn H&M; thêm BPR-MF, ItemKNN, UserKNN, late fusion; đăng ký kế hoạch đánh giá đầu tiên (`audit/PREREG.md`), khoá tập kiểm thử, test chống rò rỉ thời gian; demo bản đầu |
+| 03–04/10/2026 | Kế hoạch đánh giá bản đầu | Thêm đặc trưng, ra đời NeuMF-F và họ 14 mô hình, 10 so sánh (`audit/PREREG_v2_cu.md`); đánh giá trên khối 1 |
+| 09–11/10/2026 | Kế hoạch đánh giá bản cuối | Sản phẩm tính theo `product_code`; ứng viên là sản phẩm đã có người mua; mẫu kiểm định mới (khối 2); tinh chỉnh lại; đánh giá cuối trên H&M, sau đó kiểm chứng trên Amazon Beauty |
+| 13/10/2026 | Bổ sung | Mô hình lai truyền thống Hybrid-CBCF theo góp ý của giảng viên hướng dẫn, có kế hoạch đăng ký riêng |
+| 10–12/2026 | Hoàn thiện | Dọn mã, bỏ phần của giai đoạn đầu; demo có ảnh thật, luôn có gợi ý cho khách mới, chọn K = 10, 15, 20; đặt lại tên script theo thứ tự chạy; demo và mô hình chỉ đọc dữ liệu đã chuẩn bị (không cần dữ liệu gốc); rà soát số liệu với báo cáo |
+
+**Vì sao bỏ giai đoạn phát triển ban đầu.** NeuMF chỉ dùng ID không vượt được BPR-MF đã tinh chỉnh (0/8 so sánh có ý
+nghĩa). Bên cạnh đó, lọc k-core có dùng dữ liệu của giai đoạn kiểm thử, và tập kiểm thử đã bị xem nhiều lần trước khi
+ra quyết định. Hướng mới là bổ sung đặc trưng cho mô hình lai và đánh giá trên một mẫu khách độc lập.
+
+**Vì sao có kế hoạch bản cuối.** Sau lần đánh giá trên khối 1, theo góp ý của giảng viên, bài toán đổi sang gợi ý theo
+mẫu thiết kế (`product_code`) và bỏ sản phẩm chưa có người mua khỏi tập ứng viên. Vì các thay đổi này được quyết định
+sau khi đã xem kết quả khối 1, khối 1 không còn dùng để kết luận; mô hình được tinh chỉnh lại và đánh giá cuối trên khối
+2 với kế hoạch commit trước khi dựng tập kiểm thử. Mã và kết quả của hai giai đoạn trước nằm trong lịch sử git (commit
+`9799f1a`, tag cục bộ `truoc-don-dep`).
+
+| Tiêu chí | Giai đoạn đầu | Bản cuối |
+|---|---|---|
+| Mô hình lai | NeuMF chỉ dùng ID | NeuMF-F có đặc trưng |
+| Số mô hình so sánh | 7 | 14 (thêm Hybrid-CBCF ở phân tích bổ sung) |
+| Thống kê | 3 seed, 8 so sánh | 5 seed, 10 so sánh đăng ký trước |
+| Bộ dữ liệu | H&M | H&M, kiểm chứng trên Amazon Beauty |
+| Độ tin cậy | Tập kiểm thử xem nhiều lần | Mẫu kiểm định độc lập, mở tập kiểm thử một lần, khoá bằng mã băm mã nguồn |
+| Kết quả | Mô hình lai không hơn đối chứng nào | NeuMF-F hơn 7/9 đối chứng trên H&M; đặc trưng có ích trên cả hai bộ |
