@@ -4,7 +4,7 @@
 \section{Kết quả đạt được}
 \label{sec:ketqua_datduoc}
 
-Đề tài đã hoàn thành năm mục tiêu đặt ra ban đầu, tóm tắt trong Bảng~\ref{tab:muctieu_ketqua}.
+Đề tài đã hoàn thành năm mục tiêu đặt ra ban đầu.
 
 \begin{table}[H]
     \centering\small
@@ -16,7 +16,7 @@
         \hline
         (1) Hệ thống hoá cơ sở lý thuyết & Trình bày lọc cộng tác, nhân tử hoá ma trận, BPR, kiến trúc NCF, mô hình lai dựa trên đặc trưng, hợp nhất sớm và hợp nhất muộn, các độ đo Top-$K$. Đối chiếu thiết lập của ba nghiên cứu nền tảng. \\ \hline
         (2) Quy trình xử lý dữ liệu & Lấy mẫu theo khách hàng, gộp sản phẩm theo mẫu thiết kế, lọc 10-core trước mốc kiểm thử, chia dữ liệu theo thời gian và tính đặc trưng tại thời điểm dự đoán. Quy trình được dùng lại cho Amazon Beauty. \\ \hline
-        (3) Cài đặt và tinh chỉnh mô hình & Cài đặt NeuMF-F, 13 mô hình đối chứng và mô hình lai truyền thống Hybrid-CBCF. Mọi mô hình có tham số học được đều được thử 6 cấu hình. \\ \hline
+        (3) Cài đặt và tinh chỉnh mô hình & Cài đặt NeuMF-F, 13 mô hình đối chứng và mô hình lai truyền thống Hybrid-CBCF. Mọi mô hình có nhiều siêu tham số đều được thử 6 cấu hình. \\ \hline
         (4) Đánh giá có kiểm định & Xếp hạng toàn bộ tập ứng viên, bốn độ đo ở $K = 10, 15, 20$, 5 lần chạy, kiểm định Wilcoxon, khoảng tin cậy bootstrap và hiệu chỉnh Holm trên mẫu kiểm định. Kiểm chứng lại trên Amazon Beauty. \\ \hline
         (5) Hệ thống demo & Hệ thống ba tầng cho phép xem khuyến nghị của NeuMF-F và một mô hình đối chứng trên cùng một khách hàng, chạy được với cả hai bộ dữ liệu. \\
         \hline
@@ -26,22 +26,21 @@
 \section{Kết luận}
 \label{sec:ketluan}
 
-Kết quả thực nghiệm trả lời được ba câu hỏi nghiên cứu:
+Kết quả thực nghiệm trả lời ba câu hỏi nghiên cứu như sau.
+
+Với câu hỏi thứ nhất, NeuMF-F cho kết quả tốt hơn các mô hình đối chứng không dùng chung bộ đặc trưng với nó:
 \begin{itemize}
     \item Trên H\&M, NeuMF-F tốt hơn có ý nghĩa thống kê so với NeuMF chỉ dùng ID, nhánh MLP-F và năm mô hình đối chứng trong họ so sánh: BPR-MF, ItemKNN, UserKNN, MostPopular-Recent và Content.
     \item NeuMF-F tốt hơn mô hình lai truyền thống Hybrid-CBCF trên cả hai bộ dữ liệu.
-    \item Kết luận về vai trò của đặc trưng lặp lại trên Amazon Beauty, dù bộ dữ liệu này khác lĩnh vực, không có thông tin khách hàng và mô hình không được tinh chỉnh lại.
 \end{itemize}
 
-Mọi mô hình được tinh chỉnh và đánh giá trong cùng điều kiện, nên các kết quả trên phản ánh giá trị của đặc trưng, không do khác biệt về tinh chỉnh, dữ liệu hay dao động ngẫu nhiên (mục~\ref{sec:nguon_goc}).
+Với câu hỏi thứ hai, phần cải thiện của mô hình lai đến chủ yếu từ việc bổ sung đặc trưng, trong đó đặc trưng thời gian đóng góp nhiều nhất trên cả hai bộ dữ liệu. Mọi mô hình được tinh chỉnh và đánh giá trong cùng điều kiện, nên chênh lệch giữa NeuMF-F và NeuMF chỉ dùng ID phản ánh giá trị của đặc trưng, không do khác biệt về tinh chỉnh, dữ liệu hay dao động ngẫu nhiên. Kết luận về vai trò của đặc trưng lặp lại trên Amazon Beauty, dù bộ dữ liệu này khác lĩnh vực, không có thông tin khách hàng và mô hình không được tinh chỉnh lại. Trên H\&M, NeuMF chỉ dùng ID không khác biệt có ý nghĩa với BPR-MF. Điều này phù hợp với nhận định của các nghiên cứu đánh giá lại NCF: khi chỉ dùng mã ID, mô hình lai khó vượt nhân tử hoá ma trận đã được tinh chỉnh. Bổ sung đặc trưng giúp mô hình lai vượt qua giới hạn này.
 
-Phần cải thiện của mô hình lai đến chủ yếu từ việc bổ sung đặc trưng, trong đó đặc trưng thời gian đóng góp nhiều nhất trên cả hai bộ dữ liệu. Cách hợp nhất hai nhánh ảnh hưởng ít hơn:
+Với câu hỏi thứ ba, cách hợp nhất hai nhánh ảnh hưởng ít hơn đặc trưng:
 \begin{itemize}
     \item NeuMF-F không khác biệt có ý nghĩa với nhánh GMF-F đứng riêng.
     \item So với NeuMF-F, mô hình hợp nhất muộn LateFusion-F cho kết quả tương đương trên H\&M và tốt hơn trên Amazon Beauty. LateFusion-F có NDCG@10 trung bình cao nhất trên cả hai bộ dữ liệu. Mô hình này dùng chính hai nhánh có đặc trưng mà đề tài xây dựng cho NeuMF-F, nên kết quả của nó cũng xác nhận giá trị của biểu diễn có đặc trưng.
 \end{itemize}
-
-Trên H\&M, kết quả này phù hợp với nhận định của các nghiên cứu đánh giá lại NCF: khi chỉ dùng mã ID, mô hình lai khó vượt nhân tử hoá ma trận đã được tinh chỉnh. Kết quả của NeuMF-F cho thấy bổ sung đặc trưng là cách giúp mô hình lai vượt qua giới hạn này.
 
 Đề tài có các đóng góp sau:
 \begin{itemize}
@@ -57,9 +56,9 @@ Về ứng dụng, doanh nghiệp bán lẻ có thể cải thiện khuyến ngh
 
 Theo phạm vi nhóm đã chọn, đề tài có ba giới hạn:
 \begin{itemize}
-    \item Nhóm dùng hai mẫu, mỗi mẫu khoảng 1,6\% khách hàng của H\&M, với ngưỡng lọc $k = 10$. Quy mô này cho phép tinh chỉnh mọi mô hình với cùng ngân sách và chạy đủ năm seed trong tài nguyên tính toán sẵn có. Kết luận vì vậy áp dụng cho nhóm khách có lịch sử mua tương đối nhiều.
-    \item Đề tài tập trung vào khách hàng và sản phẩm đã có lịch sử. Khách hàng mới nhận danh sách sản phẩm bán chạy (mục~\ref{sec:inference}), còn chất lượng khuyến nghị cho sản phẩm mới và khách hàng mới chưa được đo định lượng.
-    \item Mô tả sản phẩm được biểu diễn bằng TF-IDF, cách biểu diễn gọn và dễ giải thích. Ảnh sản phẩm chưa được sử dụng. Lợi ích của đặc trưng được đo trong họ mô hình NeuMF, đúng với phạm vi của đề tài.
+    \item Nhóm dùng hai mẫu, mỗi mẫu khoảng 1,6\% khách hàng của H\&M, với ngưỡng lọc $k = 10$. Quy mô này đủ để tinh chỉnh mọi mô hình với cùng ngân sách và chạy đủ năm seed. Kết luận vì vậy áp dụng cho nhóm khách có lịch sử mua tương đối nhiều.
+    \item Đề tài tập trung vào khách hàng và sản phẩm đã có lịch sử. Khách hàng mới nhận danh sách sản phẩm bán chạy, còn chất lượng khuyến nghị cho sản phẩm mới và khách hàng mới chưa được đo định lượng.
+    \item Mô tả sản phẩm được biểu diễn bằng TF-IDF, cách biểu diễn gọn và dễ giải thích. Ảnh sản phẩm chưa được sử dụng. Lợi ích của đặc trưng mới được đo trong họ mô hình NeuMF, chưa so với các mô hình khác cũng dùng đặc trưng như Factorization Machines.
 \end{itemize}
 
 \section{Hướng phát triển}
@@ -67,7 +66,7 @@ Theo phạm vi nhóm đã chọn, đề tài có ba giới hạn:
 
 Hướng phát triển của đề tài mở rộng từ ba giới hạn trên.
 \begin{itemize}
-    \item Mở rộng quy mô dữ liệu: thực nghiệm có thể chạy trên nhiều khách hàng hơn và với ngưỡng lọc thấp hơn, khi có thêm tài nguyên tính toán, để kiểm tra kết luận với nhóm khách mua ít.
+    \item Mở rộng quy mô dữ liệu: thực nghiệm có thể chạy trên nhiều khách hàng hơn và với ngưỡng lọc thấp hơn để kiểm tra kết luận với nhóm khách mua ít.
     \item Đánh giá trên sản phẩm mới và khách hàng mới: NeuMF-F đã có cơ chế tính điểm sản phẩm chỉ từ đặc trưng khi bỏ vector ID. Bước tiếp theo là huấn luyện với cơ chế này và đánh giá riêng trên tập sản phẩm vừa ra mắt.
     \item Bổ sung và so sánh đặc trưng: ảnh và mô tả sản phẩm có thể được biểu diễn bằng mô hình tiền huấn luyện, và đặc trưng thời gian có thể thêm yếu tố mùa vụ. Cùng bộ đặc trưng đó nên được thử với Factorization Machines để tách vai trò của đặc trưng khỏi vai trò của mạng lưới thần kinh.
 \end{itemize}

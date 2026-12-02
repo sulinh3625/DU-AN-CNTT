@@ -10,7 +10,7 @@
 Hệ thống khuyến nghị có ba hướng tiếp cận chính, khác nhau ở loại thông tin được dùng.
 \begin{itemize}
     \item Lọc dựa trên nội dung (\textit{content-based filtering}) dùng thông tin của sản phẩm. Khách vừa mua một chiếc áo len sẽ được khuyến nghị những mẫu có loại hàng, nhóm hàng hay mô tả gần với chiếc áo đó.
-    \item Lọc cộng tác (CF) dùng hành vi mua của nhiều khách. Nếu nhiều người mua chung hai mẫu quần, khách mua mẫu thứ nhất có thể cũng quan tâm mẫu thứ hai. Cách này cần đủ lượt mua, nên hoạt động kém khi dữ liệu thưa.
+    \item Lọc cộng tác dùng hành vi mua của nhiều khách. Nếu nhiều người mua chung hai mẫu quần, khách mua mẫu thứ nhất có thể cũng quan tâm mẫu thứ hai. Cách này cần đủ lượt mua, nên hoạt động kém khi dữ liệu thưa.
     \item Lọc lai (\textit{hybrid filtering}) dùng cả hai nguồn thông tin để bù cho nhau.
 \end{itemize}
 
@@ -28,8 +28,8 @@ Trước khi có học sâu, hệ thống khuyến nghị lai được ghép t�
 Dựa trên phân loại này, luận án của \textcite{holinh2023multisource} xây dựng một mô hình lai gồm ba thành phần, có điểm được tổng hợp qua một mạng truyền thẳng:
 \begin{itemize}
     \item Lọc nội dung.
-    \item Lọc cộng tác theo người dùng (UserKNN).
-    \item Lọc cộng tác theo sản phẩm (ItemKNN).
+    \item Lọc cộng tác theo người dùng.
+    \item Lọc cộng tác theo sản phẩm.
 \end{itemize}
 
 Đề tài dùng lại ý tưởng này làm mô hình đối chứng Hybrid-CBCF, với hàm mục tiêu học theo cặp cho phản hồi ẩn. So sánh NeuMF-F với Hybrid-CBCF cho biết hợp nhất bằng mạng lưới thần kinh có hơn việc ghép điểm của các kỹ thuật truyền thống hay không.
@@ -48,7 +48,7 @@ Vì vậy, mô hình của đề tài lấy lọc cộng tác (nhân tử hoá m
 
 Theo cách khai thác dữ liệu tương tác, lọc cộng tác chia thành hai nhánh.
 
-Nhánh dựa trên bộ nhớ (\textit{memory-based}) giữ nguyên ma trận tương tác và so trực tiếp các hàng hoặc các cột của nó. Hai khách được coi là giống nhau nếu đã mua nhiều sản phẩm chung, và hai sản phẩm giống nhau nếu có nhiều người cùng mua. Cách làm này không có tham số nào phải học. Với lọc cộng tác theo sản phẩm (ItemKNN) \parencite{sarwar2001item}, độ tương đồng cosine giữa hai sản phẩm $i$ và $j$ được tính trên vector cột tương tác của chúng:
+Nhánh dựa trên bộ nhớ (\textit{memory-based}) giữ nguyên ma trận tương tác và so trực tiếp các hàng hoặc các cột của nó. Hai khách được coi là giống nhau nếu đã mua nhiều sản phẩm chung, và hai sản phẩm giống nhau nếu có nhiều người cùng mua. Cách làm này không có tham số nào phải học. Với lọc cộng tác theo sản phẩm \parencite{sarwar2001item}, độ tương đồng cosine giữa hai sản phẩm $i$ và $j$ được tính trên vector cột tương tác của chúng:
 \begin{equation*}
     \text{sim}(i, j) = \cos(\vec{i}, \vec{j}) = \frac{\vec{i} \cdot \vec{j}}{\lVert \vec{i} \rVert \, \lVert \vec{j} \rVert}
 \end{equation*}
@@ -56,7 +56,7 @@ Với phản hồi ẩn nhị phân, điểm của sản phẩm $i$ đối với
 \begin{equation*}
     \hat{y}_{ui} = \sum_{j \in \mathcal{N}_k(i) \cap \mathcal{I}_u} \text{sim}(i, j)
 \end{equation*}
-Lọc cộng tác theo người dùng (UserKNN) làm đối xứng. Mô hình tìm $k$ người dùng có lịch sử mua giống $u$ nhất, ký hiệu $\mathcal{N}_k(u)$, rồi tính điểm mỗi sản phẩm bằng tổng độ tương đồng của các láng giềng đã mua sản phẩm đó:
+Lọc cộng tác theo người dùng làm đối xứng. Mô hình tìm $k$ người dùng có lịch sử mua giống $u$ nhất, ký hiệu $\mathcal{N}_k(u)$, rồi tính điểm mỗi sản phẩm bằng tổng độ tương đồng của các láng giềng đã mua sản phẩm đó:
 \begin{equation*}
     \hat{y}_{ui} = \sum_{v \in \mathcal{N}_k(u)} \text{sim}(u, v)\, y_{vi}
 \end{equation*}
@@ -93,11 +93,11 @@ Nhãn $y_{ui} = 1$ chỉ xác nhận khách đã mua, không xác nhận khách 
 
 Lọc cộng tác có hai thách thức chính:
 \begin{itemize}
-    \item Độ thưa dữ liệu: mỗi khách chỉ mua một phần rất nhỏ trong hàng nghìn sản phẩm, nên gần như mọi ô của ma trận $M \times N$ đều trống. Lọc $k$-core (chỉ giữ khách và sản phẩm có ít nhất $k$ lượt mua) làm giảm độ thưa, nhưng ma trận vẫn rất thưa.
+    \item Độ thưa dữ liệu: mỗi khách chỉ mua một phần rất nhỏ trong hàng nghìn sản phẩm, nên gần như mọi ô của ma trận tương tác $M \times N$ ($M$ người dùng, $N$ sản phẩm) đều trống. Lọc $k$-core (chỉ giữ khách và sản phẩm có ít nhất $k$ lượt mua) làm giảm độ thưa, nhưng ma trận vẫn rất thưa.
     \item \textit{Cold start}: khách vừa đăng ký hoặc sản phẩm vừa lên kệ chưa có lượt mua nào, nên lọc cộng tác không có dữ liệu để học vector cho chúng. Những đối tượng chỉ có ít lượt mua gặp dạng nhẹ hơn của vấn đề này: vector mã ID của chúng kém tin cậy.
 \end{itemize}
 
-Đề tài bổ sung đặc trưng nội dung và ngữ cảnh vào mô hình lai chủ yếu để giảm ảnh hưởng của hai thách thức này.
+Đề tài bổ sung đặc trưng nội dung và ngữ cảnh vào mô hình lai chủ yếu để giảm ảnh hưởng của độ thưa, nhất là với khách hàng và sản phẩm có ít lượt mua.
 
 \section{Lọc cộng tác và nhân tử hoá ma trận}
 \label{sec:cf_mf}
@@ -109,21 +109,21 @@ Lọc cộng tác có hai thách thức chính:
 \begin{equation*}
     \hat{y}_{ui} = p_u^T q_i = \sum_{f=1}^{d} p_{uf} q_{if}
 \end{equation*}
-Các biến thể của MF khác nhau ở cách học hai ma trận $P$ và $Q$. Phân tích giá trị suy biến (\textit{singular value decomposition}, SVD) cổ điển cần ma trận đầy đủ, vì vậy không áp dụng trực tiếp được cho ma trận tương tác thưa, nơi phần lớn ô chưa được quan sát. Các biến thể dùng trong hệ thống khuyến nghị thay vào đó tối ưu sai số trên các ô đã biết, kèm điều chuẩn (\textit{regularization}). Với phản hồi ẩn, BPR tối ưu trực tiếp thứ hạng theo cặp, và đề tài dùng BPR-MF làm mô hình đối chứng MF chính.
-
-\subsection{Hạn chế của tích vô hướng}
-\label{subsec:mf_limitations}
-
-Tích vô hướng kết hợp các chiều ẩn theo dạng tuyến tính. Các tác giả của kiến trúc lọc cộng tác bằng mạng lưới thần kinh (\textit{neural collaborative filtering}, NCF) cho rằng vì lý do đó phép toán này không học được tương tác phi tuyến giữa các chiều ẩn của người dùng và sản phẩm. Lập luận này là động cơ của kiến trúc NCF. Việc bổ sung thành phần phi tuyến có thực sự cải thiện chất lượng khuyến nghị hay không phụ thuộc vào dữ liệu, và được đề tài kiểm tra bằng thực nghiệm trên dữ liệu H\&M.
+Các biến thể của MF khác nhau ở cách học ma trận $P$ gồm các vector $p_u$ và ma trận $Q$ gồm các vector $q_i$. Phân tích giá trị suy biến cổ điển cần ma trận đầy đủ, vì vậy không áp dụng trực tiếp được cho ma trận tương tác thưa, nơi phần lớn ô chưa được quan sát. Các biến thể dùng trong hệ thống khuyến nghị thay vào đó tối ưu sai số trên các ô đã biết, kèm điều chuẩn (\textit{regularization}). Với phản hồi ẩn, MF thường được học bằng cách tối ưu thứ hạng theo cặp.
 
 \subsection{Tối ưu thứ hạng theo cặp: BPR}
 \label{subsec:bpr}
 
-MF, GMF và MLP được huấn luyện như một bài toán phân loại, trong đó mỗi cặp $(u, i)$ được tính điểm riêng thành $\hat{y}_{ui}$ rồi so với nhãn 0 hoặc 1. Trong khi đó, hệ thống khuyến nghị chỉ cần xếp đúng thứ tự: món khách sẽ mua phải đứng trên món khách không mua. Bayesian Personalized Ranking (BPR) \parencite{rendle2009bpr} huấn luyện thẳng theo yêu cầu này, với giả định người dùng thích một sản phẩm đã tương tác $i$ hơn một sản phẩm chưa tương tác $j$. Với mỗi bộ ba $(u, i, j)$ trong đó $i \in \mathcal{I}_u$ và $j \notin \mathcal{I}_u$, hàm mất mát BPR là:
+Một cách huấn luyện thường gặp là xem mỗi cặp $(u, i)$ như một mẫu phân loại: điểm $\hat{y}_{ui}$ của cặp được so với nhãn 0 hoặc 1. Trong khi đó, hệ thống khuyến nghị chỉ cần xếp đúng thứ tự: món khách sẽ mua phải đứng trên món khách không mua. BPR \parencite{rendle2009bpr} huấn luyện thẳng theo yêu cầu này, với giả định người dùng thích một sản phẩm đã tương tác $i$ hơn một sản phẩm chưa tương tác $j$. Với mỗi bộ ba $(u, i, j)$ trong đó $i \in \mathcal{I}_u$ và $j \notin \mathcal{I}_u$, hàm mất mát BPR là:
 \begin{equation*}
     \mathcal{L}_{BPR} = -\sum_{(u,i,j) \in \mathcal{D}_S} \ln \sigma\left(\hat{y}_{ui} - \hat{y}_{uj}\right) + \lambda_\Theta \lVert \Theta \rVert^2
 \end{equation*}
 trong đó $\mathcal{D}_S$ là tập các bộ ba được lấy mẫu. Khi $\hat{y}_{ui}$ là tích vô hướng $p_u^T q_i$ của MF, ta có mô hình BPR-MF, một mô hình đối chứng của đề tài. Mục tiêu theo cặp của BPR sát với bài toán xếp hạng Top-$K$ hơn hàm mất mát theo từng điểm, nhưng BPR-MF vẫn là mô hình tuyến tính.
+
+\subsection{Hạn chế của tích vô hướng}
+\label{subsec:mf_limitations}
+
+Tích vô hướng kết hợp các chiều ẩn theo dạng tuyến tính. Các tác giả của kiến trúc lọc cộng tác bằng mạng lưới thần kinh cho rằng vì lý do đó phép toán này không học được tương tác phi tuyến giữa các chiều ẩn của người dùng và sản phẩm. Lập luận này là động cơ của kiến trúc NCF. Việc bổ sung thành phần phi tuyến có thực sự cải thiện chất lượng khuyến nghị hay không phụ thuộc vào dữ liệu, và được đề tài kiểm tra bằng thực nghiệm trên dữ liệu H\&M.
 
 \section{Kiến trúc lọc cộng tác bằng mạng lưới thần kinh (NCF)}
 \label{sec:ncf_architecture}
@@ -164,9 +164,7 @@ NeuMF ghép song song nhánh tuyến tính GMF và nhánh phi tuyến MLP trư�
 \begin{equation*}
     \hat{y}_{ui} = \sigma \left( h^T \begin{bmatrix} p_u^G \odot q_i^G \\ \phi_L^{MLP} \end{bmatrix} \right)
 \end{equation*}
-Chữ ``lai'' trong tên đề tài trước hết chỉ việc kết hợp hai cách mô hình hoá tương tác, nhân tử hoá ma trận (tuyến tính) và mạng lưới thần kinh sâu (phi tuyến), trong cùng một mô hình. Mô hình đề xuất NeuMF-F giữ cấu trúc này và bổ sung đặc trưng sản phẩm, khách hàng và thời gian vào vector của cả hai nhánh. Vì kết hợp lọc cộng tác với thông tin nội dung, NeuMF-F cũng là một hệ thống khuyến nghị lai theo nghĩa rộng.
-
-Kiến trúc NeuMF (Hình~\ref{fig:neumf_architecture}) có các điểm sau:
+Kiến trúc NeuMF có các điểm sau:
 \begin{itemize}
     \item Người dùng và sản phẩm được mã hoá one-hot.
     \item Mỗi nhánh có bộ vector nhúng riêng.
@@ -181,6 +179,8 @@ Kiến trúc NeuMF (Hình~\ref{fig:neumf_architecture}) có các điểm sau:
     \label{fig:neumf_architecture}
 \end{figure}
 
+Chữ ``lai'' trong tên đề tài trước hết chỉ việc kết hợp hai cách mô hình hoá tương tác, nhân tử hoá ma trận (tuyến tính) và mạng lưới thần kinh sâu (phi tuyến), trong cùng một mô hình. Mô hình đề xuất NeuMF-F giữ cấu trúc này và bổ sung đặc trưng sản phẩm, khách hàng và thời gian vào vector của cả hai nhánh. Vì kết hợp lọc cộng tác với thông tin nội dung, NeuMF-F cũng là một hệ thống khuyến nghị lai theo nghĩa rộng.
+
 \subsection{Hợp nhất sớm và hợp nhất muộn}
 \label{subsec:early_late_fusion}
 
@@ -194,19 +194,19 @@ Khi hệ thống khuyến nghị kết hợp nhiều nguồn thông tin, hay nhi
     \begin{equation*}
         p = F\big(h_1(v_1),\, h_2(v_2),\, \dots,\, h_m(v_m)\big)
     \end{equation*}
-    Khi $F$ là tổng có trọng số, đây chính là cách lai có trọng số trong phân loại của Burke. Mô hình lai ở chương 3 luận án thuộc loại này, và mô hình đối chứng Hybrid-CBCF của đề tài cũng vậy. Ở hai mô hình này, $F$ là bỏ phiếu hoặc tổng có trọng số của điểm từ ba mô hình truyền thống.
+    Khi $F$ là tổng có trọng số, đây chính là cách lai có trọng số trong phân loại của Burke. Mô hình lai ở chương 3 của luận án thuộc loại này, và mô hình đối chứng Hybrid-CBCF của đề tài cũng vậy. Ở hai mô hình này, $F$ là bỏ phiếu hoặc tổng có trọng số của điểm từ ba mô hình truyền thống.
 \end{itemize}
 
 Ưu điểm của hợp nhất sớm là học được tương tác giữa các nguồn thông tin, nhưng nó đòi hỏi một mô hình phù hợp với mọi nguồn. Hợp nhất muộn linh hoạt hơn, song chỉ làm việc trên kết quả dự đoán nên không nắm được tương tác đó.
 
-Trong đề tài, hai góc nhìn chính là hai cách mô hình hoá tương tác: góc nhìn tuyến tính của nhánh MF (vector $p_u^G \odot q_i^G$ của GMF) và góc nhìn phi tuyến của nhánh DNN (vector cuối $\phi_L^{MLP}$ của MLP). NeuMF nối hai vector này rồi đưa qua một lớp dự đoán chung (mục~\ref{subsec:neumf_arch}). Đây là hợp nhất sớm ở mức biểu diễn, và cả mạng được huấn luyện chung từ đầu đến cuối, như phần (a) của Hình~\ref{fig:fusion_compare}. Mô hình đề xuất của đề tài giữ cách hợp nhất này. Ngoài ra, đặc trưng nội dung và ngữ cảnh được cộng vào vector của từng nhánh ngay ở đầu vào, do đó cũng được hợp nhất sớm với thông tin cộng tác.
+Trong đề tài, hai góc nhìn chính là hai cách mô hình hoá tương tác: góc nhìn tuyến tính của nhánh MF (vector $p_u^G \odot q_i^G$ của GMF) và góc nhìn phi tuyến của nhánh DNN (vector cuối $\phi_L^{MLP}$ của MLP). NeuMF nối hai vector này rồi đưa qua một lớp dự đoán chung. Đây là hợp nhất sớm ở mức biểu diễn, và cả mạng được huấn luyện chung từ đầu đến cuối. Mô hình đề xuất của đề tài giữ cách hợp nhất này. Ngoài ra, đặc trưng nội dung và ngữ cảnh được cộng vào vector của từng nhánh ngay ở đầu vào, do đó cũng được hợp nhất sớm với thông tin cộng tác.
 
 Hợp nhất muộn tương ứng là trộn điểm của hai mô hình MF và DNN được huấn luyện riêng:
 \begin{equation*}
     \hat{y}_{ui} = w\,\tilde{s}^{MF}_{ui} + (1-w)\,\tilde{s}^{DNN}_{ui}, \qquad
     \tilde{s}_{ui} = \frac{s_{ui} - \min_{j \in \mathcal{C}_u} s_{uj}}{\max_{j \in \mathcal{C}_u} s_{uj} - \min_{j \in \mathcal{C}_u} s_{uj}}
 \end{equation*}
-trong đó điểm $s_{ui}$ của mỗi mô hình được chuẩn hoá min--max trên tập ứng viên $\mathcal{C}_u$ để hai thang điểm so sánh được. Tập ứng viên là các sản phẩm được đem ra xếp hạng cho người dùng $u$. Trọng số $w \in [0, 1]$ được chọn trên tập xác thực. Với $w = 1$ hoặc $w = 0$, thứ hạng trùng với thứ hạng của từng thành phần. Trong đề tài, mô hình hợp nhất muộn LateFusion-F trộn điểm của hai nhánh có đặc trưng được huấn luyện riêng, như phần (b) của Hình~\ref{fig:fusion_compare}. Riêng nhánh MLP khi đứng một mình chỉ nối vector người dùng và sản phẩm ở đầu vào. Đó là một mô hình DNN thuần, chưa có phần MF.
+trong đó điểm $s_{ui}$ của mỗi mô hình được chuẩn hoá min--max trên tập ứng viên $\mathcal{C}_u$ để hai thang điểm so sánh được. Tập ứng viên là các sản phẩm được đem ra xếp hạng cho người dùng $u$. Trọng số $w \in [0, 1]$ được chọn trên tập xác thực. Với $w = 1$ hoặc $w = 0$, thứ hạng trùng với thứ hạng của từng thành phần. Trong đề tài, mô hình hợp nhất muộn LateFusion-F trộn điểm của hai nhánh có đặc trưng được huấn luyện riêng. Riêng nhánh MLP khi đứng một mình chỉ nối vector người dùng và sản phẩm ở đầu vào. Đó là một mô hình DNN thuần, chưa có phần MF.
 
 \begin{figure}[H]
     \centering
@@ -218,7 +218,7 @@ trong đó điểm $s_{ui}$ của mỗi mô hình được chuẩn hoá min--max
 \subsection{Lấy mẫu âm và hàm mất mát entropy chéo nhị phân}
 \label{subsec:negative_sampling_loss}
 
-Dữ liệu mua hàng chỉ cho biết khách đã mua gì, vì vậy chỉ có nhãn dương ($y_{ui} = 1$). Để mô hình học được cả chiều ngược lại, NCF lấy mẫu âm: với mỗi lượt mua, chọn ngẫu nhiên vài sản phẩm khách chưa mua và tạm coi là nhãn âm ($y_{ui} = 0$). Mô hình sau đó được huấn luyện như một bộ phân loại nhị phân, với hàm mất mát entropy chéo nhị phân (BCE):
+Dữ liệu mua hàng chỉ cho biết khách đã mua gì, vì vậy chỉ có nhãn dương ($y_{ui} = 1$). Để mô hình học được cả chiều ngược lại, NCF lấy mẫu âm: với mỗi lượt mua, chọn ngẫu nhiên vài sản phẩm khách chưa mua và tạm coi là nhãn âm ($y_{ui} = 0$). Mô hình sau đó được huấn luyện như một bộ phân loại nhị phân, với hàm mất mát entropy chéo nhị phân:
 \begin{equation*}
     \mathcal{L}_{BCE} = -\sum_{(u, i) \in \mathcal{Y} \cup \mathcal{Y}^-} \left[ y_{ui} \log \hat{y}_{ui} + (1 - y_{ui}) \log (1 - \hat{y}_{ui}) \right]
 \end{equation*}
@@ -230,9 +230,9 @@ trong đó $\mathcal{Y}$ là tập tương tác dương và $\mathcal{Y}^-$ là 
 \subsection{Bổ sung đặc trưng vào mô hình lai}
 \label{subsec:deep_ctr}
 
-Một cách khắc phục hạn chế về thông tin của MF là cho mô hình học từ cả đặc trưng, không chỉ từ mã ID. Các mô hình tiêu biểu theo hướng này gồm:
+MF và NeuMF chỉ học từ mã ID, vì vậy khách hàng và sản phẩm có ít lượt mua có vector kém tin cậy. Một cách khắc phục là cho mô hình học từ cả đặc trưng. Các mô hình tiêu biểu theo hướng này gồm:
 \begin{itemize}
-    \item Factorization Machines (FM) \parencite{rendle2010fm}: mỗi đặc trưng có một vector ẩn, và mức độ hai đặc trưng hợp nhau được đo bằng tích vô hướng của hai vector đó. Khi chỉ có mã khách hàng và mã sản phẩm, FM trở về MF.
+    \item FM \parencite{rendle2010fm}: mỗi đặc trưng có một vector ẩn, và mức độ hai đặc trưng hợp nhau được đo bằng tích vô hướng của hai vector đó. Khi chỉ có mã khách hàng và mã sản phẩm, FM trở về MF.
     \item Wide \& Deep \parencite{cheng2016wide} ghép một mô hình tuyến tính với một mạng MLP. DeepFM \parencite{guo2017deepfm} thay phần tuyến tính bằng FM. Cả hai nhận đầu vào gồm nhiều trường đặc trưng. Cấu trúc một thành phần nông cộng một mạng MLP này gần với NeuMF, nhưng đầu vào không chỉ có mã khách hàng và mã sản phẩm.
 \end{itemize}
 
@@ -249,7 +249,7 @@ Ngoài mô hình lai dựa trên đặc trưng, hệ thống khuyến nghị cò
 \begin{itemize}
     \item Về dữ liệu: giao dịch H\&M chỉ ghi ngày mua, không có giờ hay mã phiên, nên khó áp dụng mô hình chuỗi. Bộ dữ liệu lại có thuộc tính và mô tả sản phẩm, phù hợp với cách biểu diễn ``vector nhúng ID cộng đặc trưng''.
     \item Về mục tiêu: hai nhánh tách biệt cho phép đo riêng đóng góp của đặc trưng và của cách hợp nhất.
-    \item Về tài nguyên: mô hình đồ thị và mô hình ngôn ngữ lớn cần nhiều tài nguyên tính toán hơn mức đề tài có.
+    \item Về phạm vi: tên đề tài xác định mô hình lai giữa nhân tử hoá ma trận và mạng lưới thần kinh sâu, nên mô hình đồ thị và mô hình ngôn ngữ lớn nằm ngoài phạm vi.
 \end{itemize}
 
 \section{Các độ đo đánh giá Top-K}
@@ -257,7 +257,7 @@ Ngoài mô hình lai dựa trên đặc trưng, hệ thống khuyến nghị cò
 
 Với mỗi người dùng được đánh giá $u$, mô hình xếp hạng tập ứng viên $\mathcal{C}_u$ và trả về danh sách $\text{Rec}_K(u)$ gồm $K$ sản phẩm đầu. Gọi $T_u$ là tập sản phẩm mục tiêu của $u$ và $\text{hits}_u = |T_u \cap \text{Rec}_K(u)|$. Khi chia dữ liệu theo một mốc thời gian chung như trong đề tài, một người dùng có thể có nhiều sản phẩm mục tiêu. Mọi độ đo được tính cho từng người dùng rồi lấy trung bình trên tập người dùng được đánh giá $\mathcal{U}_{test}$.
 
-Hit Ratio (HR@K) là độ đo đơn giản nhất. Nó kiểm tra trong $K$ khuyến nghị có ít nhất một món khách thật sự mua hay không. Mỗi người dùng được tính 1 nếu có và 0 nếu không:
+HR@K là độ đo đơn giản nhất. Nó kiểm tra trong $K$ khuyến nghị có ít nhất một món khách thật sự mua hay không. Mỗi người dùng được tính 1 nếu có và 0 nếu không:
 \begin{equation*}
     \text{HR@K} = \frac{1}{|\mathcal{U}_{test}|} \sum_{u \in \mathcal{U}_{test}} \mathbb{I}\left( \text{hits}_u \ge 1 \right)
 \end{equation*}
@@ -268,7 +268,7 @@ Precision@K là tỉ lệ khuyến nghị đúng trong $K$ khuyến nghị, đo 
 \end{equation*}
 Khi $|T_u| = 1$, Recall@K trùng HR@K và Precision@K bằng HR@K chia cho $K$. Hai độ đo này chỉ mang thông tin riêng khi người dùng có nhiều sản phẩm mục tiêu.
 
-Ba độ đo trên không phân biệt món đúng nằm ở vị trí đầu hay vị trí thứ $K$, trong khi người dùng thường chỉ xem vài khuyến nghị đầu. NDCG@K (\textit{normalized discounted cumulative gain}) tính đến vị trí bằng cách giảm dần đóng góp của một món đúng khi nó nằm càng xa đầu danh sách. Độ đo này do \textcite{jarvelin2002} đề xuất. Với mức liên quan nhị phân, đề tài dùng dạng thường gặp trong đánh giá hệ thống khuyến nghị:
+Ba độ đo trên không phân biệt món đúng nằm ở vị trí đầu hay vị trí thứ $K$, trong khi người dùng thường chỉ xem vài khuyến nghị đầu. NDCG@K tính đến vị trí bằng cách giảm dần đóng góp của một món đúng khi nó nằm càng xa đầu danh sách. Độ đo này do \textcite{jarvelin2002} đề xuất. Với mức liên quan nhị phân, đề tài dùng dạng thường gặp trong đánh giá hệ thống khuyến nghị:
 \begin{equation*}
     \begin{aligned}
         \text{NDCG@K}(u) &= \frac{\text{DCG@K}(u)}{\text{IDCG@K}(u)}, \\
@@ -302,7 +302,7 @@ Một mô hình chỉ khuyến nghị những món bán chạy nhất vẫn có 
     \item Luận án của \textcite{holinh2023multisource} hệ thống hoá hai cách hợp nhất sớm, muộn và việc bổ sung nguồn thông tin ngoài ma trận tương tác.
 \end{itemize}
 
-Thiết lập thực nghiệm của ba nghiên cứu và của đề tài được đặt cạnh nhau trong Bảng~\ref{tab:foundation_studies}, với số liệu lấy từ bài gốc. Các con số này không so sánh trực tiếp được với nhau:
+Số liệu của ba nghiên cứu được lấy từ bài gốc và đặt cạnh thiết lập của đề tài. Các con số này không so sánh trực tiếp được với nhau:
 \begin{itemize}
     \item Hai bài về NCF xếp sản phẩm mục tiêu giữa 101 ứng viên, nên HR@10 đạt khoảng 0,7 đến 0,9.
     \item Đề tài xếp hạng trên khoảng 6 đến 7 nghìn ứng viên, nên cùng độ đo cho giá trị thấp hơn nhiều.

@@ -2,7 +2,8 @@
 
 **Đề tài:** Xây dựng mô hình khuyến nghị lai kết hợp nhân tử hoá ma trận và mạng lưới thần kinh sâu.
 **Sinh viên:** Lê Minh Lý (52300220), Sử Thị Yến Linh (52300218). **GVHD:** TS. Hồ Thị Linh.
-**Cập nhật:** 06/11/2026, sau đợt rà soát toàn bộ code, demo và báo cáo (mục 2.1). Trước đó (29/10): sửa báo cáo, sơ đồ
+**Cập nhật:** 02/12/2026, bản final: rà câu chữ toàn báo cáo và bỏ 5 bảng thừa (mục 2.1, dòng "Bản sửa 02/12"); số
+bảng trong file này đã đổi theo báo cáo mới. Trước đó (06/11): rà soát toàn bộ code, demo và báo cáo. Trước nữa (29/10): sửa báo cáo, sơ đồ
 và demo theo góp ý buổi họp ngày 23/10/2026. Trước nữa
 (14/10, commit `fcf33f3`): sửa theo góp ý buổi họp 04/10, thêm mô hình lai truyền thống Hybrid-CBCF cho nhóm baseline
 "học máy truyền thống" (mục 8.5; kết quả ở mục 3.7 và 4.6), và viết lại văn phong báo cáo (mục 10.4).
@@ -18,7 +19,7 @@ File này thay cho hai file cũ `neumf_project/pham_vi_du_an.md` (phạm vi, ph�
 Quy ước đọc:
 
 - Các thư mục `audit/`, `configs/`, `scripts/`, `src/`, `outputs/`, `tests/`, `demo/` đều nằm trong `neumf_project/`.
-- "Báo cáo mục 4.5", "Bảng 4.3", "Hình 3.1", "Thuật toán 3.6" là số trong báo cáo LaTeX; "mục 2.2" không kèm chữ "báo
+- "Báo cáo mục 4.5", "Bảng 4.6", "Hình 3.1", "Thuật toán 3.6" là số trong báo cáo LaTeX; "mục 2.2" không kèm chữ "báo
   cáo" là mục của file này.
 
 | Cần biết | Mục |
@@ -60,7 +61,7 @@ Quy ước đọc:
 
 ---
 
-## 2. Tiến độ (18/11/2026)
+## 2. Tiến độ (02/12/2026)
 
 ### 2.1 Tình hình
 
@@ -70,10 +71,11 @@ Quy ước đọc:
 | Kiểm chứng Amazon Beauty | Xong ngày 10–11/10/2026; đã đưa vào báo cáo (báo cáo mục 4.4, Chương 5, tóm tắt) |
 | 21 yêu cầu của buổi họp 04/10 | **20 hoàn thành** (#8 chờ cô xác nhận cách xếp nhóm), 1 chưa làm (mục 2.2) |
 | Mô hình lai truyền thống (bổ sung) | Xong 13/10: mã, kế hoạch `PREREG_bosung.md`, tinh chỉnh trên tập xác thực, chấm tập kiểm thử một lần trên H&M và một lần trên Amazon (commit `fcf33f3`); kết quả ở mục 3.7 và 4.6 |
-| Báo cáo | `main.pdf` 98 trang (rút gọn 12/11 theo skill định dạng: bớt ảnh demo trùng ý, hình hội tụ, hình Amazon trùng bảng, bảng API, câu rào đón), biên dịch không lỗi, không còn hộp tràn trang; mục 4.5 mới (Bảng 4.20) chỉ ra phần cải thiện đến từ đặc trưng, không từ tinh chỉnh, dữ liệu hay dao động ngẫu nhiên; 9 sơ đồ vẽ lại bằng `image/src/hinh_bao_cao.py` với một quy tắc màu chung; baseline trình bày theo ba nhóm; có kết quả Hybrid-CBCF; tóm tắt Việt, Anh có đoạn kết quả (nêu rõ LateFusion-F cao nhất), mỗi bản một trang; `check-report`: 75/75 câu nhận xét khớp số liệu, đủ mọi macro, bảng, hình |
+| Báo cáo | `main.pdf` 98 trang (rút gọn 12/11 theo skill định dạng: bớt ảnh demo trùng ý, hình hội tụ, hình Amazon trùng bảng, bảng API, câu rào đón), biên dịch không lỗi, không còn hộp tràn trang; mục 4.5 mới (Bảng 4.18) chỉ ra phần cải thiện đến từ đặc trưng, không từ tinh chỉnh, dữ liệu hay dao động ngẫu nhiên; 9 sơ đồ vẽ lại bằng `image/src/hinh_bao_cao.py` với một quy tắc màu chung; baseline trình bày theo ba nhóm; có kết quả Hybrid-CBCF; tóm tắt Việt, Anh có đoạn kết quả (nêu rõ LateFusion-F cao nhất), mỗi bản một trang; `check-report`: 75/75 câu nhận xét khớp số liệu, đủ mọi macro, bảng, hình |
 | Demo | Luôn có gợi ý (khách mới nhận danh sách phổ biến); chọn được K = 10, 15, 20; ảnh Amazon lưu trên máy (`demo/static/images/amazon/`); ảnh H&M tải ngày 07/11 (6.728/6.749 sản phẩm, `demo/scripts/download_hm_images.py`); ảnh demo trong báo cáo (Hình 3.7, 3.8) chụp lại có ảnh thật |
 | Bản nộp (15/11) | Đã commit bản 12/11 (`5d75321`) và bản dọn repo 14/11 (`1780b56`: bỏ comment, xoá ảnh/biểu tượng/sơ đồ cũ không dùng, hai zip công cụ vẽ). Ngày 15/11 dựng lại `main.pdf`, `Slide_DACNTT.pptx`, `Poster_DACNTT.pptx/.pdf` từ code sau khi dọn; khôi phục khuôn `poster/Poster.pptx` (bị xoá trên máy, `build_poster.py` cần); xoá `texput.log` |
-| Bản sửa 18/11 | Commit `ad9eef8`: C2–C5 sửa câu chữ cho bớt lặp từ (không đổi số mục, bảng, hình, số liệu); thêm phiếu theo dõi tiến độ (`Report DACNTT/phieu_tien_do/`). Tối 18/11, sau khi rà như hội đồng: sửa mật độ ma trận ở mục 1.1.1 (0,02% theo mã sản phẩm, 0,04% theo mẫu thiết kế, tính lại từ tệp giao dịch gốc); C4 nói rõ kết luận "tốt hơn cả năm mô hình đối chứng" trên Amazon không dựa vào BPR-MF; bỏ mọi chỗ dẫn "Mục X.Y", "Công thức (…)", bảng hoặc thuật toán ở xa trong thân bài (chỉ giữ câu giới thiệu bảng, hình, thuật toán đặt ngay sau); tóm tắt vẫn không có số liệu; tài liệu tham khảo 24 nguồn đều được dẫn và đã đối chiếu (12 DOI qua Crossref, PDF gốc NCF và Rendle 2020 cho Bảng 2.1, luận án TS. Hồ Thị Linh trong `tai_lieu/`, BibTeX chính thức NeurIPS cho DropoutNet và PyTorch nên bỏ số trang không có trong bản ghi), xoá 6 mục thừa không được dẫn trong `references.bib`. Lượt rà cuối 18/11: thân bài không còn câu nhắc bảng, hình, thuật toán, mục (người xem tự xem bảng, hình đặt sau đoạn văn tương ứng), gọn các câu dài; phần demo thêm số đo hiệu năng đo thật (Bảng 3.7, script `demo/scripts/benchmark_demo.py`) và hai hình (thẻ sản phẩm kèm khách có gu giống; khách mới), bảng điểm cuối API chuyển thành đoạn văn; con số "trung vị 10 ms" cũ không có nguồn đã thay bằng số đo; 99 trang, `check-report` 75/75. Bản final (chuẩn bị nộp, ghi ngày 01/12/2026 ở Lời cảm ơn và trang cam đoan): Turnitin trên bản 16/11 (`baocao.pdf`) cho chỉ số trùng 11%, chủ yếu ở trang bìa, trang cam đoan theo mẫu, mục lục, danh mục viết tắt, tài liệu tham khảo và cụm thuật ngữ; Lời cảm ơn viết lại cho cụ thể (bỏ các câu sáo), phần thân giữ nguyên. Bản nộp gồm hai tệp, giữ cả hai: `main.pdf` (99 trang) và bản Word `BaoCaoWordDA.docx` (bản hiện có là 15/11, cần xuất lại từ `main.pdf` 18/11). `baocao.pdf` là bản PDF 16/11, chưa có phần sửa 18/11 |
+| Bản sửa 18/11 | Commit `ad9eef8`: C2–C5 sửa câu chữ cho bớt lặp từ (không đổi số mục, bảng, hình, số liệu); thêm phiếu theo dõi tiến độ (`Report DACNTT/phieu_tien_do/`). Tối 18/11, sau khi rà như hội đồng: sửa mật độ ma trận ở mục 1.1.1 (0,02% theo mã sản phẩm, 0,04% theo mẫu thiết kế, tính lại từ tệp giao dịch gốc); C4 nói rõ kết luận "tốt hơn cả năm mô hình đối chứng" trên Amazon không dựa vào BPR-MF; bỏ mọi chỗ dẫn "Mục X.Y", "Công thức (…)", bảng hoặc thuật toán ở xa trong thân bài (chỉ giữ câu giới thiệu bảng, hình, thuật toán đặt ngay sau); tóm tắt vẫn không có số liệu; tài liệu tham khảo 24 nguồn đều được dẫn và đã đối chiếu (12 DOI qua Crossref, PDF gốc NCF và Rendle 2020 cho Bảng 2.1, luận án TS. Hồ Thị Linh trong `tai_lieu/`, BibTeX chính thức NeurIPS cho DropoutNet và PyTorch nên bỏ số trang không có trong bản ghi), xoá 6 mục thừa không được dẫn trong `references.bib`. Lượt rà cuối 18/11: thân bài không còn câu nhắc bảng, hình, thuật toán, mục (người xem tự xem bảng, hình đặt sau đoạn văn tương ứng), gọn các câu dài; phần demo thêm số đo hiệu năng đo thật (bảng số đo demo, đã bỏ ngày 02/12; script `demo/scripts/benchmark_demo.py`) và hai hình (thẻ sản phẩm kèm khách có gu giống; khách mới), bảng điểm cuối API chuyển thành đoạn văn; con số "trung vị 10 ms" cũ không có nguồn đã thay bằng số đo; 99 trang, `check-report` 75/75. Bản final (chuẩn bị nộp, ghi ngày 01/12/2026 ở Lời cảm ơn và trang cam đoan): Turnitin trên bản 16/11 (`baocao.pdf`) cho chỉ số trùng 11%, chủ yếu ở trang bìa, trang cam đoan theo mẫu, mục lục, danh mục viết tắt, tài liệu tham khảo và cụm thuật ngữ; Lời cảm ơn viết lại cho cụ thể (bỏ các câu sáo), phần thân giữ nguyên. Bản nộp gồm hai tệp, giữ cả hai: `main.pdf` (99 trang) và bản Word `BaoCaoWordDA.docx` (bản hiện có là 15/11, cần xuất lại từ `main.pdf` 18/11). `baocao.pdf` là bản PDF 16/11, chưa có phần sửa 18/11 |
+| Bản sửa 02/12 (final) | Rà câu chữ C1–C5 theo góp ý của nhóm, chỉ sửa `.tex` và `main.pdf` (bản Word tạm không cập nhật, `BaoCaoWordDA.docx` vẫn là bản 27/11): bỏ mọi chỗ dẫn "mục X.Y", Hình, Bảng, Thuật toán trong thân bài; bỏ ngoặc định nghĩa viết tắt kiểu "(deep neural network, DNN)" vì đã có danh mục viết tắt (thêm ID, bỏ CF, CPU, GPU); mục 1.1.2 đổi thành "Nhân tử hoá ma trận và mô hình lai NeuMF" (giới thiệu MF, NeuMF trước, khoảng trống "chỉ dùng ID" nêu ở 1.1.3); viết lại ba câu hỏi nghiên cứu (không kèm câu "được trả lời bằng cách…") và mục tiêu (mục tiêu chung + 5 mục tiêu cụ thể); C2 mục 2.2 xếp MF → BPR → hạn chế tích vô hướng; bỏ các chỗ nói trước kết quả ở C1–C3 (đoạn khảo sát đầu mục 3.7, câu "độ đo thấp", "như đã làm với Amazon"); mục 5.2 trả lời lần lượt ba câu hỏi; không nhắc CPU, GPU, máy đo, "vượt quá tài nguyên tính toán" (lý do lấy mẫu, chọn k = 10 viết theo thiết kế; bỏ hàng "Phần cứng" ở Bảng 4.1); mục 3.9.3 viết lại thành hai yêu cầu phi chức năng; bỏ 5 bảng (k-core toàn bộ dữ liệu, k-core mẫu phát triển, số đo demo, các cách kết hợp Hybrid-CBCF, đối chiếu kết luận H&M–Amazon), còn 24 bảng; tên hàm trong thuật toán (HuấnLuyện, HọcTrọngSố) in chữ thường đứng vì small caps giả của Times New Roman làm hỏng chữ có dấu. `main.pdf` 96 trang, `check-report` khớp, kiểm văn phong 0 cảnh báo. Slide 3 (mục tiêu, ba câu hỏi) và slide 14 (trả lời ba câu hỏi) sửa theo câu hỏi mới, dựng lại `Slide_DACNTT.pptx`; lời nói mẫu ở `van_dap.md` Phần 10 sửa theo |
 | Kiểm thử | `tests/` 110/110 qua; `demo/tests` 21/21 qua (18/11); `check-report` khớp (18/11); demo đối chiếu từng kết quả với số đã lưu (mục 10.3) |
 | Rà soát 06/11 | Code: test và biên dịch toàn bộ mã Python qua; demo chạy thật trên cả hai bộ (mọi trang, khách mới, K sai, mô hình sai, đường dẫn ảnh lạ), không lỗi console, trung vị khoảng 7 ms mỗi lần gợi ý. Đã sửa: hình kết quả đánh dấu Hybrid-CBCF bằng * như bảng (trước là †); Hình 3.2 dùng [H]; bỏ "khởi đầu lạnh" còn sót ở mục 2.1.4; Bảng 2.1 thêm kết quả của đề tài; Chương 5 nêu LateFusion-F cao nhất; `main.pdf` biên dịch lại với hình mới; README demo bỏ Docker đã xoá |
 | Góp ý buổi họp 23/10 | Xong 8/9 việc của báo cáo và demo (bảng dưới); còn việc nộp báo cáo giữa kỳ (mục 2.3) |
@@ -105,14 +107,14 @@ trạng thái theo commit `e053c39`.
 | 3 | Dữ liệu | Lọc khách và sản phẩm từ 10 giao dịch | Hoàn thành | k-core 10: còn 8.039 khách (mẫu phát triển), 7.994 khách (mẫu kiểm định) |
 | 4 | Dữ liệu | Lưu dữ liệu đã lọc ra file, mọi mô hình đọc cùng file | Hoàn thành | `outputs/data/*.csv.gz`, kiểm MD5 theo `manifest.json` |
 | 5 | Dữ liệu | Đánh giá cuối trên mẫu khách chưa từng dùng | Hoàn thành | Mẫu kiểm định là khối 2 |
-| 6 | Dữ liệu | Dữ liệu đối chứng Amazon 5-core | Hoàn thành | Mục 4; báo cáo mục 4.4 (Bảng 4.11–4.19), Chương 5, tóm tắt |
+| 6 | Dữ liệu | Dữ liệu đối chứng Amazon 5-core | Hoàn thành | Mục 4; báo cáo mục 4.4 (Bảng 4.10–4.17), Chương 5, tóm tắt |
 | 7 | Mô hình | Chỉ một mô hình đề xuất | Hoàn thành | Báo cáo gọi thống nhất "mô hình đề xuất (NeuMF-F)" |
-| 8 | Mô hình | Baseline ba nhóm: đơn lẻ, học máy truyền thống, chuyên biệt cho gợi ý | Hoàn thành | Bảng 3.5 (ba nhóm); Bảng 4.4 và 4.13 xếp theo nhóm. Mô hình lai truyền thống Hybrid-CBCF (mục 8.5): Thuật toán 3.6, Bảng 4.3, mục 4.3.4 (Bảng 4.8), Bảng 4.16. Cách xếp nhóm là đề xuất của nhóm, chờ cô xác nhận |
-| 9 | Đánh giá | Báo cáo ở K = 10, 15, 20 (bỏ K = 5 ngày 24/10) | Hoàn thành | Bảng 4.5–4.6 (H&M), 4.14–4.15 (Amazon); K = 15 tính từ hạng đã lưu, đã ghi vào PREREG mục 10 |
+| 8 | Mô hình | Baseline ba nhóm: đơn lẻ, học máy truyền thống, chuyên biệt cho gợi ý | Hoàn thành | Bảng 3.3 (ba nhóm); Bảng 4.3 và 4.12 xếp theo nhóm. Mô hình lai truyền thống Hybrid-CBCF (mục 8.5): Thuật toán 3.6, mục 4.2 (Bảng 4.2), mục 4.3.4 (Bảng 4.7), Bảng 4.15. Cách xếp nhóm là đề xuất của nhóm, chờ cô xác nhận |
+| 9 | Đánh giá | Báo cáo ở K = 10, 15, 20 (bỏ K = 5 ngày 24/10) | Hoàn thành | Bảng 4.4–4.5 (H&M), 4.13–4.14 (Amazon); K = 15 tính từ hạng đã lưu, đã ghi vào PREREG mục 10 |
 | 10 | Đánh giá | Đường ống: đặc trưng → huấn luyện → lưu mô hình → suy diễn | Hoàn thành | Hình 3.1; báo cáo mục 3.8, Thuật toán 3.7; demo chỉ nạp checkpoint |
 | 11 | Báo cáo | Ba nghiên cứu nền tảng và bảng đối chiếu số liệu tương đối | Hoàn thành | Bảng 2.1 (báo cáo mục 2.6): He et al. 2017, Rendle et al. 2020, luận án của cô |
 | 12 | Báo cáo | Vẽ lại hình mô hình: kích thước ma trận, σ → sắp xếp → Top-K, không có ô đánh giá | Hoàn thành | Hình 2.1 (NeuMF), Hình 3.4 (NeuMF-F, vẽ lại lần hai theo góp ý 23/10) |
-| 13 | Báo cáo | Vẽ lại đường ống, tách riêng quy trình đánh giá | Hoàn thành | Hình 3.1 (đường ống), Hình 3.5 (quy trình đánh giá); thêm Hình 3.2 (xử lý dữ liệu), Hình 3.3 (chia theo thời gian) |
+| 13 | Báo cáo | Vẽ lại đường ống, tách riêng quy trình đánh giá | Hoàn thành | Hình 3.1 (quy trình huấn luyện và đánh giá), Hình 3.5 (quy trình đánh giá); thêm Hình 3.2 (xử lý dữ liệu), Hình 3.3 (chia theo thời gian) |
 | 14 | Báo cáo | Mã giả các thuật toán | Hoàn thành | Thuật toán 3.1–3.7 (3.6: mô hình lai truyền thống) |
 | 15 | Báo cáo | Trình bày tiền xử lý thẳng thắn, thống nhất tên gọi | Hoàn thành | Báo cáo mục 3.2; bỏ "mẫu A/B", "v1/v2" |
 | 16 | Báo cáo | Khởi đầu lạnh: khách mới thì gợi ý sản phẩm phổ biến | Hoàn thành | Báo cáo mục 2.1.4, 3.8, 3.9, 5.3; sửa câu "API báo lỗi" |
@@ -171,8 +173,8 @@ báo cáo; từ 11/11 các hình sơ đồ sinh bằng `image/src/hinh_bao_cao.p
 | Kiểm định, bảng, hình, macro (kể cả theo K) | 100% | Đã commit |
 | Mô hình lai truyền thống (bổ sung) | 100% | Mã, kế hoạch, tinh chỉnh, chấm tập kiểm thử H&M và Amazon, nhận xét trong báo cáo |
 | Code và kiểm thử | 100% | 110/110 test; demo 21/21 (mục 10.3) |
-| Demo | 100% | Luôn có gợi ý; 4 ảnh trong báo cáo (Hình 3.7–3.10) và Bảng 3.7 số đo demo (`demo/scripts/benchmark_demo.py`, kết quả `outputs/demo/benchmark.json`); có ảnh sản phẩm thật cho cả H&M và Amazon |
-| Báo cáo | 100% (bản nộp 12/11) | `main.pdf` 98 trang; đủ kết quả, kể cả Hybrid-CBCF; sửa theo góp ý 23/10; trình bày lựa chọn của nhóm theo tên đề tài; rút gọn theo skill định dạng; kiểm văn phong 0 cảnh báo; `check-report` khớp. Nếu cô trả lời 5 câu hỏi khác đề xuất của nhóm thì sửa theo |
+| Demo | 100% | Luôn có gợi ý; 4 ảnh trong báo cáo (Hình 3.7–3.10); độ trễ trung vị nêu trong mục 3.9.3 (`demo/scripts/benchmark_demo.py`, kết quả `outputs/demo/benchmark.json`; bảng số đo demo đã bỏ ngày 02/12); có ảnh sản phẩm thật cho cả H&M và Amazon |
+| Báo cáo | 100% (bản final 02/12) | `main.pdf` 96 trang, 24 bảng; đủ kết quả, kể cả Hybrid-CBCF; sửa theo góp ý 23/10; trình bày lựa chọn của nhóm theo tên đề tài; rút gọn theo skill định dạng; kiểm văn phong 0 cảnh báo; `check-report` khớp. Nếu cô trả lời 5 câu hỏi khác đề xuất của nhóm thì sửa theo |
 | Slide, poster | 100% (bản nộp 12/11) | `Slide_DACNTT.pptx` 15 trang, `Poster_DACNTT.pdf`, cùng sơ đồ, màu và cách trình bày với báo cáo |
 | Chuẩn bị bảo vệ | Một phần | `van_dap.md` viết lại cho hội đồng (20/10), thêm câu 5.4.6 về nguồn gốc cải thiện (12/11), thêm Phần 0 "10 câu dễ bị hỏi nhất" có trả lời ngắn và câu hỏi nối tiếp (18/11); còn luyện thuyết trình, vấn đáp và gửi cô checkpoint |
 
@@ -215,7 +217,7 @@ báo cáo; từ 11/11 các hình sơ đồ sinh bằng `image/src/hinh_bao_cao.p
 - Cột "lúc tinh chỉnh" chỉ dùng để chọn cấu hình, không cùng thang với cột tập kiểm thử (khác mẫu khách, cửa sổ kiểm thử
   dài gấp đôi).
 
-### 3.3 Theo K (báo cáo mục 4.3.2, Bảng 4.5–4.6 chỉ trình bày K = 10, 15, 20; cột K = 5 dưới đây để tham khảo)
+### 3.3 Theo K (báo cáo mục 4.3.2, Bảng 4.4–4.5 chỉ trình bày K = 10, 15, 20; cột K = 5 dưới đây để tham khảo)
 
 NeuMF-F, trung bình qua 5 seed:
 
@@ -275,7 +277,7 @@ NeuMF-F, trung bình qua 5 seed:
 | NeuMF-F so với baseline? | Hơn cả 5 baseline trong họ so sánh: BPR-MF, ItemKNN, UserKNN, MostPopular-Recent, Content |
 | NeuMF chỉ dùng ID so với MF? | Không khác biệt có ý nghĩa — cùng kết luận với giai đoạn phát triển ban đầu, trên mẫu khách mới |
 
-### 3.7 Phân tích bổ sung: mô hình lai truyền thống Hybrid-CBCF (báo cáo mục 4.3.4, Bảng 4.8)
+### 3.7 Phân tích bổ sung: mô hình lai truyền thống Hybrid-CBCF (báo cáo mục 4.3.4, Bảng 4.7)
 
 Chấm một lần ngày 13/10/2026 (commit `fcf33f3`, máy chỉ có CPU, dưới 1 phút), nhật ký `bosung_hybrid_hm`. Cách kết hợp và
 trọng số chọn trên tập xác thực của mẫu phát triển (mục 8.5). Không thuộc họ 10 so sánh; hạng tính trên 15 mô hình.
@@ -315,7 +317,7 @@ Dữ liệu và cách chia: mục 7.6.
 | Chạy thử trước khi đăng ký | 22:08 ngày 10/10: một script khác chạy thử trên tập xác thực Amazon (Random, MostPopular, BPR-MF, 1 epoch, mốc khác), không mở tập kiểm thử. Ghi ở `PREREG_amazon.md` mục 9; không quyết định nào dựa trên số đó |
 | File | `outputs/amazon/final/`; đọc nhanh ở `ket_qua.txt` |
 
-### 4.2 Kết quả trên tập kiểm thử Amazon (5 seed; báo cáo Bảng 4.13)
+### 4.2 Kết quả trên tập kiểm thử Amazon (5 seed; báo cáo Bảng 4.12)
 
 | Hạng | Mô hình | NDCG@10 | HR@10 |
 |---|---|---|---|
@@ -334,11 +336,11 @@ Dữ liệu và cách chia: mục 7.6.
 | 13 | Most Popular | 0,00872 | 0,03744 |
 | 14 | Random | 0,00101 ± 0,00028 | 0,00446 |
 
-Theo K (báo cáo Bảng 4.14–4.15): LateFusion-F cao nhất ở mọi K và cả bốn độ đo. NeuMF-F và GMF-F bám sát nhau: GMF-F
+Theo K (báo cáo Bảng 4.13–4.14): LateFusion-F cao nhất ở mọi K và cả bốn độ đo. NeuMF-F và GMF-F bám sát nhau: GMF-F
 cao hơn một chút ở NDCG@K; NeuMF-F cao hơn một chút ở Recall@K, HR@K và Precision@K từ K = 10 trở lên. NDCG@K của
 NeuMF-F: 0,02450 / 0,03277 / 0,03751 / 0,04144 ở K = 5 / 10 / 15 / 20.
 
-### 4.3 Họ 10 so sánh, đặt cạnh kết luận của H&M (báo cáo Bảng 4.17–4.18)
+### 4.3 Họ 10 so sánh, đặt cạnh kết luận của H&M (báo cáo Bảng 4.16 và mục 4.4.3)
 
 | # | So sánh | Chênh (Amazon) | Khoảng tin cậy 95% của A − B | p Holm | Kết luận Amazon | Kết luận H&M |
 |---|---|---|---|---|---|---|
@@ -367,7 +369,7 @@ MostPopular-Recent. Hai so sánh có BPR-MF ở Amazon chỉ nên đọc kèm c�
 | (2) NeuMF-F so với GMF-F, MLP-F, LateFusion-F | **Chỉ đúng một phần.** Vẫn ngang GMF-F; lợi thế so với MLP-F không còn; LateFusion-F **tốt hơn** NeuMF-F có ý nghĩa |
 | (3) NeuMF chỉ dùng ID so với BPR-MF | **Không đối chiếu được.** Chênh +72,9% nhiều khả năng do cấu hình của BPR-MF không hợp với Amazon; không tinh chỉnh nên không tách được nguyên nhân |
 
-### 4.5 Ablation và độ phủ (seed 42; báo cáo Bảng 4.19)
+### 4.5 Ablation và độ phủ (seed 42; báo cáo Bảng 4.17)
 
 - **Ablation (bản đầy đủ = 0,03378):** bỏ **đặc trưng thời gian −31,6%** và bỏ **thuộc tính sản phẩm −14,4%** (khoảng tin
   cậy không chứa 0); bỏ văn bản −9,8% và bỏ thông tin khách +1,3% (khoảng tin cậy chứa 0). Trên Amazon, "thông tin khách"
@@ -376,7 +378,7 @@ MostPopular-Recent. Hai so sánh có BPR-MF ở Amazon chỉ nên đọc kèm c�
   Popular và MostPopular-Recent thấp nhất (0,2% và 0,3%).
 - **Số epoch chọn của NeuMF-F theo seed:** 4, 5, 3, 6, 9; huấn luyện khoảng 4,1 phút mỗi seed.
 
-### 4.6 Hybrid-CBCF trên Amazon (phân tích bổ sung; báo cáo mục 4.4.2, Bảng 4.16)
+### 4.6 Hybrid-CBCF trên Amazon (phân tích bổ sung; báo cáo mục 4.4.2, Bảng 4.15)
 
 Dùng nguyên cách kết hợp và trọng số chọn trên H&M, không chọn lại; chấm một lần ngày 13/10/2026 (nhật ký
 `bosung_hybrid_amazon`).
@@ -439,7 +441,15 @@ huấn luyện trước mốc, trừ món khách đã mua — rồi xếp giảm
 
 ### 6.2 Câu hỏi nghiên cứu
 
-Trả lời bằng **họ 10 so sánh** đăng ký trước (cách kiểm định ở mục 9.3). Cùng họ này được chạy lại trên Amazon Beauty.
+Ba câu hỏi nghiên cứu trong báo cáo (mục 1.1.3, viết lại 02/12/2026):
+
+1. Mô hình NeuMF-F có cho kết quả khuyến nghị tốt hơn các mô hình đối chứng trên dữ liệu H&M hay không?
+2. Việc bổ sung đặc trưng giúp mô hình lai cải thiện kết quả khuyến nghị đến mức nào, và nhóm đặc trưng nào có ảnh
+   hưởng lớn nhất?
+3. Kết hợp hai nhánh MF và DNN trong cùng một mô hình có hiệu quả hơn dùng từng nhánh riêng lẻ, hoặc huấn luyện riêng
+   hai nhánh rồi trộn điểm, hay không?
+
+Các câu hỏi được trả lời bằng **họ 10 so sánh** đăng ký trước (cách kiểm định ở mục 9.3). Cùng họ này được chạy lại trên Amazon Beauty.
 
 | Câu hỏi | So sánh |
 |---|---|
@@ -703,7 +713,7 @@ hình" vẫn tính trên 14 mô hình đăng ký trước.
 
 Theo góp ý "baseline ba nhóm" (họp 04/10), nhóm học máy truyền thống cần một mô hình lai truyền thống để đối chiếu với mô
 hình lai học sâu của đề tài. Kế hoạch đăng ký bổ sung: `audit/PREREG_bosung.md` (13/10/2026); mã:
-`src/baselines/hybrid.py`, `scripts/6_bosung.py`; báo cáo mục 4.2 (Bảng 4.3), 4.3.4 (Bảng 4.8), 4.4.2 (Bảng 4.16),
+`src/baselines/hybrid.py`, `scripts/6_bosung.py`; báo cáo mục 4.2 (Bảng 4.2), 4.3.4 (Bảng 4.7), 4.4.2 (Bảng 4.15),
 Thuật toán 3.6.
 
 - **Theo chương 3 luận án của cô:** ba mô hình đơn lẻ truyền thống — lọc nội dung, lọc cộng tác theo người dùng, theo
@@ -843,7 +853,7 @@ Lệnh chạy chi tiết: `neumf_project/README.md` mục 3.
   cạnh Hybrid-CBCF) khi đã có kết quả chấm bổ sung (`outputs/*/final/bosung/results.json`, đã có cho cả hai bộ); nếu
   thiếu, demo ẩn nó kèm lệnh cần chạy, để không chấm tập kiểm thử ngoài kế hoạch. Dashboard đọc bảng `bosung/` (14 mô
   hình + Hybrid-CBCF, dấu *) và có thẻ kiểm định họ bổ sung B1–B2.
-- Ảnh trong báo cáo: Hình 3.7 (cửa hàng, so sánh NeuMF-F và NeuMF), Hình 3.8 (thẻ sản phẩm và khách có gu giống), Hình 3.9 (khách mới), Hình 3.10 (màn hình kết quả); Bảng 3.7 số đo demo.
+- Ảnh trong báo cáo: Hình 3.7 (cửa hàng, so sánh NeuMF-F và NeuMF), Hình 3.8 (thẻ sản phẩm và khách có gu giống), Hình 3.9 (khách mới), Hình 3.10 (màn hình kết quả); độ trễ trung vị nêu trong mục 3.9.3.
 
 ### 10.3 Kiểm thử
 
@@ -881,13 +891,13 @@ Số mục, bảng, hình và thuật toán trong bảng này là số của bá
 
 | Phần | Nội dung hiện tại |
 |---|---|
-| Chương 1 | Mục tiêu và phạm vi có thêm kiểm chứng Amazon và cách xử lý khách mới; bố cục theo các mục mới |
+| Chương 1 | 1.1.1 bài toán trên dữ liệu H&M; 1.1.2 nhân tử hoá ma trận và mô hình lai NeuMF; 1.1.3 khoảng trống "chỉ dùng ID", mô hình đề xuất và ba câu hỏi nghiên cứu; 1.2 mục tiêu chung và 5 mục tiêu cụ thể, phạm vi; 1.3 phương pháp (Hình 1.1); 1.4 ý nghĩa; 1.5 bố cục |
 | Chương 2 | Hình 2.1 (NeuMF) vẽ lại với kích thước ma trận; mục 2.6 và Bảng 2.1 ba nghiên cứu nền tảng (hàng của đề tài có kết quả NDCG@10, 06/11); đoạn cold start cập nhật |
-| Chương 3 | Hình 3.1 đường ống, Hình 3.2 xử lý dữ liệu, Hình 3.3 chia theo thời gian, Hình 3.4 NeuMF-F, Hình 3.5 quy trình đánh giá; Thuật toán 3.1–3.7 (3.6: chọn cách kết hợp của mô hình lai truyền thống); mục 3.7 nguyên tắc đánh giá; mục 3.8 suy luận Top-K và khách mới; mục 3.9 demo (Hình 3.6 kiến trúc, Hình 3.7–3.10 ảnh demo) |
-| Chương 4 | 4.1 thiết lập thực nghiệm (Bảng 4.1 điều kiện chung); 4.2 tinh chỉnh (Bảng 4.2–4.3); 4.3 đánh giá cuối H&M (Bảng 4.4–4.10, Hình 4.1–4.4; theo K: Bảng 4.5–4.6; Hybrid-CBCF: mục 4.3.4, Bảng 4.8); 4.4 kiểm chứng Amazon (Bảng 4.11–4.19); 4.5 nguồn gốc của phần cải thiện (Bảng 4.20, bảy yếu tố đã loại trừ); 4.6 phạm vi của kết luận; 4.7 thảo luận và trả lời ba câu hỏi nghiên cứu. Mọi số qua macro tự sinh |
+| Chương 3 | Bảng 3.1 quy mô dữ liệu, 3.2 đặc trưng, 3.3 ba nhóm mô hình đối chứng, 3.4 không gian tinh chỉnh; Hình 3.1 quy trình huấn luyện và đánh giá, Hình 3.2 xử lý dữ liệu, Hình 3.3 chia theo thời gian, Hình 3.4 NeuMF-F, Hình 3.5 quy trình đánh giá; Thuật toán 3.1–3.7 (3.6: chọn cách kết hợp của mô hình lai truyền thống); mục 3.7 nguyên tắc đánh giá; mục 3.8 suy luận Top-K và khách mới; mục 3.9 demo (Hình 3.6 kiến trúc, Hình 3.7–3.10 ảnh demo) |
+| Chương 4 | 4.1 thiết lập thực nghiệm (Bảng 4.1 điều kiện chung); 4.2 tinh chỉnh (Bảng 4.2); 4.3 đánh giá cuối H&M (Bảng 4.3–4.9, Hình 4.1–4.4; theo K: Bảng 4.4–4.5; Hybrid-CBCF: mục 4.3.4, Bảng 4.7); 4.4 kiểm chứng Amazon (Bảng 4.10–4.17); 4.5 nguồn gốc của phần cải thiện (Bảng 4.18, bảy yếu tố đã loại trừ); 4.6 phạm vi của kết luận; 4.7 thảo luận và trả lời ba câu hỏi nghiên cứu. Mọi số qua macro tự sinh |
 | Chương 5, tóm tắt Việt/Anh | Chương 5: kết quả đạt được (Bảng 5.1), kết luận (LateFusion-F có NDCG@10 trung bình cao nhất trên cả hai bộ), hạn chế và hướng phát triển. Tóm tắt Việt, Anh có đoạn kết quả, mỗi bản một trang. Không có phụ lục: kế hoạch đăng ký trước, nhật ký mở tập kiểm thử và mã nguồn được trích như tài liệu tham khảo; hướng dẫn chạy mã nguồn ở README |
 | Kiểm tra | `python run.py check-report`: 75/75 câu nhận xét khớp số liệu; không còn số chép tay cũ trong tài liệu md; đủ mọi macro, bảng, hình |
-| Biên dịch | `main.pdf` 98 trang (12/11) (XeLaTeX + Biber, `compile.bat`); 7 thuật toán; không lỗi, không tham chiếu treo |
+| Biên dịch | `main.pdf` 96 trang (02/12) (XeLaTeX + Biber, `compile.bat`); 24 bảng, 7 thuật toán; không lỗi, không tham chiếu treo |
 | Chương 2, 4 (bổ sung 13/10) | C2 mục 2.1.1: mô hình lai truyền thống (phân loại của Burke, chương 3 luận án của cô); C4 mục 4.2: bảng ba nhóm mô hình đối chứng + mô tả Hybrid-CBCF, sửa mô tả Content (ba thuộc tính, không phải bốn); 4.3: bảng các cách kết hợp; 4.4: mục "Phân tích bổ sung"; 4.5, 4.8, Chương 5: câu về Hybrid-CBCF bằng macro |
 | Văn phong (sửa 13–14/10) | Viết lại Chương 1–5, tóm tắt và phụ lục: không in đậm trong thân bài; câu ngắn, bỏ gạch ngang chèn ý; thuật ngữ tiếng Việt thống nhất (mô hình đối chứng, vector nhúng, hợp nhất sớm/muộn, xếp hạng toàn bộ, phân tích bóc tách); mỗi nguồn trích ở chỗ dùng, không trích trong tóm tắt và Chương 4–5; bảng kiểu booktabs; chú thích bảng, hình ngắn, chi tiết chuyển xuống ghi chú hoặc thân bài; Phụ lục A còn 36 nguồn, đúng các nguồn được trích trong thân bài. Ngày 14/10: tách các câu dài; tóm tắt bỏ số liệu; bỏ khỏi báo cáo mọi chi tiết tình trạng mã nguồn (MD5, mã băm, nhật ký, commit, bộ kiểm thử tự động, tệp đặc trưng); gộp các ý lặp giữa các chương; bỏ đoạn liệt kê số rời rạc ở Chương 4 (số đã có trong bảng); viết lại Chương 5; bỏ Phụ lục B |
 | Chờ cô | Xác nhận cách xếp ba nhóm và mô hình lai truyền thống; ý kiến về các câu hỏi còn lại (mục 2.3 của file này) |
@@ -907,7 +917,7 @@ Số mục, bảng, hình và thuật toán trong bảng này là số của bá
     `_rerun`;
   - 5 dòng Amazon (`amazon_kiemdinh_seed<N>`), từ 23:11 ngày 10/10 đến 01:37 ngày 11/10.
 - Không đặt số của giai đoạn phát triển ban đầu hay số khối 1 cạnh số của bản cuối. Không gộp số của H&M và Amazon; chỉ
-  đặt cạnh **kết luận** (Bảng 4.18).
+  đặt cạnh **kết luận** (báo cáo mục 4.4.3).
 - Kết quả chỉ chép tay ở hai nơi: file này và `van_dap.md`. Khi số đổi, `check-report` liệt kê các dòng còn ghi số cũ.
 - **Mô hình lai truyền thống:** đã chấm xong cả hai bộ (nhật ký `bosung_hybrid_hm`, `bosung_hybrid_amazon`); không chạy
   lại `bosung-final` (khoá kiểm thử từ chối khi đã có dòng nhật ký). Kết quả gắn với commit `fcf33f3`, mã băm mã nguồn
@@ -955,7 +965,7 @@ hoặc bằng chứng; **Một phần** = làm được một phần, phần cò
 | 4 | Lọc cộng tác hoạt động thế nào | **Đạt** | Báo cáo mục 2.1.2, 3.3.1; `van_dap.md` câu 5.2.7 | — |
 | 5 | Khởi đầu lạnh | **Một phần** | Khách mới: gợi ý sản phẩm phổ biến (báo cáo mục 3.7, demo). Bản đầu kế hoạch (khối 1) đã thử đưa sản phẩm mới vào đánh giá: NDCG@10 trên nhóm này của mọi mô hình dưới 0,002; bản cuối bỏ sản phẩm chưa có người mua theo góp ý | Không đo chất lượng gợi ý cho khách mới và sản phẩm mới — ghi là hạn chế và hướng phát triển |
 | 6 | NDCG và các chỉ số | **Đạt** | NDCG, Recall, HR, Precision ở K = 10, 15, 20 cho cả hai bộ; ví dụ tính tay ở `van_dap.md` câu 5.3.5 | — |
-| 7 | Trình bày kết quả | **Đạt** | Bảng, hình, macro tự sinh; `ket_qua.txt`; 75/75 câu nhận xét khớp số liệu; PDF 98 trang | — |
+| 7 | Trình bày kết quả | **Đạt** | Bảng, hình, macro tự sinh; `ket_qua.txt`; 75/75 câu nhận xét khớp số liệu; PDF 96 trang (02/12) | — |
 | 8 | Vai trò của MF | **Đạt** | BPR-MF, GMF; nhánh GMF-F là thành phần mạnh nhất của NeuMF-F (GMF-F ngang NeuMF-F trên cả hai bộ) | — |
 | 9 | Mô hình lai thực sự | **Đạt** | NeuMF-F = MF + DNN + đặc trưng; hơn NeuMF chỉ dùng ID 43,8% (H&M) và 65,7% (Amazon), có ý nghĩa | — |
 | 10 | Transformer, Temporal, BERT | **Một phần** | Dùng mô tả văn bản (TF-IDF + SVD). Ablation: bỏ văn bản −2,7% (H&M), −9,8% (Amazon), khoảng tin cậy chứa 0 ở cả hai | BERT, Transformer là hướng phát triển (cô ghi không bắt buộc) |
@@ -963,8 +973,8 @@ hoặc bằng chứng; **Một phần** = làm được một phần, phần cò
 | 12 | Early fusion | **Đạt** | NeuMF-F (và NeuMF) là early fusion theo định nghĩa trong luận án của cô | — |
 | 13 | Late fusion | **Đạt** | LateFusion-F; so sánh #4: trên H&M cao hơn NeuMF-F 2,2% nhưng **không khác biệt có ý nghĩa**; trên Amazon **tốt hơn có ý nghĩa** (NeuMF-F thấp hơn 12,5%) | — |
 | 14 | Baseline; lai có hơn trước khi lai | **Đạt** | Trên H&M, NeuMF-F hơn NeuMF, MLP-F, BPR-MF, ItemKNN, UserKNN, MostPopular-Recent, Content; ngang GMF-F. Trên Amazon hơn NeuMF và cả năm baseline. Phân tích bổ sung: NeuMF-F hơn mô hình lai truyền thống Hybrid-CBCF trên cả hai bộ (+25,8%, +23,0%) | Baseline đã trình bày theo ba nhóm; chờ cô xác nhận cách xếp |
-| 15 | Sơ đồ kiến trúc | **Đạt** | Hình 2.1 (NeuMF) và 3.4 (NeuMF-F) vẽ lại theo góp ý 04/10 và 23/10; Hình 3.1 (đường ống), 3.2 (xử lý dữ liệu), 3.3 (chia theo thời gian), 3.5 (quy trình đánh giá); Hình 2.2 (hai cách hợp nhất), 3.6 (kiến trúc demo); ảnh demo Hình 3.7–3.8; bộ sơ đồ cho slide ở `image/` | — |
-| 16 | Mô hình "variational" | **Chưa** | Không đưa vào báo cáo (phạm vi chốt 20/10, báo cáo rút gọn còn 98 trang) | Buổi họp 04/10 không nêu lại. Tập kiểm thử đã mở, nên nếu cô yêu cầu thì chỉ thêm được dưới dạng **thăm dò sau kiểm thử**, ghi lệch kế hoạch, không đưa vào họ 10 so sánh |
+| 15 | Sơ đồ kiến trúc | **Đạt** | Hình 2.1 (NeuMF) và 3.4 (NeuMF-F) vẽ lại theo góp ý 04/10 và 23/10; Hình 3.1 (quy trình huấn luyện và đánh giá), 3.2 (xử lý dữ liệu), 3.3 (chia theo thời gian), 3.5 (quy trình đánh giá); Hình 2.2 (hai cách hợp nhất), 3.6 (kiến trúc demo); ảnh demo Hình 3.7–3.8; bộ sơ đồ cho slide ở `image/` | — |
+| 16 | Mô hình "variational" | **Chưa** | Không đưa vào báo cáo (phạm vi chốt 20/10, báo cáo final 96 trang) | Buổi họp 04/10 không nêu lại. Tập kiểm thử đã mở, nên nếu cô yêu cầu thì chỉ thêm được dưới dạng **thăm dò sau kiểm thử**, ghi lệch kế hoạch, không đưa vào họ 10 so sánh |
 | 17 | Lộ trình 10 bước | **Đạt** | Bước 1–10 đều có kết quả, kể cả phần thảo luận Chương 4 | — |
 
 **Tổng: 14/17 Đạt, 2/17 Một phần, 1/17 Chưa.**

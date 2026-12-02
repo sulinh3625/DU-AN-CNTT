@@ -624,11 +624,11 @@ s = slide("Mục tiêu và câu hỏi nghiên cứu", "Chương 1 · Tổng quan
           "Khoảng 20 giây. Ba câu hỏi; phần kết quả và slide kết luận trả lời lần lượt từng câu. Câu hỏi 1 là câu hỏi "
           "chính.", panel=True)
 text(s, L, 1.88, 11.0, 0.5, [[("Mục tiêu: ", {"bold": True}),
-                             ("bổ sung đặc trưng vào NeuMF và đánh giá trên hai bộ dữ liệu thực tế.", {})]],
+                             ("xây dựng và đánh giá mô hình lai NeuMF-F (MF + DNN, có đặc trưng).", {})]],
      size=19, color=WHITE)
-qs = [("chart-bar", "Câu hỏi 1", "NeuMF-F có khuyến nghị tốt hơn các mô hình đối chứng được tinh chỉnh đầy đủ không?"),
-      ("stack-2", "Câu hỏi 2", "Đặc trưng có giúp không, và nhóm đặc trưng nào đóng góp nhiều nhất?"),
-      ("git-merge", "Câu hỏi 3", "Ghép hai nhánh có tốt hơn dùng từng nhánh riêng, và nên hợp nhất sớm hay muộn?")]
+qs = [("chart-bar", "Câu hỏi 1", "NeuMF-F có cho kết quả khuyến nghị tốt hơn các mô hình đối chứng trên H&M không?"),
+      ("stack-2", "Câu hỏi 2", "Bổ sung đặc trưng cải thiện kết quả đến mức nào, nhóm đặc trưng nào ảnh hưởng lớn nhất?"),
+      ("git-merge", "Câu hỏi 3", "Ghép hai nhánh trong một mô hình có hiệu quả hơn từng nhánh riêng hoặc trộn điểm không?")]
 nhom = []
 for k, (ic, h_, q) in enumerate(qs):
     d, x = 3.05, 0.95 + k * 3.95
@@ -993,12 +993,12 @@ s = slide("Kết luận", "Chương 5 · Kết luận",
 tra_loi = [("chart-bar", "Câu hỏi 1 · Có tốt hơn đối chứng?",
             f"Có. Vượt có ý nghĩa mọi mô hình học máy truyền thống trên cả hai bộ; cao hơn NeuMF chỉ dùng ID "
             f"{M['vsig-1-rel']} (H&M), {M['asig-1-rel']} (Amazon)."),
-           ("stack-2", "Câu hỏi 2 · Đặc trưng có giúp không?",
-            f"Có. Đặc trưng thời gian đóng góp nhiều nhất: bỏ đi làm NDCG@10 giảm "
+           ("stack-2", "Câu hỏi 2 · Đặc trưng cải thiện đến mức nào?",
+            f"Cải thiện rõ so với chỉ dùng ID. Đặc trưng thời gian ảnh hưởng lớn nhất: bỏ đi làm NDCG@10 giảm "
             f"{M['vabl-AblTime-rel'].lstrip('−-')} (H&M), {M['aabl-AblTime-rel'].lstrip('−-')} (Amazon)."),
-           ("git-merge", "Câu hỏi 3 · Hợp nhất sớm hay muộn?",
-            "Cả hai đều hưởng lợi từ đặc trưng. Hợp nhất sớm gọn, huấn luyện nhanh hơn; hợp nhất muộn NDCG@10 "
-            "cao hơn.")]
+           ("git-merge", "Câu hỏi 3 · Ghép chung có hiệu quả hơn?",
+            "Các cách ghép cho kết quả gần nhau: NeuMF-F tương đương nhánh GMF-F; hợp nhất muộn NDCG@10 cao hơn, "
+            "hợp nhất sớm gọn và huấn luyện nhanh hơn.")]
 hang = []
 for k, (ic, q, a) in enumerate(tra_loi):
     y = 1.98 + k * 1.42

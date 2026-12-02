@@ -1,7 +1,8 @@
 # Chuẩn bị bảo vệ trước hội đồng — Mô hình gợi ý lai NeuMF-F
 
 Tài liệu này để cả nhóm nắm toàn bộ đề tài và trả lời thống nhất trước hội đồng. Số mục, số bảng, số hình ghi theo
-bản báo cáo viết gọn ngày 24/11/2026 (số mục, bảng, hình giữ nguyên như bản 18/11; phần demo có Bảng 3.7 số đo, Hình 3.8–3.9, hình kết quả demo là Hình 3.10, bảng điểm cuối API được thay bằng đoạn văn). Mọi số
+bản báo cáo final ngày 02/12/2026 (96 trang, 24 bảng; số mục, hình và thuật toán như bản 24/11, riêng mục 2.2.2 nay là
+BPR và 2.2.3 là hạn chế của tích vô hướng; ảnh demo là Hình 3.7–3.10). Mọi số
 liệu ở đây khớp với báo cáo và tệp kết quả cuối `neumf_project/outputs/*/final/` (kiểm bằng `python run.py
 check-report` và đối chiếu từng số ngày 26/11/2026). Bản 26/11 viết lại Câu 1 về LateFusion-F (câu trọng tâm) và thêm
 Phần 0.2, 0.3, 5.7, 5.8, 9. Bản 27/11 thêm mục (g) ở Câu 1 (điểm yếu của LateFusion-F, có đếm bộ nhớ và đo thời gian
@@ -14,6 +15,15 @@ giữ nguyên:
 - Công thức không còn đánh số, khi dẫn thì dẫn theo mục (Phần 8).
 - Bỏ công thức MF lặp ở mục 1.1.2 và công thức BCE lặp ở mục 3.5.2, nay chỉ ghi $\mathcal{L} = \mathcal{L}_{BCE} + \lambda\|\Theta\|^2$.
 - Các mục liệt kê mở đầu bằng nhãn dùng dấu hai chấm ("Độ thưa dữ liệu: mỗi khách…").
+
+Bản final (02/12) khác bản 27/11 ở mấy điểm cần biết khi bị hỏi:
+- Bỏ 5 bảng: hai bảng lọc k-core (toàn bộ dữ liệu, mẫu phát triển), bảng số đo demo, bảng các cách kết hợp
+  Hybrid-CBCF và bảng đối chiếu kết luận H&M–Amazon. Các bảng sau đó lùi số; số bảng trong file này đã đổi theo.
+- Thân bài không còn dẫn "mục X.Y", Hình, Bảng, Thuật toán, và không còn ngoặc định nghĩa viết tắt (đã có danh mục).
+- Ba câu hỏi nghiên cứu và phần mục tiêu được viết lại (Phần 2.1). Mục 5.2 trả lời lần lượt ba câu hỏi.
+- Chương 1–3 không nói trước kết quả: đoạn "khảo sát ban đầu" ở đầu mục 3.7 đã bỏ, chỉ nói khi được hỏi.
+- Báo cáo không nhắc CPU, GPU, máy chạy hay "vượt quá tài nguyên tính toán". Lý do lấy mẫu và chọn k = 10 viết theo
+  thiết kế (câu 5.3.10). Hỏi máy chạy thì trả lời theo câu 5.6.2, 5.8.4.
 
 | Cần gì | Đọc phần |
 |---|---|
@@ -112,7 +122,7 @@ Kiểm định (so sánh số 4 trong họ 10 so sánh, NeuMF-F so với LateFus
 Lúc tinh chỉnh (tập xác thực của mẫu phát triển H&M): LateFusion-F 0,03556, NeuMF-F 0,03337. Trọng số chọn: w = 0,4 cho
 GMF-F, 0,6 cho MLP-F, giữ nguyên ở đánh giá cuối và trên Amazon.
 
-Nguồn: Bảng 4.2, 4.4, 4.7, 4.10, 4.13, 4.17 và mục 4.7 của báo cáo. Riêng số epoch, thời gian và độ phủ của GMF-F,
+Nguồn: Bảng 4.2, 4.3, 4.6, 4.9, 4.12, 4.16 và mục 4.7 của báo cáo. Riêng số epoch, thời gian và độ phủ của GMF-F,
 MLP-F trên Amazon không có bảng trong báo cáo, lấy từ `outputs/amazon/final/beyond.csv`.
 
 *(d) Mốc thời gian — chỉ đưa ra khi hội đồng nghi "chọn mô hình sau khi xem kết quả"*
@@ -189,10 +199,10 @@ Dùng khi bị hỏi "NeuMF-F hơn LateFusion-F ở điểm nào?". Nói các đ
 
 | Khía cạnh | NeuMF-F | LateFusion-F | Cách nói |
 |---|---|---|---|
-| Thời gian huấn luyện mỗi seed (Bảng 4.10, mục 4.7) | 15,2 phút (H&M); 4,1 phút (Amazon) | 30,1 phút (GMF-F 13,7 + MLP-F 16,4); 10,9 phút (6,1 + 4,9) | Gấp khoảng 2 lần trên H&M, khoảng 2,7 lần trên Amazon. |
+| Thời gian huấn luyện mỗi seed (Bảng 4.9, mục 4.7) | 15,2 phút (H&M); 4,1 phút (Amazon) | 30,1 phút (GMF-F 13,7 + MLP-F 16,4); 10,9 phút (6,1 + 4,9) | Gấp khoảng 2 lần trên H&M, khoảng 2,7 lần trên Amazon. |
 | Tổng số epoch phải chạy | 3,0 (H&M); 5,4 (Amazon) | 4,4 + 4,6 = 9,0; 14,0 + 8,0 = 22,0 | Một phần khoản tiết kiệm đến từ việc NeuMF-F dừng sớm hơn. Số epoch hai nhánh trên Amazon lấy từ `beyond.csv`, không có trong báo cáo. |
 | Số mạng phải huấn luyện, lưu và cập nhật | 1 | 2, cộng trọng số trộn $w$ | Mỗi lần có dữ liệu mới phải huấn luyện lại cả hai và giữ đúng cặp phiên bản. |
-| Độ phủ top-10, seed 42 (Bảng 4.10, mục 4.7) | 13,3% (H&M); 20,5% (Amazon) | 5,3%; 15,3% | Danh sách của LateFusion-F dồn vào ít sản phẩm hơn. |
+| Độ phủ top-10, seed 42 (Bảng 4.9, mục 4.7) | 13,3% (H&M); 20,5% (Amazon) | 5,3%; 15,3% | Danh sách của LateFusion-F dồn vào ít sản phẩm hơn. |
 | Dao động giữa 5 seed (độ lệch chuẩn NDCG@10) | 0,00147 (H&M); 0,00189 (Amazon) | 0,00212; 0,00180 | Chỉ nói "trên H&M LateFusion-F dao động nhiều hơn"; trên Amazon hai mức xấp xỉ nhau. |
 
 Điểm yếu về thiết kế, nói được mà không cần số:
@@ -214,12 +224,12 @@ Không được nói (đã kiểm, LateFusion-F không thua ở các mặt này)
   - Tệp mô hình: 3,86 MB so với 1,94 MB + 1,95 MB.
   - Các số trên đếm từ mô hình đã lưu của seed 42, không có trong báo cáo.
 - **"NeuMF-F trả kết quả nhanh hơn."** NeuMF-F chứa cả hai nhánh, nên khối lượng tính cho mỗi cặp gần bằng GMF-F cộng
-  MLP-F. Nhóm đo qua API demo ngày 27/11 trên laptop chỉ có CPU, theo cách đo của Bảng 3.7 (300 khách, seed 2026). Trung
+  MLP-F. Nhóm đo qua API demo ngày 27/11 trên laptop chỉ có CPU, theo cách đo của mục 3.9.3 (300 khách, seed 2026). Trung
   vị thời gian trả top-10:
   - H&M: NeuMF-F 18,9 ms, LateFusion-F 13,5 ms.
   - Amazon: 15,6 ms và 15,0 ms.
 
-  Số đo dao động giữa các lần chạy: Bảng 3.7 ghi NeuMF-F 16,1 ms. Lợi thế về thời gian của NeuMF-F chỉ nằm ở khâu
+  Số đo dao động giữa các lần chạy: báo cáo (mục 3.9.3) ghi trung vị khoảng 16 ms. Lợi thế về thời gian của NeuMF-F chỉ nằm ở khâu
   huấn luyện.
 - **"Tốn ít token hơn."** Đây không phải mô hình ngôn ngữ, nên không xử lý văn bản theo token. Mô tả sản phẩm đã được
   đổi thành vector TF-IDF 64 chiều trước khi vào mô hình, giống nhau cho cả hai. Nói "token" sẽ bị hiểu là nhầm loại mô
@@ -257,7 +267,7 @@ Mở: báo cáo mục 1.1.3 (lý do chọn hợp nhất sớm), 4.3.3 và 4.4.3 
   giảm 42,3% H&M, 31,6% Amazon). GMF-F ngang NeuMF-F (+2,6% H&M, −0,6% Amazon): nhánh MF có đặc trưng là phần cốt lõi.
 - Ý chốt: nên đầu tư vào dữ liệu đặc trưng trước khi làm mạng sâu hơn.
 - Hỏi nối tiếp: "Sao không so với Factorization Machines cùng đặc trưng?" → thừa nhận là hạn chế, đã ghi ở mục 5.3, 5.4;
-  nhánh GMF-F có đặc trưng về bản chất gần FM. Mở: mục 4.5 (Bảng 4.20).
+  nhánh GMF-F có đặc trưng về bản chất gần FM. Mở: mục 4.5 (Bảng 4.18).
 
 **Câu 5. Có rò rỉ dữ liệu không, sao không chia leave-one-out như bài NCF?**
 - Trả lời ngắn: không rò rỉ. Chia theo một mốc thời gian chung (huấn luyện trước 01/07/2020, xác thực 4 tuần, kiểm thử
@@ -302,7 +312,7 @@ Mở: báo cáo mục 1.1.3 (lý do chọn hợp nhất sớm), 4.3.3 và 4.4.3 
   Bài học: cập nhật doanh số theo thời gian và lịch sử mua đem lại nhiều hơn làm mạng phức tạp. Lấy mẫu vì xếp hạng toàn
   bộ trên dữ liệu đầy đủ là hàng chục tỷ cặp mỗi mô hình; mẫu lấy theo khách bằng hàm băm, giữ trọn lịch sử 2 năm.
 - Triển khai lớn: hai bước — hai tháp + tìm lân cận gần đúng lọc vài trăm ứng viên, NeuMF-F xếp hạng lại; huấn luyện lại
-  hằng tuần; đo bằng thử nghiệm A/B. Đo trên laptop chỉ dùng CPU (i5-1135G7): một danh sách Top-10 của NeuMF-F trả về trong trung vị 16,1 ms (H&M) và 11,3 ms (Amazon), 95% yêu cầu dưới 20 ms (báo cáo Bảng 3.7).
+  hằng tuần; đo bằng thử nghiệm A/B. Đo trên laptop chỉ dùng CPU (i5-1135G7): một danh sách Top-10 của NeuMF-F trả về trong trung vị 16,1 ms (H&M) và 11,3 ms (Amazon), 95% yêu cầu dưới 20 ms (số đo của nhóm; báo cáo mục 3.9.3 chỉ ghi trung vị).
 - Mở: mục 1.4.2, 5.2, 5.4.
 
 Cách trả lời câu khó: **thừa nhận ngắn → nêu lý do hoặc thiết kế đã xử lý → quay về điểm mạnh.** Không cãi, không vòng vo.
@@ -451,7 +461,7 @@ lời ngắn; chi tiết ở câu được dẫn. Ai trình bày phần nào th�
   trượt, để minh hoạ; kết quả trung bình nằm ở slide 8–9. Có thể chọn ngay một khách ngẫu nhiên trước hội đồng. Nếu
   NeuMF-F trượt ở khách đó thì bình thường: HR@10 khoảng 15%, tức phần lớn khách không có món đúng trong top-10.
 - "Phản hồi có nhanh không?" → Top-10 của NeuMF-F trả về trong trung vị 16,1 ms (H&M) và 11,3 ms (Amazon) trên laptop
-  chỉ dùng CPU; 95% yêu cầu dưới 19,0 ms và 15,2 ms (Bảng 3.7).
+  chỉ dùng CPU; 95% yêu cầu dưới 19,0 ms và 15,2 ms (số đo của nhóm; báo cáo mục 3.9.3 chỉ ghi trung vị).
 - "Số trên demo khác số trong báo cáo?" → Phần 7.
 
 **Slide 14 — Kết luận**
@@ -513,17 +523,17 @@ vẫn hơn nó 45,0%.
 Các mô hình này không có bước ngẫu nhiên khi huấn luyện, nên năm seed cho cùng một kết quả (mục 4.3.1). Mô hình có khởi
 tạo ngẫu nhiên thì dao động nhỏ, ví dụ NeuMF-F là 0,04003 ± 0,00147.
 
-**(m) "Bảng 4.10 ghi UserKNN chỉ 0,0 phút, NeuMF-F mất 15,2 phút mà chỉ hơn 28,5%. Mạng nơ-ron có đáng không?"**
+**(m) "Bảng 4.9 ghi UserKNN chỉ 0,0 phút, NeuMF-F mất 15,2 phút mà chỉ hơn 28,5%. Mạng nơ-ron có đáng không?"**
 Bảng làm tròn một chữ số. Trên mẫu này UserKNN mất khoảng 3 giây, ItemKNN khoảng 2 giây, vì ma trận tương đồng của
 khoảng 8 nghìn khách và 6,7 nghìn sản phẩm còn nhỏ. Có ba ý để trả lời:
 1. Phần hơn 28,5% NDCG@10 có ý nghĩa thống kê. Trên Amazon con số này là 30,8%.
 2. Huấn luyện là việc chạy định kỳ, không chạy trong lúc khách chờ. Lúc phục vụ, NeuMF-F trả một danh sách top-10 trong
-   khoảng 16 ms (Bảng 3.7).
+   khoảng 16 ms (mục 3.9.3).
 3. Khi dữ liệu lớn lên, ma trận tương đồng đầy đủ của KNN tăng theo bình phương số khách hoặc số sản phẩm. Chi phí huấn
    luyện mô hình học tham số chỉ tăng tuyến tính theo số tương tác (mục 2.1.2).
 
-Thời gian 0,1 phút của Hybrid-CBCF đo trên một máy khác (CPU i5, Bảng 4.1), nên không so trực tiếp với các mô hình còn
-lại. Mở: mục 4.3.6.
+Thời gian 0,1 phút của Hybrid-CBCF đo trên một máy khác (máy chỉ có CPU; báo cáo không ghi máy chạy), nên không so trực
+tiếp với các mô hình còn lại. Mở: mục 4.3.6.
 
 **(n) "Khách mới nhận danh sách Most Popular, trong khi MostPopular-Recent tốt hơn. Sao không dùng MostPopular-Recent?"**
 Thừa nhận đây là chỗ cải tiến được. Nhóm chọn Most Popular cho khách mới vì đơn giản và không phải chọn cửa sổ W. Báo
@@ -579,11 +589,13 @@ khác biệt đó, còn số đầy đủ và kiểm định nằm ở chương 
 
 - **Bài toán:** gợi ý Top-K sản phẩm cho từng khách từ lịch sử mua (phản hồi ẩn: mua / chưa mua, không có điểm đánh giá).
 - **Ba câu hỏi nghiên cứu (mục 1.1.3)** — cả báo cáo xoay quanh ba câu này, nên phải nói được ngay:
-  1. NeuMF-F có tốt hơn các mô hình đối chứng được tinh chỉnh đầy đủ không? → **Có**, trên cả hai bộ dữ liệu.
-  2. Đặc trưng có giúp mô hình lai không, nhóm nào quan trọng nhất? → **Có**; đặc trưng thời gian quan trọng nhất.
-  3. Ghép hai nhánh có hơn từng nhánh, hợp nhất sớm hay muộn tốt hơn? → Các cách ghép cho kết quả gần nhau; biểu diễn
-     có đặc trưng mới là yếu tố quyết định.
-- **Năm mục tiêu (mục 1.2.1):** (1) lý thuyết; (2) quy trình dữ liệu H&M; (3) cài đặt NeuMF-F và đối chứng; (4) đánh
+  1. Mô hình NeuMF-F có cho kết quả khuyến nghị tốt hơn các mô hình đối chứng trên dữ liệu H&M hay không? → **Có**,
+     với các mô hình không dùng chung bộ đặc trưng; lặp lại trên Amazon Beauty.
+  2. Việc bổ sung đặc trưng giúp mô hình lai cải thiện kết quả đến mức nào, nhóm đặc trưng nào ảnh hưởng lớn nhất? →
+     Cải thiện rõ: NeuMF-F hơn NeuMF chỉ dùng ID +43,8% (H&M), +65,7% (Amazon); đặc trưng thời gian ảnh hưởng lớn nhất.
+  3. Kết hợp hai nhánh MF và DNN trong cùng một mô hình có hiệu quả hơn dùng từng nhánh riêng lẻ, hoặc huấn luyện riêng
+     rồi trộn điểm, hay không? → Các cách ghép cho kết quả gần nhau; biểu diễn có đặc trưng mới là yếu tố quyết định.
+- **Mục tiêu chung và năm mục tiêu cụ thể (mục 1.2.1):** mục tiêu chung là xây dựng và đánh giá NeuMF-F; (1) lý thuyết; (2) quy trình dữ liệu H&M; (3) cài đặt NeuMF-F và đối chứng; (4) đánh
   giá Top-K có kiểm định; (5) demo. **Tất cả đã hoàn thành** — Bảng 5.1 đối chiếu từng mục tiêu với kết quả.
 - **Mạch của báo cáo:** Chương 1 đặt ba câu hỏi → Chương 2 cho cơ sở lý thuyết → Chương 3 thiết kế mô hình và quy trình
   để trả lời → Chương 4 trình bày kết quả, chỉ ra phần cải thiện đến từ đặc trưng (mục 4.5) và trả lời từng câu (mục 4.7) → Chương 5 đối chiếu mục tiêu.
@@ -595,7 +607,7 @@ khác biệt đó, còn số đầy đủ và kiểm định nằm ở chương 
 | Lọc cộng tác | Gợi ý theo hành vi của những khách/sản phẩm giống nhau | 2.1 |
 | UserKNN / ItemKNN | Tìm k khách (sản phẩm) giống nhất theo cosine, điểm = tổng độ giống | 2.1.2 |
 | MF | Mỗi khách, sản phẩm là một vector; điểm = tích vô hướng | 2.2 |
-| BPR | Học MF theo thứ hạng: món đã mua phải xếp trên món chưa mua | 2.2.3 |
+| BPR | Học MF theo thứ hạng: món đã mua phải xếp trên món chưa mua | 2.2.2 |
 | GMF | MF dạng mạng: nhân từng chiều rồi học trọng số riêng cho từng chiều | 2.3.1 |
 | MLP | Nối hai vector rồi qua nhiều tầng phi tuyến | 2.3.2 |
 | NeuMF | Ghép GMF và MLP ở lớp dự đoán (hợp nhất sớm) | 2.3.3, Hình 2.1 |
@@ -615,7 +627,7 @@ khác biệt đó, còn số đầy đủ và kiểm định nằm ở chương 
 - **Chia theo thời gian:** huấn luyện trước 01/07/2020; xác thực 01/07–28/07; kiểm thử 29/07–22/09/2020.
 - **Tập ứng viên:** sản phẩm đã có dữ liệu huấn luyện, trừ món khách đã mua. **Món đúng:** món khách mua lần đầu trong
   cửa sổ đánh giá.
-- **Đặc trưng theo thời điểm** (Bảng 3.4): sản phẩm (11 thuộc tính, văn bản TF-IDF + SVD 64 chiều, doanh số 7/28/91
+- **Đặc trưng theo thời điểm** (Bảng 3.2): sản phẩm (11 thuộc tính, văn bản TF-IDF + SVD 64 chiều, doanh số 7/28/91
   ngày, tuổi sản phẩm); khách (5 thuộc tính, số ngày từ lần mua gần nhất, số món đã mua). Mọi đặc trưng tại ngày t chỉ
   dùng dữ liệu **trước** ngày t.
 
@@ -627,7 +639,7 @@ khác biệt đó, còn số đầy đủ và kiểm định nằm ở chương 
 - Huấn luyện: BCE + lấy mẫu âm theo ngày ra mắt (Thuật toán 3.2), Adam, lô 512, dừng sớm theo NDCG@10 xác thực, rồi
   **huấn luyện lại từ đầu** đúng số epoch tốt nhất trên mọi dữ liệu trước mốc kiểm thử (Thuật toán 3.3).
 
-### 2.5 Mô hình đối chứng (mục 3.4, Bảng 3.5)
+### 2.5 Mô hình đối chứng (mục 3.4, Bảng 3.3)
 
 | Nhóm | Mô hình | Câu hỏi được trả lời |
 |---|---|---|
@@ -642,7 +654,7 @@ Random là mốc dưới. Tổng cộng 14 mô hình đăng ký trước, cộng
 Sáu nguyên tắc (mục 3.7):
 1. Tách mẫu phát triển và mẫu kiểm định.
 2. Đăng ký trước kế hoạch và khóa tập kiểm thử.
-3. Cùng ngân sách tinh chỉnh: 6 cấu hình mỗi mô hình (Bảng 3.6).
+3. Cùng ngân sách tinh chỉnh: 6 cấu hình mỗi mô hình (Bảng 3.4).
 4. Huấn luyện lại trước khi chấm, 5 seed (42, 2024, 2025, 2026, 3407).
 5. Kiểm định Wilcoxon ghép cặp theo khách, khoảng tin cậy bootstrap 95%, hiệu chỉnh Holm cho họ 10 so sánh.
 6. "A tốt hơn B" chỉ khi đủ ba điều kiện: p Holm < 0,05; khoảng tin cậy không chứa 0; chênh lệch ≥ 5%.
@@ -657,7 +669,7 @@ Sáu nguyên tắc (mục 3.7):
 - **Bóc tách (mục 4.3.5):** đặc trưng thời gian quan trọng nhất, rồi đến thông tin khách hàng.
 - **Hybrid-CBCF (mục 4.3.4):** NeuMF-F tốt hơn có ý nghĩa; Hybrid-CBCF chỉ ngang UserKNN trên H&M.
 - **Amazon (mục 4.4):** kết luận về đặc trưng giữ nguyên; LateFusion-F cao nhất.
-- **Nguồn gốc cải thiện (mục 4.5, Bảng 4.20):** bảy yếu tố có thể tác động đến kết quả (tinh chỉnh, điều kiện đánh
+- **Nguồn gốc cải thiện (mục 4.5, Bảng 4.18):** bảy yếu tố có thể tác động đến kết quả (tinh chỉnh, điều kiện đánh
   giá, rò rỉ, dao động ngẫu nhiên, kiến trúc, chọn cấu hình, một bộ dữ liệu) và cách loại trừ từng yếu tố.
 - **Trả lời câu hỏi (mục 4.7):** câu 1 và câu 2 được trả lời "có" trên cả hai bộ; câu 3: biểu diễn có đặc trưng là
   yếu tố quyết định, cách hợp nhất có thể chọn theo dữ liệu.
@@ -681,22 +693,22 @@ Amazon.
 | Mẫu phát triển | 500.269 giao dịch của 21.599 khách | mục 3.2.2 |
 | Mẫu kiểm định | 500.164 giao dịch của 21.351 khách, **không có khách chung** với mẫu phát triển | mục 3.2.2 |
 | Gộp theo mẫu thiết kế | Trước mốc kiểm thử: mẫu phát triển 55.971 → 27.370 sản phẩm, 401.293 → 359.181 cặp; mẫu kiểm định 55.683 → 27.291 sản phẩm, 398.653 → 356.740 cặp | mục 3.2.3 |
-| Sau lọc 10-core | Mẫu phát triển: 8.039 khách, 6.801 sản phẩm, 245.644 cặp. Mẫu kiểm định: 7.994 khách, 6.749 sản phẩm, 243.696 cặp | mục 3.2.3, Bảng 3.3 |
+| Sau lọc 10-core | Mẫu phát triển: 8.039 khách, 6.801 sản phẩm, 245.644 cặp. Mẫu kiểm định: 7.994 khách, 6.749 sản phẩm, 243.696 cặp | mục 3.2.3, Bảng 3.1 |
 | Mốc thời gian | Xác thực: 01/07–28/07/2020 (4 tuần). Kiểm thử: 29/07–22/09/2020 (8 tuần) | mục 3.2.4 |
-| Tập kiểm thử mẫu kiểm định | 3.165 khách; 10.285 cặp đúng; trung bình 6.710 ứng viên mỗi khách | Bảng 3.3 |
+| Tập kiểm thử mẫu kiểm định | 3.165 khách; 10.285 cặp đúng; trung bình 6.710 ứng viên mỗi khách | Bảng 3.1 |
 | Kết quả tinh chỉnh (NDCG@10 xác thực) | LateFusion-F 0,03556 · NeuMF-F 0,03337 · MLP-F 0,03212 · GMF-F 0,03162 · GMF 0,02857 · UserKNN 0,02753 · MLP 0,02742 · NeuMF 0,02696 · BPR-MF 0,02636 · ItemKNN 0,02599 · MostPopular-Recent 0,02334 · Most Popular 0,02174 · Content 0,00459 | mục 4.2, Bảng 4.2 |
-| Kết quả cuối H&M (NDCG@10, 5 seed) | **LateFusion-F 0,04093** · **NeuMF-F 0,04003** · GMF-F 0,03902 · MLP-F 0,03480 · UserKNN 0,03114 · ItemKNN 0,02860 · NeuMF 0,02783 · MostPopular-Recent 0,02760 · GMF 0,02695 · BPR-MF 0,02661 · MLP 0,02373 · Most Popular 0,02184 · Content 0,00506 · Random 0,00098 | mục 4.3.1, Bảng 4.4 |
-| HR@10 | NeuMF-F khoảng 15% (cứ khoảng 1/6–1/7 khách có ít nhất một món đúng trong 10 gợi ý); cao nhất 15,8% (LateFusion-F) | Bảng 4.6 |
-| Theo K (H&M, NeuMF-F) | NDCG@10/15/20 = 0,04003 / 0,04644 / 0,05166; HR@15 = 0,19406 | mục 4.3.2, Bảng 4.5–4.6 |
-| 10 so sánh H&M | NeuMF-F tốt hơn 7 (NeuMF +43,8%, MLP-F +15,0%, BPR-MF +50,4%, ItemKNN +39,9%, UserKNN +28,5%, MostPopular-Recent +45,0%, Content +691,5%); tương đương 2 (GMF-F +2,6%, LateFusion-F −2,2%, p Holm 0,735). NeuMF vs BPR-MF: tương đương (+4,6%, p Holm 0,059) | mục 4.3.3, Bảng 4.7 |
-| Bóc tách H&M (seed 42) | Bỏ thời gian **−42,3%**, bỏ thông tin khách −10,3% (khoảng tin cậy không chứa 0); bỏ thuộc tính −3,7%, văn bản −2,7% (khoảng tin cậy chứa 0) | mục 4.3.5, Bảng 4.9 |
+| Kết quả cuối H&M (NDCG@10, 5 seed) | **LateFusion-F 0,04093** · **NeuMF-F 0,04003** · GMF-F 0,03902 · MLP-F 0,03480 · UserKNN 0,03114 · ItemKNN 0,02860 · NeuMF 0,02783 · MostPopular-Recent 0,02760 · GMF 0,02695 · BPR-MF 0,02661 · MLP 0,02373 · Most Popular 0,02184 · Content 0,00506 · Random 0,00098 | mục 4.3.1, Bảng 4.3 |
+| HR@10 | NeuMF-F khoảng 15% (cứ khoảng 1/6–1/7 khách có ít nhất một món đúng trong 10 gợi ý); cao nhất 15,8% (LateFusion-F) | Bảng 4.5 |
+| Theo K (H&M, NeuMF-F) | NDCG@10/15/20 = 0,04003 / 0,04644 / 0,05166; HR@15 = 0,19406 | mục 4.3.2, Bảng 4.4–4.5 |
+| 10 so sánh H&M | NeuMF-F tốt hơn 7 (NeuMF +43,8%, MLP-F +15,0%, BPR-MF +50,4%, ItemKNN +39,9%, UserKNN +28,5%, MostPopular-Recent +45,0%, Content +691,5%); tương đương 2 (GMF-F +2,6%, LateFusion-F −2,2%, p Holm 0,735). NeuMF vs BPR-MF: tương đương (+4,6%, p Holm 0,059) | mục 4.3.3, Bảng 4.6 |
+| Bóc tách H&M (seed 42) | Bỏ thời gian **−42,3%**, bỏ thông tin khách −10,3% (khoảng tin cậy không chứa 0); bỏ thuộc tính −3,7%, văn bản −2,7% (khoảng tin cậy chứa 0) | mục 4.3.5, Bảng 4.8 |
 | Hybrid-CBCF | H&M: NDCG@10 0,03183, hạng 5/15; NeuMF-F tốt hơn +25,8%; so với UserKNN +2,2% (tương đương). Amazon: 0,02664, hạng 5/15; NeuMF-F tốt hơn +23,0%; so với UserKNN +6,3% (tốt hơn) | mục 4.3.4, 4.4.2 |
-| Trọng số Hybrid-CBCF | Content 0,12; UserKNN 0,60; ItemKNN 0,28 | mục 4.2, Bảng 4.3 |
+| Trọng số Hybrid-CBCF | Content 0,12; UserKNN 0,60; ItemKNN 0,28 | mục 4.2, Bảng 4.2 |
 | Trọng số LateFusion-F | w = 0,4 cho GMF-F (0,6 cho MLP-F) | mục 3.7, Thuật toán 3.5 |
-| Amazon — dữ liệu | Bản 5-core: 198.502 đánh giá, 22.363 khách, 12.101 sản phẩm. Lọc 5-core trước 01/01/2014: 10.681 khách, 6.069 sản phẩm, 94.009 cặp. Kiểm thử 01/01–23/07/2014: 2.644 khách, 6.107 cặp đúng, 6.058 ứng viên mỗi khách | mục 4.4.1, Bảng 4.12 |
-| Amazon — kết quả (NDCG@10, 5 seed) | **LateFusion-F 0,03747** · GMF-F 0,03298 · NeuMF-F 0,03277 · MLP-F 0,03065 · UserKNN 0,02506 · ItemKNN 0,02333 · NeuMF 0,01978 · GMF 0,01627 · MostPopular-Recent 0,01401 · MLP 0,01271 · BPR-MF 0,01144 · Content 0,00945 · Most Popular 0,00872 | mục 4.4.2, Bảng 4.13 |
-| Amazon — 10 so sánh | NeuMF-F tốt hơn NeuMF +65,7% và cả 5 mô hình đối chứng (từ +30,8% với UserKNN); tương đương GMF-F (−0,6%) và MLP-F (+6,9%); LateFusion-F tốt hơn NeuMF-F (NeuMF-F −12,5%) | mục 4.4.3, Bảng 4.17–4.18 |
-| Amazon — bóc tách | Bỏ thời gian −31,6%, bỏ thuộc tính −14,4% (khoảng tin cậy không chứa 0); bỏ văn bản −9,8%, bỏ thông tin khách +1,3% (khoảng tin cậy chứa 0) | mục 4.4.4, Bảng 4.19 |
+| Amazon — dữ liệu | Bản 5-core: 198.502 đánh giá, 22.363 khách, 12.101 sản phẩm. Lọc 5-core trước 01/01/2014: 10.681 khách, 6.069 sản phẩm, 94.009 cặp. Kiểm thử 01/01–23/07/2014: 2.644 khách, 6.107 cặp đúng, 6.058 ứng viên mỗi khách | mục 4.4.1, Bảng 4.11 |
+| Amazon — kết quả (NDCG@10, 5 seed) | **LateFusion-F 0,03747** · GMF-F 0,03298 · NeuMF-F 0,03277 · MLP-F 0,03065 · UserKNN 0,02506 · ItemKNN 0,02333 · NeuMF 0,01978 · GMF 0,01627 · MostPopular-Recent 0,01401 · MLP 0,01271 · BPR-MF 0,01144 · Content 0,00945 · Most Popular 0,00872 | mục 4.4.2, Bảng 4.12 |
+| Amazon — 10 so sánh | NeuMF-F tốt hơn NeuMF +65,7% và cả 5 mô hình đối chứng (từ +30,8% với UserKNN); tương đương GMF-F (−0,6%) và MLP-F (+6,9%); LateFusion-F tốt hơn NeuMF-F (NeuMF-F −12,5%) | mục 4.4.3, Bảng 4.16 |
+| Amazon — bóc tách | Bỏ thời gian −31,6%, bỏ thuộc tính −14,4% (khoảng tin cậy không chứa 0); bỏ văn bản −9,8%, bỏ thông tin khách +1,3% (khoảng tin cậy chứa 0) | mục 4.4.4, Bảng 4.17 |
 
 **Cách nói số cho dễ nhớ:** "NeuMF-F hơn NeuMF gốc khoảng 44% trên H&M và 66% trên Amazon"; "bỏ đặc trưng thời gian thì
 mất khoảng 40% chất lượng"; "hơn mô hình đối chứng mạnh nhất (UserKNN) khoảng 28%".
@@ -711,15 +723,16 @@ trình làm (các lần thử, sự cố, lý do kỹ thuật nhỏ) chỉ nói 
 | Nội dung | Trong báo cáo | Khi được hỏi thì nói thêm |
 |---|---|---|
 | LateFusion-F cao nhất, tốt hơn NeuMF-F trên Amazon | **Có**, nói rõ (mục 4.4.3, 4.7) — đây là kết quả, không được giấu | Lý do giữ NeuMF-F làm mô hình đề xuất (Phần 0, Câu 1) |
-| Khảo sát ban đầu: NeuMF chỉ ID không hơn BPR-MF | Có, như định hướng thiết kế (mục 3.7) | Giai đoạn đầu chỉ dùng mã ID, đánh giá trên mẫu phát triển |
+| Khảo sát ban đầu: NeuMF chỉ ID không hơn BPR-MF | Không (bỏ ngày 02/12 vì nói trước kết quả của Chương 4) | Giai đoạn đầu chỉ dùng mã ID, đánh giá trên mẫu phát triển |
 | Khối 1 (mẫu kiểm định của bản kế hoạch đầu) | Không | Câu 5.6.1 |
 | Seed 42 chạy lại, máy chạy (GPU RTX 3050 / CPU) | Không | Câu 5.6.2 |
-| Content lệch nhẹ giữa Bảng 4.2 và 4.3 | Một câu ngắn (mục 4.2) | Vector văn bản được dựng lại trên máy khác khi chạy phần bổ sung; thứ hạng không đổi |
+| Máy chạy, bộ nhớ (10,7 GB khi k = 5), "vượt tài nguyên" | Không; lý do lấy mẫu và chọn k = 10 viết theo thiết kế (mục 3.2) | Câu 5.3.10, 5.8.4 |
+| Content lệch nhẹ giữa lúc tinh chỉnh và lúc chọn cách kết hợp Hybrid-CBCF | Không (bảng các cách kết hợp đã bỏ 02/12) | Vector văn bản được dựng lại trên máy khác khi chạy phần bổ sung; thứ hạng không đổi |
 | K = 15 tính lại từ hạng đã lưu | Không nói chi tiết (mục 3.7 chỉ nói hạng được lưu) | Câu 5.3.6 |
 | Hybrid-CBCF thêm sau đánh giá cuối | Có, ghi là phân tích bổ sung có kế hoạch riêng (mục 3.4, 4.3.4) | Câu 5.5.2 |
 | Amazon không tinh chỉnh lại | Có, như một lựa chọn thiết kế (mục 4.4.1) | Câu 5.5.1 |
 | Không có đối chứng FM dùng cùng đặc trưng | Một câu trong hạn chế và hướng phát triển (mục 5.3, 5.4) | Câu 5.2.4 |
-| Lưới tinh chỉnh 6 cấu hình, vài cấu hình ở biên lưới | Bảng 3.6; không nêu trong hạn chế | Câu 5.3.3 |
+| Lưới tinh chỉnh 6 cấu hình, vài cấu hình ở biên lưới | Bảng 3.4; không nêu trong hạn chế | Câu 5.3.3 |
 | k-core dùng dữ liệu tháng 7 ảnh hưởng tập xác thực | Không | Câu 5.3.7 |
 | Cold start | Có, là phạm vi (mục 1.2.2, 3.8, 5.3) | Câu 5.2.3 |
 | Bỏ ID ngẫu nhiên chọn ρ = 0 | Có (mục 3.3.1, 4.2) | Câu 5.2.5 |
@@ -796,7 +809,7 @@ Tức cấu hình cuối của NeuMF-F không dùng; đã ghi rõ trong báo cá
 **5.2.6 "Chống quá khớp thế nào?"**
 Ba cơ chế được tinh chỉnh như siêu tham số: dropout ở tháp MLP {0; 0,2}, điều chuẩn L2 {0; 10⁻⁶} và dừng sớm theo
 NDCG@10 xác thực (sau 5 epoch không cải thiện). Cấu hình chọn của NeuMF-F là dropout = 0, L2 = 10⁻⁶, nên cơ chế chính là
-dừng sớm: NeuMF-F chọn trung bình 3 epoch trên H&M (Bảng 4.10). Khi huấn luyện lại chạy đúng số epoch đã chọn. Không
+dừng sớm: NeuMF-F chọn trung bình 3 epoch trên H&M (Bảng 4.9). Khi huấn luyện lại chạy đúng số epoch đã chọn. Không
 nói "NeuMF-F dùng dropout" (Bảng 4.2 ghi dropout = 0).
 
 **5.2.7 "Lọc cộng tác hoạt động thế nào? Có phải lấy món người khác mua để gợi ý trực tiếp?"**
@@ -870,9 +883,12 @@ chuẩn.
 Để loại khác biệt có ý nghĩa thống kê nhưng quá nhỏ về thực tiễn. Bỏ ngưỡng này thì không kết luận nào thay đổi.
 
 **5.3.10 "Vì sao lấy mẫu khoảng 1,6% khách, k = 10?"**
-Xếp hạng toàn bộ trên dữ liệu đầy đủ (633 nghìn khách × 80 nghìn sản phẩm với k = 10) là hàng chục tỷ cặp cho mỗi mô
-hình. Với k = 5 trên mẫu phát triển, ước tính cần khoảng 10,7 GB bộ nhớ. Lấy mẫu theo khách bằng hàm băm giữ trọn lịch sử
-và cho hai mẫu tương đương nhau (Bảng 3.3). Mở rộng quy mô là hướng phát triển.
+Trả lời theo đúng cách báo cáo viết (mục 3.2): xếp hạng toàn bộ trên dữ liệu đầy đủ (633 nghìn khách × 80 nghìn sản
+phẩm với k = 10) là hàng chục tỷ cặp cho mỗi mô hình, lại nhân lên theo số mô hình, số cấu hình tinh chỉnh và 5 lần
+chạy. Lấy mẫu theo khách bằng hàm băm giữ trọn lịch sử, cho hai mẫu tương đương nhau (Bảng 3.1), và cho phép dùng một
+mẫu để chọn cấu hình, mẫu kia để đánh giá cuối. Chọn k = 10 vì mỗi khách, mỗi sản phẩm còn ít nhất 10 lượt mua để học
+vector, ma trận dày hơn và chi phí xếp hạng thấp hơn k = 3, 5; k = 15 bỏ quá nhiều khách. Nếu bị hỏi sâu về bộ nhớ:
+với k = 5 trên mẫu phát triển, xếp hạng toàn bộ ước tính cần khoảng 10,7 GB. Mở rộng quy mô là hướng phát triển.
 
 ### 5.4 Kết quả
 
@@ -903,7 +919,7 @@ Trên H&M chưa khẳng định được (bỏ văn bản −2,7%, khoảng tin 
 trọng hơn nhiều. Biểu diễn văn bản bằng mô hình ngôn ngữ là hướng phát triển.
 
 **5.4.6 "Làm sao biết NeuMF-F tốt hơn là nhờ đặc trưng, không phải do may mắn hay do cách làm thực nghiệm?"**
-Báo cáo mục 4.5 (Bảng 4.20) trả lời câu này. Mọi yếu tố khác được giữ giống nhau cho mọi mô hình hoặc được kiểm tra riêng:
+Báo cáo mục 4.5 (Bảng 4.18) trả lời câu này. Mọi yếu tố khác được giữ giống nhau cho mọi mô hình hoặc được kiểm tra riêng:
 - Cùng ngân sách tinh chỉnh, cùng độ đo, cùng tập xác thực; cùng mẫu khách, tập ứng viên, năm seed và mã đánh giá.
 - Chia dữ liệu theo thời gian, đặc trưng tính tại thời điểm dự đoán nên không rò rỉ tương lai.
 - Năm lần chạy, Wilcoxon trên từng khách, bootstrap và Holm nên không phải dao động ngẫu nhiên.
@@ -918,7 +934,7 @@ Hai cách đo độc lập cùng chỉ về đặc trưng: thêm đặc trưng v
 Là quyết định ghi trong kế hoạch **trước khi chạy** trên Amazon: mục đích là kiểm tra kết luận có còn đúng khi đổi dữ liệu
 mà **không** chỉnh theo dữ liệu mới. Chỉ số epoch được chọn trên tập xác thực Amazon. Kết luận về đặc trưng vẫn giữ —
 đó là bằng chứng mạnh nhất về tính tổng quát. Riêng BPR-MF có cấu hình không hợp Amazon (kém cả ItemKNN), nên hai so sánh
-có BPR-MF trên Amazon không dùng làm bằng chứng (Bảng 4.18, dấu *).
+có BPR-MF trên Amazon không dùng làm bằng chứng (mục 4.4.3, kết luận thứ ba).
 
 **5.5.2 "Hybrid-CBCF thêm sau, có thiên lệch không?"**
 Thêm theo góp ý của giảng viên hướng dẫn, làm như **phân tích bổ sung** có kế hoạch riêng: cách kết hợp chọn trên tập xác
@@ -1151,8 +1167,8 @@ Lưu ý:
 |---|---|---|
 | 1. Tổng quan | 1.1 bối cảnh (1.1.3 ba câu hỏi nghiên cứu); 1.2 mục tiêu, phạm vi; 1.3 phương pháp; 1.4 ý nghĩa; 1.5 bố cục | Hình 1.1 các bước thực hiện |
 | 2. Cơ sở lý thuyết | 2.1 hệ gợi ý; 2.2 MF, BPR; 2.3 NCF, hợp nhất; 2.4 mô hình lai dựa trên đặc trưng; 2.5 độ đo; 2.6 ba nghiên cứu nền tảng; 2.7 khoảng trống | Hình 2.1 NeuMF, Hình 2.2 hợp nhất; Bảng 2.1 |
-| 3. Phương pháp | 3.1 đường ống; 3.2 dữ liệu; 3.3 NeuMF-F; 3.4 đối chứng; 3.5 lấy mẫu âm, BCE; 3.6 tinh chỉnh; 3.7 đánh giá (khảo sát ban đầu, sáu nguyên tắc); 3.8 suy luận, khách mới; 3.9 demo | Hình 3.1 đường ống, 3.2 xử lý dữ liệu, 3.3 chia theo thời gian, 3.4 NeuMF-F, 3.5 tinh chỉnh và đánh giá cuối, 3.6 kiến trúc demo, 3.7–3.10 giao diện demo (cửa hàng, thẻ sản phẩm và khách có gu giống, khách mới, kết quả); Bảng 3.1–3.7 (3.7: số đo demo); Thuật toán 3.1–3.7 |
-| 4. Thực nghiệm | 4.1 thiết lập thực nghiệm; 4.2 tinh chỉnh; 4.3 kết quả H&M (4.3.1 chính, 4.3.2 theo K, 4.3.3 kiểm định, 4.3.4 Hybrid-CBCF, 4.3.5 bóc tách, 4.3.6 độ phủ, 4.3.7 độ ổn định giữa hai mẫu); 4.4 Amazon; 4.5 nguồn gốc của phần cải thiện; 4.6 phạm vi; 4.7 trả lời ba câu hỏi nghiên cứu | Bảng 4.1 điều kiện chung, 4.2–4.10 (H&M), 4.11–4.19 (Amazon), 4.20 các yếu tố đã loại trừ; Hình 4.1–4.4 (H&M) |
+| 3. Phương pháp | 3.1 quy trình tổng thể; 3.2 dữ liệu; 3.3 NeuMF-F; 3.4 đối chứng; 3.5 lấy mẫu âm, BCE; 3.6 tinh chỉnh; 3.7 đánh giá (sáu nguyên tắc); 3.8 suy luận, khách mới; 3.9 demo (3.9.3 hai yêu cầu phi chức năng) | Hình 3.1 quy trình huấn luyện và đánh giá, 3.2 xử lý dữ liệu, 3.3 chia theo thời gian, 3.4 NeuMF-F, 3.5 tinh chỉnh và đánh giá cuối, 3.6 kiến trúc demo, 3.7–3.10 giao diện demo (cửa hàng, thẻ sản phẩm và khách có gu giống, khách mới, kết quả); Bảng 3.1–3.4 (quy mô dữ liệu, đặc trưng, ba nhóm đối chứng, không gian tinh chỉnh); Thuật toán 3.1–3.7 |
+| 4. Thực nghiệm | 4.1 thiết lập thực nghiệm; 4.2 tinh chỉnh; 4.3 kết quả H&M (4.3.1 chính, 4.3.2 theo K, 4.3.3 kiểm định, 4.3.4 Hybrid-CBCF, 4.3.5 bóc tách, 4.3.6 độ phủ, 4.3.7 độ ổn định giữa hai mẫu); 4.4 Amazon; 4.5 nguồn gốc của phần cải thiện; 4.6 phạm vi; 4.7 trả lời ba câu hỏi nghiên cứu | Bảng 4.1 điều kiện chung, 4.2–4.9 (H&M), 4.10–4.17 (Amazon), 4.18 các yếu tố đã loại trừ; Hình 4.1–4.4 (H&M) |
 | 5. Kết luận | 5.1 kết quả đạt được; 5.2 kết luận; 5.3 hạn chế; 5.4 hướng phát triển | Bảng 5.1 mức độ hoàn thành mục tiêu |
 
 Thuật toán: 3.1 chuẩn bị dữ liệu và k-core · 3.2 lấy mẫu âm · 3.3 huấn luyện, huấn luyện lại · 3.4 xếp hạng toàn bộ ·
@@ -1166,7 +1182,7 @@ Công thức trong báo cáo không đánh số, vì không chỗ nào dẫn l�
 | Độ tương đồng cosine, điểm của ItemKNN và UserKNN | 2.1.2 |
 | Phản hồi ẩn nhị phân $y_{ui}$ | 2.1.3 |
 | MF: tích vô hướng $p_u^T q_i$ | 2.2.1 |
-| Hàm mất mát BPR | 2.2.3 |
+| Hàm mất mát BPR | 2.2.2 |
 | GMF, MLP, NeuMF | 2.3.1, 2.3.2, 2.3.3 |
 | Hợp nhất sớm, hợp nhất muộn; trộn điểm có chuẩn hoá min–max (LateFusion-F) | 2.3.4 |
 | Entropy chéo nhị phân (BCE) | 2.3.5 |
@@ -1474,10 +1490,11 @@ học từ mã khách và mã sản phẩm. Trong khi đó doanh nghiệp đã c
 bản, doanh số theo thời gian và thông tin khách hàng. Giải pháp của nhóm là đưa bốn nhóm thông tin này vào cả hai nhánh
 của NeuMF." Câu chuyển: "Từ đó nhóm đặt ra mục tiêu và ba câu hỏi nghiên cứu."
 
-**Slide 3.** "Mục tiêu của đề tài là bổ sung đặc trưng vào NeuMF và đánh giá trên hai bộ dữ liệu thực tế. Câu hỏi 1 là
-câu hỏi chính: NeuMF-F có khuyến nghị tốt hơn các mô hình đối chứng được tinh chỉnh đầy đủ không. Câu hỏi 2: đặc trưng
-có giúp không, và nhóm đặc trưng nào đóng góp nhiều nhất. Câu hỏi 3: ghép hai nhánh có tốt hơn dùng từng nhánh, và nên
-hợp nhất sớm hay muộn. Phần kết quả sẽ trả lời lần lượt từng câu."
+**Slide 3.** "Mục tiêu của đề tài là xây dựng và đánh giá mô hình lai NeuMF-F, kết hợp MF với DNN và có bổ sung đặc
+trưng. Câu hỏi 1 là câu hỏi chính: NeuMF-F có cho kết quả khuyến nghị tốt hơn các mô hình đối chứng trên H&M hay không.
+Câu hỏi 2: bổ sung đặc trưng cải thiện kết quả đến mức nào, và nhóm đặc trưng nào ảnh hưởng lớn nhất. Câu hỏi 3: ghép
+hai nhánh trong một mô hình có hiệu quả hơn dùng từng nhánh riêng, hoặc huấn luyện riêng rồi trộn điểm, hay không. Phần
+kết quả sẽ trả lời lần lượt từng câu."
 
 **Slide 4.** "NeuMF có hai nhánh. Nhánh GMF nhân từng phần tử vector khách với vector sản phẩm, là dạng tổng quát của
 nhân tử hoá ma trận. Nhánh MLP nối hai vector rồi đưa qua các lớp ẩn để học tương tác phi tuyến. Hai nhánh được nối trước
@@ -1540,9 +1557,9 @@ mốc. Màn hình kết quả đặt NeuMF-F cạnh từng mô hình đối ch�
 trưng. Sau đây nhóm xin demo trực tiếp." → làm theo Phần 7, khoảng 3 phút. Nếu không đủ giờ thì chỉ làm bước 3–4 và 6.
 
 **Slide 14.** "Nhóm xin trả lời ba câu hỏi nghiên cứu. Câu 1: có. NeuMF-F tốt hơn có ý nghĩa mọi mô hình học máy truyền
-thống trên cả hai bộ, và hơn NeuMF chỉ ID 43,8% trên H&M, 65,7% trên Amazon. Câu 2: có, đặc trưng thời gian đóng góp
-nhiều nhất. Câu 3: cả hai cách hợp nhất đều hưởng lợi từ đặc trưng; hợp nhất sớm gọn và huấn luyện nhanh hơn, hợp nhất
-muộn có NDCG@10 cao hơn. Đóng góp của đề tài là một mô hình lai có đặc trưng, việc chỉ ra nhóm đặc trưng quan trọng nhất,
+thống trên cả hai bộ, và hơn NeuMF chỉ ID 43,8% trên H&M, 65,7% trên Amazon. Câu 2: đặc trưng cải thiện rõ so với chỉ
+dùng ID, và đặc trưng thời gian ảnh hưởng lớn nhất. Câu 3: các cách ghép cho kết quả gần nhau; NeuMF-F tương đương nhánh
+GMF-F, hợp nhất muộn có NDCG@10 cao hơn, còn hợp nhất sớm gọn và huấn luyện nhanh hơn. Đóng góp của đề tài là một mô hình lai có đặc trưng, việc chỉ ra nhóm đặc trưng quan trọng nhất,
 và một quy trình đánh giá dùng lại được. Hướng phát triển gồm mở rộng dữ liệu, đánh giá riêng trên sản phẩm vừa ra mắt,
 và biểu diễn ảnh, mô tả bằng mô hình tiền huấn luyện."
 

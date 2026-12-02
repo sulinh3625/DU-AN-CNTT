@@ -17,27 +17,23 @@ Dữ liệu này có hai đặc điểm gây khó cho hệ thống khuyến ngh�
 
 Ngoài lịch sử mua, bộ dữ liệu còn có thuộc tính và mô tả văn bản của sản phẩm, thông tin khách hàng và ngày mua. Các thông tin này có thể bù cho phần dữ liệu tương tác bị thiếu.
 
-\subsection{Hạn chế của nhân tử hoá ma trận}
-\label{subsec:hanche_cf}
+\subsection{Nhân tử hoá ma trận và mô hình lai NeuMF}
+\label{subsec:mf_neumf}
 
-Phương pháp cơ bản của lọc cộng tác (\textit{collaborative filtering}, CF) là nhân tử hoá ma trận (\textit{matrix factorization}, MF). MF gán cho mỗi khách hàng $u$ và mỗi sản phẩm $i$ một vector ẩn $p_u, q_i \in \mathbb{R}^d$, rồi dự đoán mức độ quan tâm bằng tích vô hướng $p_u^T q_i$ (mục~\ref{subsec:mf_model}). Trên dữ liệu H\&M, MF có hai hạn chế:
+Lọc cộng tác dựa trên giả định rằng những khách hàng từng mua giống nhau sẽ tiếp tục có sở thích giống nhau. Phương pháp cơ bản của lọc cộng tác là nhân tử hoá ma trận. MF gán cho mỗi khách hàng $u$ và mỗi sản phẩm $i$ một vector ẩn $p_u, q_i \in \mathbb{R}^d$, rồi dự đoán mức độ quan tâm bằng tích vô hướng $p_u^T q_i$. Cách làm này đơn giản, dễ huấn luyện và cho kết quả tốt khi có đủ dữ liệu tương tác.
+
+Mô hình NeuMF kết hợp MF với mạng lưới thần kinh sâu, còn gọi là mạng nơ-ron sâu. Tích vô hướng của MF chỉ kết hợp các chiều ẩn theo dạng tuyến tính. NeuMF giữ phần tuyến tính này và thêm phần phi tuyến, qua hai nhánh chạy song song được ghép ở lớp dự đoán:
 \begin{itemize}
-    \item Về cách kết hợp hai vector: tích vô hướng cộng các chiều ẩn với trọng số như nhau, nên MF chỉ biểu diễn được tương tác tuyến tính giữa khách hàng và sản phẩm.
-    \item Về nguồn thông tin: vector $q_i$ chỉ được học từ các lần sản phẩm $i$ được mua. Sản phẩm ít người mua vì vậy có vector kém tin cậy, và tăng số chiều hay huấn luyện lâu hơn không khắc phục được điều này.
+    \item Nhánh GMF là dạng tổng quát của MF, học tương tác tuyến tính.
+    \item Nhánh MLP là một mạng nhiều lớp, học tương tác phi tuyến.
 \end{itemize}
 
 \subsection{Mô hình đề xuất và câu hỏi nghiên cứu}
 \label{subsec:sumenh_neumf}
 
-Mô hình Neural Matrix Factorization (NeuMF) khắc phục hạn chế thứ nhất bằng cách kết hợp MF với mạng lưới thần kinh sâu (\textit{deep neural network}, DNN), còn gọi là mạng nơ-ron sâu. NeuMF có hai nhánh chạy song song và được ghép ở lớp dự đoán:
-\begin{itemize}
-    \item Nhánh GMF (\textit{generalized matrix factorization}) là dạng tổng quát của MF, học tương tác tuyến tính.
-    \item Nhánh MLP (\textit{multi-layer perceptron}) là một mạng nhiều lớp, học tương tác phi tuyến.
-\end{itemize}
+Cả MF và NeuMF đều chỉ học từ mã khách hàng và mã sản phẩm. Vector của một sản phẩm vì vậy chỉ được học từ các lần sản phẩm đó được mua. Trên dữ liệu thưa như H\&M, sản phẩm ít người mua có vector kém tin cậy, và tăng số chiều hay huấn luyện lâu hơn không cải thiện được điều này. Các nghiên cứu đánh giá lại NeuMF cũng cho thấy khi chỉ dùng mã định danh, mô hình này khó vượt MF đã được tinh chỉnh kỹ.
 
-Tuy vậy, NeuMF vẫn chỉ học từ mã khách hàng và mã sản phẩm, nên chưa giải quyết được hạn chế thứ hai. Các nghiên cứu đánh giá lại NCF cũng cho thấy NeuMF chỉ dùng mã định danh (ID) khó vượt MF đã được tinh chỉnh kỹ.
-
-Từ đó nhóm xây dựng mô hình đề xuất NeuMF-F. Mô hình giữ hai nhánh GMF và MLP của NeuMF để khắc phục hạn chế thứ nhất. Để khắc phục hạn chế thứ hai, mỗi khách hàng và sản phẩm được biểu diễn bằng vector nhúng (\textit{embedding}) của mã ID cộng với một phép chiếu của đặc trưng. Chữ ``F'' (\textit{features}) trong tên mô hình chỉ phần đặc trưng này, gồm:
+Từ đó nhóm xây dựng mô hình đề xuất NeuMF-F. Mô hình giữ hai nhánh GMF và MLP của NeuMF để kết hợp MF với DNN. Bên cạnh đó, để sản phẩm ít người mua không chỉ dựa vào vector mã ID, mỗi khách hàng và sản phẩm được biểu diễn bằng vector nhúng (\textit{embedding}) của mã ID cộng với một phép chiếu của đặc trưng. Chữ ``F'' (\textit{features}) trong tên mô hình chỉ phần đặc trưng này, gồm:
 \begin{itemize}
     \item Thuộc tính và mô tả văn bản của sản phẩm.
     \item Thông tin khách hàng.
@@ -51,13 +47,13 @@ Mô hình lai giữa MF và DNN có thể được ghép theo hai cách:
     \item Hợp nhất muộn (\textit{late fusion}): huấn luyện hai mô hình riêng rồi trộn điểm của chúng.
 \end{itemize}
 
-Đúng với tên đề tài, nhóm chọn hợp nhất sớm cho mô hình đề xuất, để MF và DNN được kết hợp trong một mô hình duy nhất và học chung. Hợp nhất muộn của cùng hai nhánh có đặc trưng được đưa vào làm mô hình đối chứng LateFusion-F, để đo ảnh hưởng của lựa chọn này.
+Đúng với tên đề tài, nhóm chọn hợp nhất sớm cho mô hình đề xuất, để MF và DNN được kết hợp trong một mô hình duy nhất và học chung. Hợp nhất muộn của cùng hai nhánh có đặc trưng được đưa vào làm mô hình đối chứng (\textit{baseline}) LateFusion-F, để đo ảnh hưởng của lựa chọn này.
 
-Từ các vấn đề trên, đề tài đặt ra ba câu hỏi nghiên cứu.
+Đề tài tập trung trả lời ba câu hỏi nghiên cứu sau:
 \begin{enumerate}[label=Câu hỏi \arabic*:, leftmargin=*, align=left]
-    \item NeuMF-F có khuyến nghị tốt hơn các mô hình đối chứng (\textit{baseline}) được tinh chỉnh đầy đủ không?
-    \item Bổ sung đặc trưng có giúp mô hình lai khuyến nghị tốt hơn không, và nhóm đặc trưng nào đóng góp nhiều nhất? Câu hỏi này được trả lời bằng cách so NeuMF-F với NeuMF chỉ dùng ID và bằng phân tích bóc tách (\textit{ablation study}).
-    \item Ghép hai nhánh có tốt hơn từng nhánh đứng riêng không, và nên hợp nhất sớm hay hợp nhất muộn? Câu hỏi này được trả lời bằng cách so NeuMF-F với hai nhánh GMF-F, MLP-F đứng riêng và với LateFusion-F, mô hình hợp nhất muộn của cùng hai nhánh.
+    \item Mô hình NeuMF-F có cho kết quả khuyến nghị tốt hơn các mô hình đối chứng trên dữ liệu H\&M hay không?
+    \item Việc bổ sung đặc trưng giúp mô hình lai cải thiện kết quả khuyến nghị đến mức nào, và nhóm đặc trưng nào có ảnh hưởng lớn nhất?
+    \item Kết hợp hai nhánh MF và DNN trong cùng một mô hình có hiệu quả hơn dùng từng nhánh riêng lẻ, hoặc huấn luyện riêng hai nhánh rồi trộn điểm, hay không?
 \end{enumerate}
 
 \section{Mục tiêu và phạm vi nghiên cứu}
@@ -66,13 +62,13 @@ Từ các vấn đề trên, đề tài đặt ra ba câu hỏi nghiên cứu.
 \subsection{Mục tiêu nghiên cứu}
 \label{subsec:muctieu}
 
-Để trả lời ba câu hỏi trên, đề tài đặt ra năm mục tiêu.
+Mục tiêu chung của đề tài là xây dựng và đánh giá mô hình khuyến nghị lai NeuMF-F, kết hợp nhân tử hoá ma trận với mạng lưới thần kinh sâu và có bổ sung đặc trưng. Các mục tiêu cụ thể gồm:
 \begin{enumerate}[label=(\arabic*), leftmargin=*]
-    \item Hệ thống hoá cơ sở lý thuyết về lọc cộng tác, nhân tử hoá ma trận, kiến trúc NeuMF, mô hình lai dựa trên đặc trưng, hợp nhất sớm và hợp nhất muộn.
-    \item Xây dựng quy trình xử lý dữ liệu H\&M: lấy mẫu theo khách hàng, dựng ma trận tương tác từ lịch sử mua, chia dữ liệu theo thời gian và tính đặc trưng chỉ từ thông tin trước thời điểm dự đoán.
-    \item Cài đặt NeuMF-F và các mô hình đối chứng, tinh chỉnh siêu tham số (\textit{hyperparameter tuning}) cho mọi mô hình với cùng ngân sách.
-    \item Đánh giá các mô hình bằng các độ đo xếp hạng NDCG@K, Recall@K, HR@K và Precision@K, có kiểm định thống kê, rồi kiểm chứng trên bộ dữ liệu thứ hai là Amazon Beauty.
-    \item Xây dựng hệ thống demo minh hoạ khuyến nghị của các mô hình cho từng khách hàng.
+    \item Hệ thống hoá cơ sở lý thuyết về hệ thống khuyến nghị, nhân tử hoá ma trận, kiến trúc NeuMF và các cách kết hợp mô hình.
+    \item Xây dựng quy trình xử lý dữ liệu H\&M, gồm lấy mẫu, lọc dữ liệu, chia dữ liệu theo thời gian và tính đặc trưng.
+    \item Cài đặt mô hình NeuMF-F và các mô hình đối chứng, tinh chỉnh siêu tham số (\textit{hyperparameter tuning}) cho mọi mô hình trong cùng điều kiện.
+    \item Đánh giá các mô hình bằng các độ đo xếp hạng Top-$K$ có kiểm định thống kê, sau đó kiểm chứng trên bộ dữ liệu Amazon Beauty.
+    \item Xây dựng hệ thống demo minh hoạ kết quả khuyến nghị cho từng khách hàng.
 \end{enumerate}
 
 \subsection{Phạm vi nghiên cứu}
@@ -83,25 +79,25 @@ Từ các vấn đề trên, đề tài đặt ra ba câu hỏi nghiên cứu.
 Phạm vi dữ liệu và thực nghiệm như sau:
 \begin{itemize}
     \item Dữ liệu chính là bộ H\&M, gồm tệp giao dịch, tệp sản phẩm và tệp khách hàng.
-    \item Vì toàn bộ dữ liệu quá lớn so với tài nguyên tính toán hiện có, nhóm thực nghiệm trên hai mẫu khách hàng không có khách chung, mỗi mẫu khoảng 500.000 giao dịch của khoảng 21.000 khách chọn ngẫu nhiên.
+    \item Nhóm thực nghiệm trên hai mẫu khách hàng không có khách chung, mỗi mẫu khoảng 500.000 giao dịch của khoảng 21.000 khách chọn ngẫu nhiên.
     \begin{itemize}
         \item Mẫu phát triển dùng để chọn cấu hình.
         \item Mẫu kiểm định dùng để đánh giá cuối.
     \end{itemize}
     \item Mỗi sản phẩm là một mẫu thiết kế, gộp mọi màu của cùng một mẫu. Tín hiệu tương tác là việc khách đã mua hay chưa mua sản phẩm, kèm ngày mua.
     \item Ảnh sản phẩm không được dùng làm đầu vào của mô hình.
-    \item Kết quả được kiểm chứng lại trên bộ Amazon Beauty với cấu hình đã chọn trên H\&M.
+    \item Mô hình được kiểm chứng thêm trên bộ Amazon Beauty, dùng lại cấu hình đã chọn trên H\&M.
 \end{itemize}
 
 \section{Phương pháp nghiên cứu}
 \label{sec:phuongphap}
 
-Đề tài được thực hiện qua bốn bước, tóm tắt trong Hình~\ref{fig:cac_buoc}:
+Đề tài được thực hiện qua bốn bước:
 \begin{itemize}
     \item Nghiên cứu tài liệu về lọc cộng tác, nhân tử hoá ma trận, kiến trúc NeuMF và mô hình lai dựa trên đặc trưng.
     \item Xử lý dữ liệu: lấy mẫu theo khách hàng, lọc bỏ khách và sản phẩm có quá ít lượt mua (lọc $k$-core), chia dữ liệu theo thời gian và tính đặc trưng.
-    \item Cài đặt và huấn luyện các mô hình bằng hàm mất mát entropy chéo nhị phân (\textit{binary cross-entropy}, BCE) với lấy mẫu âm (\textit{negative sampling}). Mọi mô hình được tinh chỉnh với cùng ngân sách trên tập xác thực (\textit{validation set}) của mẫu phát triển.
-    \item Đánh giá trên mẫu kiểm định theo kế hoạch được ghi lại trước khi có kết quả, gọi là đăng ký trước (\textit{pre-registration}). Mỗi mô hình được huấn luyện lại với 5 giá trị khởi tạo ngẫu nhiên (\textit{seed}) khác nhau. Kết luận dựa trên kiểm định dấu hạng Wilcoxon (\textit{Wilcoxon signed-rank test}), khoảng tin cậy (\textit{confidence interval}, CI) bootstrap và hiệu chỉnh Holm cho nhiều phép so sánh.
+    \item Cài đặt và huấn luyện các mô hình bằng hàm mất mát entropy chéo nhị phân với lấy mẫu âm (\textit{negative sampling}). Mọi mô hình được tinh chỉnh với cùng ngân sách trên tập xác thực (\textit{validation set}) của mẫu phát triển.
+    \item Đánh giá trên mẫu kiểm định theo kế hoạch được ghi lại trước khi có kết quả, gọi là đăng ký trước (\textit{pre-registration}). Mỗi mô hình được huấn luyện lại với 5 giá trị khởi tạo ngẫu nhiên (\textit{seed}) khác nhau. Kết luận dựa trên kiểm định dấu hạng Wilcoxon (\textit{Wilcoxon signed-rank test}), khoảng tin cậy bootstrap và hiệu chỉnh Holm cho nhiều phép so sánh.
 \end{itemize}
 
 \begin{figure}[H]
@@ -120,7 +116,7 @@ Phạm vi dữ liệu và thực nghiệm như sau:
 \begin{itemize}
     \item Đề tài xây dựng một mô hình lai giữa MF và DNN có bổ sung đặc trưng, và đánh giá nó trên dữ liệu giao dịch thời trang thực tế với kiểm định thống kê.
     \item Các mô hình đối chứng được thiết kế để tách riêng phần cải thiện do đặc trưng và phần do cách ghép hai nhánh. Cách thiết kế này cho phép xác định nhóm thông tin nào có giá trị nhất cho khuyến nghị thời trang.
-    \item Quy trình đánh giá của đề tài tính đặc trưng không dùng thông tin tương lai, tinh chỉnh mọi mô hình với cùng ngân sách và lấy kết luận trên một mẫu khách hàng riêng. Quy trình này dùng lại được cho các nghiên cứu hệ thống khuyến nghị khác.
+    \item Quy trình đánh giá của đề tài tính đặc trưng không dùng thông tin tương lai, tinh chỉnh mọi mô hình với cùng ngân sách và lấy kết luận trên một mẫu khách hàng riêng. Quy trình này có thể dùng lại cho các nghiên cứu khác về hệ thống khuyến nghị.
 \end{itemize}
 
 \subsection{Ý nghĩa thực tiễn}
@@ -129,7 +125,7 @@ Phạm vi dữ liệu và thực nghiệm như sau:
 \begin{itemize}
     \item Mô hình chỉ dùng dữ liệu doanh nghiệp bán lẻ đã có: lịch sử giao dịch, danh mục sản phẩm, thông tin hội viên và doanh số theo ngày.
     \item Phân tích từng nhóm đặc trưng giúp doanh nghiệp biết nên ưu tiên cập nhật loại dữ liệu nào.
-    \item Quy trình xử lý dữ liệu áp dụng được cho bộ dữ liệu thương mại điện tử khác, như đã làm với Amazon Beauty.
+    \item Quy trình xử lý dữ liệu có thể áp dụng cho các bộ dữ liệu thương mại điện tử khác.
     \item Hệ thống demo cho phép so sánh trực quan các mô hình trên từng khách hàng.
 \end{itemize}
 
