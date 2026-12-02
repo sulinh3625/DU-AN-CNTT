@@ -24,6 +24,14 @@ Bản final (02/12) khác bản 27/11 ở mấy điểm cần biết khi bị h�
 - Chương 1–3 không nói trước kết quả: đoạn "khảo sát ban đầu" ở đầu mục 3.7 đã bỏ, chỉ nói khi được hỏi.
 - Báo cáo không nhắc CPU, GPU, máy chạy hay "vượt quá tài nguyên tính toán". Lý do lấy mẫu và chọn k = 10 viết theo
   thiết kế (câu 5.3.10). Hỏi máy chạy thì trả lời theo câu 5.6.2, 5.8.4.
+- Báo cáo không còn câu "ảnh sản phẩm không được dùng" ở Phạm vi (1.2.2) và Hạn chế (5.3). Ảnh chỉ còn nhắc ở Hướng
+  phát triển (5.4) và ở mục 3.2.1 (ảnh dùng để hiển thị trong demo). Hội đồng hỏi "sao không dùng ảnh?" thì trả lời:
+  câu hỏi nghiên cứu là cách kết hợp MF với DNN và giá trị của đặc trưng có sẵn dạng bảng, văn bản, thời gian; ảnh là
+  bước mở rộng tự nhiên, dùng mô hình tiền huấn luyện để biểu diễn.
+- Nhiều đoạn ở C2–C4 được viết lại cho dễ hiểu (TF-IDF, cách học MF, lấy mẫu, chọn k, bỏ ID ngẫu nhiên, logit…) và
+  bỏ chi tiết vụn (dung lượng tệp, khoảng nhóm băm, cách cài đặt m_i = 0). Nội dung và số liệu không đổi.
+- Tên hàm trong thuật toán in chữ thường (HuấnLuyện, HọcTrọngSố); "cold start", "cross-fitting" dùng ngoài ngoặc
+  không in nghiêng; viết gọn "Hybrid-CBCF*".
 
 | Cần gì | Đọc phần |
 |---|---|

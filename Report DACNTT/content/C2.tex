@@ -32,7 +32,7 @@ Dựa trên phân loại này, luận án của \textcite{holinh2023multisource}
     \item Lọc cộng tác theo sản phẩm.
 \end{itemize}
 
-Đề tài dùng lại ý tưởng này làm mô hình đối chứng Hybrid-CBCF, với hàm mục tiêu học theo cặp cho phản hồi ẩn. So sánh NeuMF-F với Hybrid-CBCF cho biết hợp nhất bằng mạng lưới thần kinh có hơn việc ghép điểm của các kỹ thuật truyền thống hay không.
+Đề tài dùng lại ý tưởng này để xây dựng mô hình đối chứng Hybrid-CBCF. Vì dữ liệu chỉ có lượt mua mà không có điểm đánh giá, trọng số kết hợp của Hybrid-CBCF được học theo cặp: sản phẩm khách đã mua phải được xếp trên sản phẩm khách chưa mua. So sánh NeuMF-F với Hybrid-CBCF cho biết hợp nhất bằng mạng lưới thần kinh có hơn việc ghép điểm của các kỹ thuật truyền thống hay không.
 
 Đề tài chọn hướng lai vì ba đặc điểm của dữ liệu H\&M:
 \begin{itemize}
@@ -68,7 +68,7 @@ Nhánh dựa trên bộ nhớ có ưu điểm và nhược điểm sau:
     \item Nhược điểm: ma trận tương đồng đầy đủ tăng theo bình phương số đối tượng, và chất lượng giảm khi dữ liệu quá thưa.
 \end{itemize}
 
-Nhánh dựa trên mô hình (\textit{model-based}) không giữ cả ma trận mà học một hàm có tham số, chẳng hạn nhân tử hoá ma trận hay mạng lưới thần kinh, để tóm tắt mỗi khách và mỗi sản phẩm bằng một vector ngắn. Vì mỗi đối tượng chỉ còn vài chục con số thay cho hàng nghìn ô của ma trận, mô hình vẫn tính được điểm cho những cặp chưa từng xuất hiện, và chi phí huấn luyện chỉ tăng tuyến tính theo số tương tác. Nhân tử hoá ma trận và các mô hình dùng mạng lưới thần kinh như NeuMF đều thuộc nhánh này.
+Nhánh dựa trên mô hình (\textit{model-based}) không giữ cả ma trận mà học một hàm có tham số. Hàm này tóm tắt mỗi khách và mỗi sản phẩm bằng một vector ngắn, thường chỉ vài chục con số, thay cho cả một hàng hay một cột có hàng nghìn ô của ma trận. Từ hai vector đó, mô hình tính được điểm cho mọi cặp khách và sản phẩm, kể cả những cặp chưa từng có tương tác, và chi phí huấn luyện chỉ tăng tuyến tính theo số tương tác. Nhân tử hoá ma trận và các mô hình dùng mạng lưới thần kinh như NeuMF đều thuộc nhánh này.
 
 \subsection{Phản hồi ẩn}
 \label{subsec:feedback_types}
@@ -88,13 +88,13 @@ Tệp giao dịch H\&M không có điểm đánh giá, chỉ có các giao dịc
 \end{equation*}
 Nhãn $y_{ui} = 1$ chỉ xác nhận khách đã mua, không xác nhận khách hài lòng. Nhãn $y_{ui} = 0$ có thể nghĩa là khách chưa biết đến sản phẩm, không nhất thiết là không thích. Do đó các cặp chưa tương tác không thể coi là nhãn âm chắc chắn, và kỹ thuật lấy mẫu âm phải được thiết kế cẩn thận.
 
-\subsection{Độ thưa dữ liệu và vấn đề \textit{cold start}}
+\subsection{Độ thưa dữ liệu và vấn đề cold start}
 \label{subsec:thachthuc_sparsity}
 
 Lọc cộng tác có hai thách thức chính:
 \begin{itemize}
     \item Độ thưa dữ liệu: mỗi khách chỉ mua một phần rất nhỏ trong hàng nghìn sản phẩm, nên gần như mọi ô của ma trận tương tác $M \times N$ ($M$ người dùng, $N$ sản phẩm) đều trống. Lọc $k$-core (chỉ giữ khách và sản phẩm có ít nhất $k$ lượt mua) làm giảm độ thưa, nhưng ma trận vẫn rất thưa.
-    \item \textit{Cold start}: khách vừa đăng ký hoặc sản phẩm vừa lên kệ chưa có lượt mua nào, nên lọc cộng tác không có dữ liệu để học vector cho chúng. Những đối tượng chỉ có ít lượt mua gặp dạng nhẹ hơn của vấn đề này: vector mã ID của chúng kém tin cậy.
+    \item Cold start: khách vừa đăng ký hoặc sản phẩm vừa lên kệ chưa có lượt mua nào, nên lọc cộng tác không có dữ liệu để học vector cho chúng. Những đối tượng chỉ có ít lượt mua gặp dạng nhẹ hơn của vấn đề này: vector mã ID của chúng kém tin cậy.
 \end{itemize}
 
 Đề tài bổ sung đặc trưng nội dung và ngữ cảnh vào mô hình lai chủ yếu để giảm ảnh hưởng của độ thưa, nhất là với khách hàng và sản phẩm có ít lượt mua.
@@ -109,7 +109,7 @@ Lọc cộng tác có hai thách thức chính:
 \begin{equation*}
     \hat{y}_{ui} = p_u^T q_i = \sum_{f=1}^{d} p_{uf} q_{if}
 \end{equation*}
-Các biến thể của MF khác nhau ở cách học ma trận $P$ gồm các vector $p_u$ và ma trận $Q$ gồm các vector $q_i$. Phân tích giá trị suy biến cổ điển cần ma trận đầy đủ, vì vậy không áp dụng trực tiếp được cho ma trận tương tác thưa, nơi phần lớn ô chưa được quan sát. Các biến thể dùng trong hệ thống khuyến nghị thay vào đó tối ưu sai số trên các ô đã biết, kèm điều chuẩn (\textit{regularization}). Với phản hồi ẩn, MF thường được học bằng cách tối ưu thứ hạng theo cặp.
+Gộp các vector $p_u$ thành ma trận $P$ và các vector $q_i$ thành ma trận $Q$, việc học MF là tìm $P$ và $Q$ sao cho tích $P Q^T$ gần với ma trận tương tác. Phân tích giá trị suy biến cổ điển làm được việc này khi ma trận đầy đủ, nhưng ma trận tương tác lại rất thưa, phần lớn ô chưa được quan sát. Vì vậy các biến thể của MF dùng trong hệ thống khuyến nghị chỉ tối ưu sai số trên những ô đã biết, kèm một số hạng điều chuẩn (\textit{regularization}) để vector không bám quá sát vào số ít ô đã biết. Với phản hồi ẩn, MF thường được học bằng cách tối ưu thứ hạng theo cặp.
 
 \subsection{Tối ưu thứ hạng theo cặp: BPR}
 \label{subsec:bpr}
@@ -123,7 +123,7 @@ trong đó $\mathcal{D}_S$ là tập các bộ ba được lấy mẫu. Khi $\ha
 \subsection{Hạn chế của tích vô hướng}
 \label{subsec:mf_limitations}
 
-Tích vô hướng kết hợp các chiều ẩn theo dạng tuyến tính. Các tác giả của kiến trúc lọc cộng tác bằng mạng lưới thần kinh cho rằng vì lý do đó phép toán này không học được tương tác phi tuyến giữa các chiều ẩn của người dùng và sản phẩm. Lập luận này là động cơ của kiến trúc NCF. Việc bổ sung thành phần phi tuyến có thực sự cải thiện chất lượng khuyến nghị hay không phụ thuộc vào dữ liệu, và được đề tài kiểm tra bằng thực nghiệm trên dữ liệu H\&M.
+Tích vô hướng nhân từng cặp chiều ẩn rồi cộng lại với trọng số như nhau, nên chỉ là một phép kết hợp tuyến tính. Các tác giả của kiến trúc lọc cộng tác bằng mạng lưới thần kinh cho rằng phép toán này không học được tương tác phi tuyến giữa các chiều ẩn của người dùng và sản phẩm. Vì vậy họ đề xuất thêm một mạng nhiều lớp để học phần tương tác này. Thành phần phi tuyến có thực sự cải thiện chất lượng khuyến nghị hay không thì phụ thuộc vào dữ liệu, và đề tài kiểm tra điều này bằng thực nghiệm trên dữ liệu H\&M.
 
 \section{Kiến trúc lọc cộng tác bằng mạng lưới thần kinh (NCF)}
 \label{sec:ncf_architecture}
@@ -233,14 +233,16 @@ trong đó $\mathcal{Y}$ là tập tương tác dương và $\mathcal{Y}^-$ là 
 MF và NeuMF chỉ học từ mã ID, vì vậy khách hàng và sản phẩm có ít lượt mua có vector kém tin cậy. Một cách khắc phục là cho mô hình học từ cả đặc trưng. Các mô hình tiêu biểu theo hướng này gồm:
 \begin{itemize}
     \item FM \parencite{rendle2010fm}: mỗi đặc trưng có một vector ẩn, và mức độ hai đặc trưng hợp nhau được đo bằng tích vô hướng của hai vector đó. Khi chỉ có mã khách hàng và mã sản phẩm, FM trở về MF.
-    \item Wide \& Deep \parencite{cheng2016wide} ghép một mô hình tuyến tính với một mạng MLP. DeepFM \parencite{guo2017deepfm} thay phần tuyến tính bằng FM. Cả hai nhận đầu vào gồm nhiều trường đặc trưng. Cấu trúc một thành phần nông cộng một mạng MLP này gần với NeuMF, nhưng đầu vào không chỉ có mã khách hàng và mã sản phẩm.
+    \item Wide \& Deep \parencite{cheng2016wide} ghép một mô hình tuyến tính với một mạng MLP, còn DeepFM \parencite{guo2017deepfm} thay phần tuyến tính đó bằng FM. Cấu trúc gồm một thành phần đơn giản và một mạng MLP chạy song song của hai mô hình này gần với NeuMF. Khác biệt là đầu vào của chúng gồm nhiều trường đặc trưng, không chỉ có mã khách hàng và mã sản phẩm.
 \end{itemize}
 
 NeuMF-F đi theo hướng này. Mô hình giữ hai nhánh GMF và MLP, nhưng biểu diễn mỗi khách hàng và sản phẩm bằng vector nhúng mã ID cộng với phép chiếu tuyến tính của đặc trưng.
 
 Khi mô hình nhận cả mã ID và đặc trưng, nó có thể dựa hẳn vào mã ID mà bỏ qua đặc trưng. DropoutNet \parencite{volkovs2017dropoutnet} xử lý điều này bằng cách bỏ ngẫu nhiên vector ID khi huấn luyện, buộc mô hình học cách tính điểm từ đặc trưng. Kỹ thuật này hữu ích khi muốn mô hình tính được điểm cho cả những sản phẩm có ít hoặc chưa có lượt mua.
 
-Văn bản của sản phẩm (tên, mô tả) được biểu diễn bằng TF-IDF \parencite{salton1988term}. Một từ có trọng số cao với một sản phẩm khi nó lặp lại trong mô tả của sản phẩm đó nhưng ít gặp trong cả danh mục. Ma trận TF-IDF sau đó được giảm chiều bằng phân tích giá trị suy biến rút gọn (\textit{truncated SVD}) \parencite{deerwester1990lsa}. Nhờ bước này, các mô tả cùng chủ đề nhưng dùng từ khác nhau có vector gần nhau. Cách biểu diễn này không cần dữ liệu tương tác và tính nhanh.
+Để mô hình dùng được tên và mô tả của sản phẩm, văn bản phải được đổi thành vector số. Cách đơn giản là TF-IDF \parencite{salton1988term}: mỗi sản phẩm được biểu diễn bằng một vector có một chiều cho mỗi từ trong bộ từ vựng. Giá trị ở mỗi chiều cho biết từ đó quan trọng thế nào với sản phẩm. Từ lặp lại nhiều trong mô tả của sản phẩm thì có trọng số cao. Từ xuất hiện ở hầu hết sản phẩm thì có trọng số thấp, vì nó không giúp phân biệt sản phẩm này với sản phẩm khác.
+
+Vector TF-IDF rất dài, vì có bao nhiêu từ thì có bấy nhiêu chiều, và gần như toàn số 0. Vì vậy vector được rút gọn còn vài chục chiều bằng phân tích giá trị suy biến rút gọn (\textit{truncated SVD}) \parencite{deerwester1990lsa}. Mỗi chiều mới gom những từ hay xuất hiện cùng nhau, nên hai mô tả cùng chủ đề nhưng dùng từ khác nhau vẫn có thể có vector gần nhau. Cách biểu diễn này chỉ dùng văn bản của sản phẩm, không cần dữ liệu mua hàng, và tính nhanh.
 
 \subsection{Lý do chọn kiến trúc hai nhánh}
 \label{subsec:other_trends}
@@ -257,7 +259,7 @@ Ngoài mô hình lai dựa trên đặc trưng, hệ thống khuyến nghị cò
 
 Với mỗi người dùng được đánh giá $u$, mô hình xếp hạng tập ứng viên $\mathcal{C}_u$ và trả về danh sách $\text{Rec}_K(u)$ gồm $K$ sản phẩm đầu. Gọi $T_u$ là tập sản phẩm mục tiêu của $u$ và $\text{hits}_u = |T_u \cap \text{Rec}_K(u)|$. Khi chia dữ liệu theo một mốc thời gian chung như trong đề tài, một người dùng có thể có nhiều sản phẩm mục tiêu. Mọi độ đo được tính cho từng người dùng rồi lấy trung bình trên tập người dùng được đánh giá $\mathcal{U}_{test}$.
 
-HR@K là độ đo đơn giản nhất. Nó kiểm tra trong $K$ khuyến nghị có ít nhất một món khách thật sự mua hay không. Mỗi người dùng được tính 1 nếu có và 0 nếu không:
+HR@K là độ đo đơn giản nhất: mỗi người dùng được tính 1 nếu trong $K$ khuyến nghị có ít nhất một món khách thật sự mua, và 0 nếu không có món nào:
 \begin{equation*}
     \text{HR@K} = \frac{1}{|\mathcal{U}_{test}|} \sum_{u \in \mathcal{U}_{test}} \mathbb{I}\left( \text{hits}_u \ge 1 \right)
 \end{equation*}
@@ -289,7 +291,7 @@ Một mô hình chỉ khuyến nghị những món bán chạy nhất vẫn có 
 \begin{equation*}
     \text{Coverage@K} = \frac{\left| \bigcup_{u \in \mathcal{U}_{test}} \text{Rec}_K(u) \right|}{|\mathcal{I}_{cand}|}
 \end{equation*}
-Độ phủ thấp cho thấy mô hình chỉ dùng một phần nhỏ danh mục. Trường hợp giới hạn là Most Popular, khi mọi người dùng nhận gần như cùng một danh sách. Độ đo này chỉ mang tính mô tả.
+Độ phủ thấp nghĩa là mô hình chỉ khuyến nghị một phần nhỏ danh mục, và trường hợp cực đoan là Most Popular, khi mọi người dùng nhận gần như cùng một danh sách. Đề tài chỉ dùng độ phủ để mô tả danh sách khuyến nghị, không dùng để kết luận mô hình nào tốt hơn.
 
 \section{Ba nghiên cứu nền tảng}
 \label{sec:related_work}

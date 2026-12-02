@@ -45,7 +45,7 @@ Kết quả tinh chỉnh trên tập xác thực của mẫu phát triển có b
     \item NeuMF-F và MLP-F đều chọn xác suất bỏ ID bằng 0, chỉ GMF-F chọn 0,25. Cơ chế bỏ ID ngẫu nhiên vì vậy không có trong cấu hình cuối của mô hình đề xuất.
 \end{itemize}
 
-Các số này chỉ dùng để chọn cấu hình, không dùng để kết luận. Trong cấu hình được chọn, $d$ là số chiều vector nhúng, lr là tốc độ học và neg là số mẫu âm cho mỗi mẫu dương. Wd và reg là hệ số điều chuẩn, shrink là hệ số co của hai mô hình láng giềng, còn ``bỏ~ID'' là xác suất bỏ vector nhúng ID của sản phẩm. Hybrid-CBCF, đánh dấu \textsuperscript{*}, là mô hình bổ sung.
+Các số này chỉ dùng để chọn cấu hình, không dùng để kết luận. Trong cấu hình được chọn, $d$ là số chiều vector nhúng, lr là tốc độ học và neg là số mẫu âm cho mỗi mẫu dương. Wd và reg là hệ số điều chuẩn, shrink là hệ số co của hai mô hình láng giềng, còn ``bỏ~ID'' là xác suất bỏ vector nhúng ID của sản phẩm. Hybrid-CBCF\textsuperscript{*} là mô hình bổ sung.
 
 \bangketquaV{tab_v2_tuning.tex}{\texttt{scripts/4\_tune.py}}
 
@@ -69,11 +69,11 @@ Trên tập kiểm thử của mẫu kiểm định:
     \item Với NeuMF-F, khoảng 15\% số khách có ít nhất một sản phẩm mục tiêu trong 10 khuyến nghị đầu.
 \end{itemize}
 
-Thứ hạng nêu trong chương tính trên 14 mô hình đăng ký trước. Hybrid-CBCF (\textsuperscript{*}) không thuộc họ 10 so sánh và được bàn riêng trong phân tích bổ sung.
+Thứ hạng nêu trong chương tính trên 14 mô hình đăng ký trước. Hybrid-CBCF\textsuperscript{*} không thuộc họ 10 so sánh và được bàn riêng trong phân tích bổ sung.
 
 Giá trị tuyệt đối của các độ đo thấp vì mỗi khách chỉ có vài sản phẩm mục tiêu giữa hàng nghìn ứng viên. Đoán trước những món khách sẽ mua lần đầu trong 8 tuần tới cũng là bài toán khó với hàng thời trang. Vì vậy điều cần xem là thứ hạng tương đối giữa các mô hình và việc chênh lệch có ý nghĩa thống kê hay không, hơn là giá trị tuyệt đối.
 
-Kết quả tính trên \VData{Btest}{users} khách được đánh giá. Các mô hình không có bước ngẫu nhiên khi huấn luyện có độ lệch chuẩn bằng 0.
+Các độ đo được tính trên \VData{Btest}{users} khách của mẫu kiểm định và lấy trung bình qua 5 seed. Những mô hình không có bước ngẫu nhiên khi huấn luyện, như UserKNN hay Most Popular, cho cùng kết quả ở mọi seed nên có độ lệch chuẩn bằng 0.
 
 \bangketquaV{tab_v2_main.tex}{\texttt{scripts/5\_final.py}}
 
@@ -184,14 +184,14 @@ NDCG@10 của hai lần không cùng thang, vì khác mẫu khách hàng và c�
 
 Bộ dữ liệu kiểm chứng là Amazon Beauty, danh mục Làm đẹp của bộ dữ liệu đánh giá sản phẩm Amazon năm 2014 \parencite{mcauley2015image}. Bản 5-core gồm 198.502 đánh giá của 22.363 khách cho 12.101 sản phẩm, từ 12/06/2002 đến 23/07/2014. Kế hoạch kiểm chứng được đăng ký trước khi chạy mô hình nào trên bộ này. Mã nguồn, 14 mô hình, số seed, độ đo, họ 10 so sánh và tiêu chí kết luận giữ nguyên như H\&M. Chỉ những điểm sau thay đổi theo dữ liệu.
 \begin{itemize}
-    \item Tương tác: mỗi đánh giá được coi là một tương tác ẩn giữa khách và sản phẩm, như một lượt mua của H\&M. Số sao không được dùng. Một sản phẩm là một mã \texttt{asin}.
+    \item Tương tác: mỗi đánh giá, bất kể số sao, được coi là một tương tác ẩn giữa khách và sản phẩm, như một lượt mua của H\&M. Mỗi sản phẩm ứng với một mã \texttt{asin}.
     \item Chia theo thời gian: số epoch được chọn bằng các cặp trước 01/10/2013 và tập xác thực từ 01/10 đến 31/12/2013. Mô hình được huấn luyện lại trên mọi cặp trước 01/01/2014, và tập kiểm thử từ 01/01 đến 23/07/2014. Tỉ lệ độ dài xác thực và kiểm thử khoảng 1 : 2 như H\&M. Vì chỉ có một bộ dữ liệu, Amazon không có mẫu khách hàng độc lập: bước chọn số epoch và bước đánh giá cuối chỉ khác nhau về thời gian.
     \item Lọc 5-core chỉ trên các cặp trước mốc kiểm thử, bằng ngưỡng của bản 5-core gốc. H\&M dùng $k = 10$, nhưng dữ liệu Amazon thưa hơn nhiều.
     \item Không tinh chỉnh lại: mọi mô hình dùng đúng cấu hình đã chọn trên tập xác thực của mẫu phát triển H\&M. Thứ duy nhất được chọn trên dữ liệu Amazon là số epoch của các mạng lưới thần kinh.
     \item Đặc trưng thay theo những gì bộ dữ liệu có. Vì Amazon không có thông tin khách hàng, nhánh khách của NeuMF-F chỉ còn hai đặc trưng thời gian. Doanh số được thay bằng số đánh giá, đếm trên chính tệp 5-core.
 \end{itemize}
 
-So với H\&M, văn bản được biểu diễn theo cùng một cách. Khác biệt nằm ở thuộc tính sản phẩm, nguồn của đặc trưng thời gian và thông tin khách hàng. Hai mô hình đối chứng có dùng dữ liệu ngoài mã ID, Content và MostPopular-Recent, cũng đổi nguồn theo cùng cách.
+So với H\&M, văn bản được biểu diễn theo cùng một cách, còn thuộc tính sản phẩm, nguồn của đặc trưng thời gian và thông tin khách hàng thay đổi theo những gì Amazon Beauty có. Hai mô hình đối chứng có dùng dữ liệu ngoài mã ID là Content và MostPopular-Recent cũng đổi nguồn dữ liệu theo cùng cách.
 
 \begin{table}[H]
     \centering\small
@@ -268,7 +268,7 @@ Họ 10 so sánh trên Amazon được kiểm định với cùng cấu trúc v�
 \subsection{Phân tích bóc tách và độ phủ trên Amazon Beauty}
 \label{subsec:amazon_ablation}
 
-Như trên H\&M, bỏ đặc trưng thời gian làm NDCG@10 giảm nhiều nhất. Phân tích này cũng chỉ chạy với seed 42. Vì Amazon không có thuộc tính khách hàng, biến thể ``bỏ thông tin khách hàng'' ở đây chỉ bỏ hai đặc trưng thời gian của khách. Khác H\&M, thuộc tính sản phẩm (thương hiệu, danh mục, nhóm giá) có đóng góp rõ, với khoảng tin cậy của hiệu không chứa 0. Bỏ thông tin khách hàng không làm NDCG@10 thay đổi có ý nghĩa, và bỏ vector văn bản cũng vậy. Về độ phủ top-10, Most Popular và MostPopular-Recent vẫn thấp nhất.
+Phân tích bóc tách trên Amazon cũng chỉ chạy với seed 42. Như trên H\&M, bỏ đặc trưng thời gian làm NDCG@10 giảm nhiều nhất. Khác H\&M, thuộc tính sản phẩm (thương hiệu, danh mục, nhóm giá) có đóng góp rõ, với khoảng tin cậy của hiệu không chứa 0. Bỏ vector văn bản hay bỏ thông tin khách hàng đều không làm NDCG@10 thay đổi có ý nghĩa. Riêng biến thể bỏ thông tin khách hàng ở đây chỉ tắt hai đặc trưng thời gian của khách, vì Amazon không có thuộc tính khách hàng. Về độ phủ top-10, Most Popular và MostPopular-Recent vẫn thấp nhất.
 
 \bangketquaA{tab_amz_ablation.tex}
 
