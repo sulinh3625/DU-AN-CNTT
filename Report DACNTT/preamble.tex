@@ -288,7 +288,7 @@
 % Macro hiện "[chưa có]" nếu số liệu chưa được sinh; bảng/hình chưa có thì hiện khung "Chưa có số liệu".
 \providecommand{\resultmacro}[3]{\ifcsname #1-#2-#3\endcsname\csname #1-#2-#3\endcsname\else\textbf{[chưa có]}\fi}
 % Giai đoạn phát triển ban đầu (chỉ dùng mã ID; mục Lịch sử phát triển của Chương 4): content/tables/results_macros.tex,
-% sinh bởi script đã gỡ khỏi mã nguồn (lịch sử git, commit 9799f1a) -- không còn thay đổi. Mô hình: Pre, Scr, GMF, MLP,
+% sinh bởi script đã gỡ khỏi mã nguồn (lịch sử git, commit c4bb0c1) -- không còn thay đổi. Mô hình: Pre, Scr, GMF, MLP,
 % BPR, MostPop, Random.
 \providecommand{\Res}[2]{\resultmacro{res}{#1}{#2}}
 \providecommand{\Sig}[2]{\resultmacro{sig}{#1}{#2}}

@@ -1,0 +1,128 @@
+ma_cu,ma_moi,ngay,tac_gia,tieu_de
+0ea61c2,0455824,2026-07-27 21:00,Sử Linh,Initial commit
+6253969,7183f36,2026-08-02 20:01,Sử Linh,Add files via upload
+dd38a26,2a88d39,2026-08-02 20:46,MinhLysA,Add files via upload
+4288bdd,99ee0a8,2026-09-08 18:14,sulinh3625, ver 2
+cd33e8d,101c921,2026-09-08 20:46,sulinh3625, chinh sua ver 2 bo sung dataset H&M
+4602a15,1b064da,2026-09-11 13:32,sulinh3625, fix
+a3033fa,ddace71,2026-09-16 21:01,sulinh3625,"Add Early Fusion baseline, multi-seed aggregation, and pipeline diagram"
+62db646,95d8848,2026-09-16 21:02,sulinh3625,Add thesis document (LATS)
+635fb63,3319b13,2026-09-19 07:49,sulinh3625,"Add full experiment report, H&M data caching, and local demo app"
+1705d54,b8ec8c6,2026-09-20 14:28,sulinh3625,hh
+6c0ea23,b16e64f,2026-09-20 14:46,MinhLysA,sửa tên chỗ xử lý data với thêm file chạy run.py
+3c44312,cd3bcc2,2026-09-20 14:47,MinhLysA,sửa tên chỗ xử lý data với thêm file chạy run.py
+ae5d601,7189909,2026-09-21 19:30,MinhLysA,up
+2dce5b6,3420d1a,2026-09-23 20:05,sulinh3625, version 3
+e878973,dfa3412,2026-09-25 14:37,MinhLysA,demo đẹp hơn đó :))
+9b88060,ca8c117,2026-09-25 15:02,MinhLysA,rút ngắn lệnh chạy
+b92056e,9bea400,2026-09-25 15:17,sulinh3625,doi data sang hm
+44ddbf7,d1ef0f6,2026-09-27 15:33,MinhLysA,"[loop 0] điểm xuất phát: hm500k, chia theo mốc thời gian chung, gỡ content-based"
+58403fe,70ce62d,2026-09-27 15:36,MinhLysA,[loop 1] Pha 0: kiểm định R1–R8 + V3 (COMPLIANCE_MATRIX)
+d137e24,baf4f58,2026-09-27 15:38,MinhLysA,[loop 2] P1b: test thuần CF (không đọc metadata) + thống kê chỉ từ train
+c7c5696,41b37f8,2026-09-27 15:42,MinhLysA,"[loop 3] P1c: lưu checkpoint BPR-MF, demo nạp và chấm khớp 03"
+d85199b,d0a6603,2026-09-27 15:44,MinhLysA,"[loop 4] P1d: gỡ LightGCN/SASRec (không thuộc họ MF + DNN, không được dùng)"
+d92e723,78088a4,2026-09-27 15:47,MinhLysA,"[loop 5] P2b: provenance (config hash + git commit), n_candidates, results_per_user.csv"
+5963fe7,d556a37,2026-09-27 16:10,MinhLysA,"[loop 6] P2c: khoá tập test (--final + PREREG + test_access_log), mặc định đánh giá trên validation"
+a6eef5f,ebbaad4,2026-09-27 16:12,MinhLysA,[loop 7] P2d: test không rò rỉ thời gian trên dữ liệu thật (2 cách chia)
+dcb2a65,a786f33,2026-09-27 16:17,MinhLysA,"[loop 8] P3a: REFERENCES.md (đọc thật NCF, Rendle 2020/2022, Dacrema, Krichene, DeepCF, RecBole)"
+336569f,b66519f,2026-09-27 16:21,MinhLysA,[loop 9] P3c: baseline mạnh iALS (implicit) + MostPopular cửa sổ gần
+258eeda,01406f8,2026-09-27 16:25,MinhLysA,"[loop 10] P3b: CANDIDATES.md + đo chi phí thật (1 epoch, full ranking, GPU) trên validation"
+4dfebf5,793b8c6,2026-09-27 16:28,MinhLysA,"[loop 11] P3d: PREREG.md (đăng ký trước metric, ngân sách tuning, seed, kiểm định, quy tắc chọn)"
+d1cfa3f,40a87d4,2026-09-27 16:48,MinhLysA,"[loop 12] P4a: script tuning chỉ trên val (10_tune.py), NeuMF gmf_dim, CFNet; bỏ EarlyFusion (trùng MLP) — PREREG mục 8"
+7219ec6,1213ccf,2026-09-27 18:43,MinhLysA,"[loop 13] P4a xong: tuning chỉ val (57 cấu hình, 1,9 giờ), best_configs.json, TUNING_RESULTS.md"
+7805907,fcd810f,2026-09-27 21:07,MinhLysA,[loop 14] P4b: bỏ iALS/MostPopular-Recent/CFNet/fusion B theo người dùng; 11_final.py (khoá test) + 12_significance.py
+dadd5c4,9b357c4,2026-09-27 22:18,MinhLysA,[loop 15] P4b xong: 3 seed trên test + kiểm định Holm — không so sánh nào có ý nghĩa
+9d04981,82df018,2026-09-27 22:24,MinhLysA,"Vẽ biểu đồ kết quả cuối (test 3 seed): metric, kiểm định cặp, val vs test"
+9599cce,92083a4,2026-09-28 19:55,MinhLysA,up colab
+d689ca5,a028b3f,2026-09-28 20:56,MinhLysA,update
+6f5e87d,c9bc01b,2026-09-28 23:27,sulinh3625,"Thêm colab_final.ipynb, bỏ data_pipeline_walkthrough.ipynb"
+65ef78d,95e09ac,2026-09-29 00:19,sulinh3625,"Gop main vao nhanh loop (hm500k, PREREG, khoa test); config thuan CF, Adam 1e-3"
+d017b5a,bbe00c7,2026-09-29 00:25,sulinh3625,"Xoa file lien quan DataCo (anh demo, plan swap dataset, 2 ban nhap bao cao)"
+07993bd,d8d8947,2026-09-29 00:32,sulinh3625,"05_evaluate: bo wins/%, chenh lech tuyet doi + canh bao; 03: EarlyFusion/Scratch luon dung Adam"
+81dac27,12d98ed,2026-09-29 00:40,sulinh3625,"Sap xep lai cay thu muc: bo docs/, gop ly thuyet vao pham_vi_du_an.md"
+1ef47f0,8de67a6,2026-09-29 07:09,sulinh3625,Cap nhat bao cao theo ket qua cuoi; them phan tich phu va xuat so lieu sang LaTeX
+ee2f5f5,635bb46,2026-09-29 07:23,sulinh3625,Xoa notebook/config/script du lieu cu; ghi ly do va so do vao pham_vi_du_an.md muc 4.4
+5c9732f,cd5a8ed,2026-09-29 15:14,MinhLysA,kiểm tra đánh giá
+c559c86,a56a23f,2026-09-29 19:08,MinhLysA,demo
+048c008,8f99d46,2026-09-29 20:41,MinhLysA,gitignore: push kết quả và checkpoint (trừ config tạm multi-seed)
+1c05b86,4753c92,2026-09-29 20:42,MinhLysA,"Kết quả chấm test sau khi train lại trên train ∪ val, kèm checkpoint"
+a0b10de,bc20cc4,2026-09-29 20:50,MinhLysA,chạy kết quả 3 seed và bảng với hình
+922f64f,2185992,2026-09-29 21:56,MinhLysA,chỉnh lại bảng latex
+16eb349,899993b,2026-10-02 16:11,sulinh3625,sua lai cai can sua
+da885fd,d955d0c,2026-10-02 16:53,sulinh3625,fix
+e29164e,b92f297,2026-10-02 22:56,sulinh3625,kiểm lỗi
+14e1a12,7b27d4c,2026-10-03 22:03,sulinh3625, fix lai cach xu ly
+2d9e331,a0d3f13,2026-10-04 02:33,MinhLysA,chạy test
+c1603c7,9d3163c,2026-10-04 10:43,MinhLysA,push số lệu chạy v2
+5d0609e,1d83f60,2026-10-04 11:08,sulinh3625,audit: lưu kết quả tinh chỉnh v2 (best_configs + tuning_log)
+5cd1728,dafae83,2026-10-04 17:35,sulinh3625,Merge branch 'main' of https://github.com/sulinh3625/DU-AN-CNTT
+422c78b,9b4a202,2026-10-09 16:15,MinhLysA,Bước 1 (4.1): lấy mẫu theo khối bucket --block
+13c9318,879ccaa,2026-10-09 16:16,MinhLysA,Bước 2 (4.2): gộp mọi màu của một mẫu theo product_code
+0ea2f65,0897b14,2026-10-09 16:25,MinhLysA,"Bước 3 (4.3): bỏ sản phẩm chưa có người mua, xuất file dữ liệu kèm MD5"
+b1517a8,ae133bf,2026-10-09 16:26,MinhLysA,Bước 4: sửa câu độ phủ top-10 trong C4.tex cho đúng số
+044f136,f1eca77,2026-10-09 16:30,MinhLysA,"Bước 5: test cho lấy mẫu theo khối, gộp màu và file dữ liệu đã lọc"
+9fc97ab,2a808e1,2026-10-09 16:37,MinhLysA,"run.py: menu chọn lệnh, thanh tiến trình theo bước, báo bước lỗi"
+8744393,0833fcd,2026-10-09 16:38,MinhLysA,Bước 6: manifest dữ liệu đã lọc trên dữ liệu thật
+50097a3,5363bcb,2026-10-09 18:17,MinhLysA,prepare giữ nguyên manifest khi dữ liệu không đổi; 22 dừng sớm với nhật ký tinh chỉnh của dữ liệu khác
+7039959,3d2ed12,2026-10-09 21:34,MinhLysA,"Demo: bỏ màn Khách hàng mới, làm lại phần chọn khách của Admin; chặn v2 với kết quả cũ"
+3f596e8,f1b5caa,2026-10-09 21:42,MinhLysA,Demo: thêm K = 20 cho màn Kiểm thử mô hình
+20937ca,c476a47,2026-10-09 21:51,MinhLysA,Demo: lọc khách theo kết quả gợi ý (trúng / trượt trong top-K của mô hình đang chọn)
+09f09e6,97b3003,2026-10-09 22:01,MinhLysA,Demo: thẻ Đánh giá theo K (5 · 10 · 20) trên Dashboard
+1efa106,4b4d843,2026-10-09 22:09,MinhLysA,"run.py: lệnh all chạy qua đêm cho v2, bỏ các lệnh v1 không còn dùng"
+b7a92bb,fc27e7f,2026-10-09 23:15,MinhLysA,Cất nhật ký tinh chỉnh v2 cũ
+91e464c,73fa0dd,2026-10-10 08:44,MinhLysA,"Tinh chỉnh v2 trên dữ liệu product_code (mẫu phát triển, 09–10/10/2026)"
+7cd5d2e,8dd22a1,2026-10-10 08:48,MinhLysA,"23/24: bỏ phân tích sản phẩm cũ/mới, bỏ ablation trùng NeuMF-F, chặn ghi lẫn kết quả dữ liệu khác"
+f286563,a642c63,2026-10-10 08:48,MinhLysA,Cất kết quả đánh giá cuối v2 trên khối 1 (04/10/2026) sang outputs/v2/final_cu
+406b62c,41f8b59,2026-10-10 08:51,MinhLysA,"PREREG_v2 bản cuối: product_code, không còn sản phẩm mới, mẫu kiểm định khối 2"
+d5468e2,0663caf,2026-10-10 09:00,MinhLysA,24: ghi thêm ket_qua.txt — bản tóm tắt dễ đọc của kết quả cuối (cùng số với các file CSV)
+e4e4f25,8d299c2,2026-10-10 09:03,MinhLysA,PREREG_v2 mục 10: seed 42 chạy lại vì lần chạy 08:56 dừng giữa chừng
+db6f8b0,bf6234e,2026-10-10 16:38,MinhLysA,"Kết quả đánh giá cuối v2 trên mẫu kiểm định (khối 2, 10/10/2026)"
+9799f1a,c4bb0c1,2026-10-10 16:38,MinhLysA,kết quả chạy
+3811acc,9f8ba08,2026-10-10 17:12,MinhLysA,"Demo: chỉ còn chế độ v2, theo product_code, không còn sản phẩm mới"
+bd0f859,cb96fbc,2026-10-10 17:12,MinhLysA,"Lấy giao thức v2 làm bản chính thức: xoá mã, kết quả và test của giao thức v1"
+96aaaad,678c080,2026-10-10 17:50,MinhLysA,"Bỏ phần ""sản phẩm mới"" khỏi mã chấm điểm v2"
+01dbb41,b74e243,2026-10-10 18:13,MinhLysA,"Báo cáo theo kết quả đánh giá cuối ngày 10/10/2026 (mẫu kiểm định khối 2, product_code)"
+b6f6481,0a1d553,2026-10-10 18:39,MinhLysA,"tong_hop_thay_doi_v2.md, van_dap.md theo kết quả đánh giá cuối ngày 10/10/2026"
+a2ac622,1e2e460,2026-10-10 18:59,MinhLysA,kết quả theo yêu cầu mới
+e4a3365,f13ddec,2026-10-10 22:41,MinhLysA,"Amazon Beauty: chạy lại giao thức v2 trên dữ liệu đối chứng (configs/amazon.yaml, PREREG_amazon.md)"
+ab4c256,46f289e,2026-10-10 22:47,MinhLysA,"Demo: chọn H&M hoặc Amazon Beauty, chỉ nạp checkpoint của đánh giá cuối (không huấn luyện lại)"
+f866337,aaf6c97,2026-10-10 22:55,MinhLysA,"Amazon Beauty: bỏ tinh chỉnh, dùng cấu hình đã chọn trên H&M (PREREG_amazon mục 4)"
+15fc47d,0134b4e,2026-10-11 13:17,MinhLysA,đối chiếu dữ liệu amazon
+e053c39,f6f8417,2026-10-13 07:18,sulinh3625,sua report
+fcf33f3,b36493c,2026-10-13 17:17,sulinh3625,chinh lại định nghĩa mô hình truyền thống
+86216d5,1843faf,2026-10-14 06:25,sulinh3625, sửa báo cáo
+c472976,2a44980,2026-10-14 19:38,MinhLysA,cập nhật
+8d54398,97211ea,2026-10-20 07:20,sulinh3625, sua bao cao va demo
+eacb7eb,29a9429,2026-10-20 17:42,MinhLysA,"Sửa code còn tồn: f-string Python 3.11, tiêu đề Hình 4.3, DOI tràn lề"
+89378f9,b5b26c3,2026-10-20 21:15,MinhLysA,chỉnh báo cáo
+5ef2f36,a583ef1,2026-10-20 23:33,sulinh3625, chỉnh lại format BC
+bce8b77,0e64d52,2026-10-20 23:43,sulinh3625,fix
+19f1462,8aa98f1,2026-10-21 07:09,sulinh3625, chỉnh báo cáo tiến độ
+7d26f5f,8d1d97e,2026-10-21 20:49,MinhLysA,làm gọn xóa mấy cái dữ liệu cũ
+9914d05,ba66a21,2026-10-25 14:12,sulinh3625, chinh bao cao & so do
+dd83450,7dabaea,2026-10-27 21:51,MinhLysA,sửa hình demo
+b8690f5,2c6da5f,2026-10-30 00:15,MinhLysA,sửa hình với báo cáo
+df7c6dc,41ea3e8,2026-10-31 07:08,sulinh3625, chỉnh báo cáo
+0c34e13,ca691c0,2026-10-31 07:09,sulinh3625,Merge branch 'main' of https://github.com/sulinh3625/DU-AN-CNTT
+427dd42,9a0a5b0,2026-11-06 17:12,MinhLysA,thêm silde và poster
+b3f8519,62c7498,2026-11-07 00:24,MinhLysA,Rà soát toàn bộ dự án; demo có ảnh H&M thật
+82da785,6ec4599,2026-11-07 09:14,MinhLysA,thêm báo cáo tuần
+2fc4c6a,68bf461,2026-11-09 06:51,sulinh3625,kiem tra so lieu + chinh demo
+31797af,aaff1d9,2026-11-10 21:00,MinhLysA,chỉnh giao dien và poster
+5d75321,9555c41,2026-11-12 22:26,sulinh3625,sua bao cao
+1780b56,cc63ef6,2026-11-14 20:44,MinhLysA,làm ggonj xóa comment
+a1086ff,cc4c0e8,2026-11-15 08:59,MinhLysA,sửa lặt vặt
+ef8f99c,a5a06c3,2026-11-16 10:49,sulinh3625,...
+ad9eef8,cd2af97,2026-11-18 13:53,MinhLysA,sửa lại báo cáo bớt lập từ
+4d3d02f,fb21aac,2026-11-18 23:44,sulinh3625, chinh BC
+8ebe87f,ecb95bf,2026-11-24 22:03,MinhLysA,viết gọn lại báo cáo
+af03c10,005905d,2026-11-26 13:13,MinhLysA,update ảnh và demo
+12abda7,9bb4c47,2026-11-27 19:14,MinhLysA,xóa comment và làm gọn và cập nhật báo cáo tiến độ
+869dcda,fe813eb,2026-11-27 20:00,sulinh3625,update
+9a26c24,28c1084,2026-11-27 20:03,MinhLysA,tổng hợp thông tin
+9f5f9b0,df7d7ca,2026-11-27 20:09,MinhLysA,Merge branch 'main' of https://github.com/sulinh3625/DU-AN-CNTT
+f022b23,faaf31f,2026-11-27 20:56,MinhLysA,cập nhật file ôn học bài
+a77e2ff,863bf94,2026-11-27 20:58,sulinh3625,...
+61ed354,d0ef58a,2026-12-01 21:59,MinhLysA,SỬA CÁI CHẠY DEMO
+9d48045,3c4b6e6,2026-12-02 19:44,sulinh3625,bao cao
+e18d13c,e864459,2026-12-02 20:47,sulinh3625, báo cáo final

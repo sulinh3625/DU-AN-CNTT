@@ -3,16 +3,13 @@
 **Đề tài:** Xây dựng mô hình khuyến nghị lai kết hợp nhân tử hoá ma trận và mạng lưới thần kinh sâu.
 **Nhóm:** Lê Minh Lý, Sử Thị Yến Linh. **GVHD:** TS. Hồ Thị Linh.
 
-File gồm hai phần:
-
-- **Phần A — Tóm tắt kiến thức** (cấp 1 → cấp 5): định nghĩa ngắn, công thức, con số thật của đề tài.
-- **Phần B — Prompt** để dán vào một AI (ChatGPT, Claude, Gemini…) cùng với Phần A, nhờ viết thành tài liệu học chi tiết.
+Tóm tắt kiến thức từ cấp 1 đến cấp 5: định nghĩa ngắn, công thức, con số thật của đề tài.
 
 Mọi con số lấy từ kết quả đã lưu (`neumf_project/outputs/`) và báo cáo; giải thích dài hơn có ở `tong_hop.md` mục 15.
 
 ---
 
-# PHẦN A — TÓM TẮT KIẾN THỨC
+# TÓM TẮT KIẾN THỨC
 
 ## Cấp 1 — Khái niệm nền
 
@@ -318,42 +315,3 @@ hơn nhưng có thể đảo thứ hạng mô hình (Krichene & Rendle, 2020) �
 | Đăng ký trước | Pre-registration |
 | Khoảng tin cậy | Confidence interval |
 | Độ phủ | Coverage |
-
----
-
-# PHẦN B — PROMPT ĐỂ DÁN VÀO AI
-
-Cách dùng: copy toàn bộ khối dưới đây, rồi dán **ngay sau nó** toàn bộ Phần A ở trên.
-
-```text
-Bạn là giảng viên học máy và hệ khuyến nghị, đang kèm hai sinh viên năm cuối ôn bảo vệ đồ án. Bên dưới là bản tóm tắt
-đồ án của họ (Phần A). Hãy viết thành TÀI LIỆU HỌC CHI TIẾT bằng tiếng Việt có dấu, đi từ cơ bản đến nâng cao.
-
-Yêu cầu nội dung:
-1. Giữ đúng thứ tự Cấp 1 → Cấp 5, rồi Kết quả chính. Với MỖI khái niệm trong tóm tắt, viết đủ 5 ý:
-   (a) Định nghĩa dễ hiểu, như giảng cho người mới học;
-   (b) Trực giác / ví dụ đời thường (ví dụ trong mua sắm thời trang);
-   (c) Công thức (giữ ký hiệu LaTeX như bản tóm tắt) và giải thích TỪNG ký hiệu;
-   (d) Ví dụ tính tay bằng số nhỏ, trình bày từng bước;
-   (e) Liên hệ cụ thể: khái niệm này được dùng thế nào và vì sao trong đồ án (dùng đúng con số đồ án đã cho).
-2. Giải thích kỹ các chỗ hội đồng hay hỏi: vì sao vector sản phẩm 157 chiều (H&M) và 109 chiều (Amazon); epoch, batch,
-   dừng sớm; vì sao "± 0" ở các mô hình không ngẫu nhiên; vì sao chia theo thời gian thay vì leave-one-out; vì sao Full
-   Ranking; NDCG tính thế nào; Wilcoxon, bootstrap, Holm và tiêu chí "tốt hơn"; hợp nhất sớm khác hợp nhất muộn ra sao;
-   vì sao NeuMF-F không đứng đầu mà đồ án vẫn có giá trị.
-3. Cuối mỗi cấp: 5 câu hỏi tự kiểm tra kèm đáp án ngắn.
-4. Cuối tài liệu: 20 câu hỏi hội đồng có thể hỏi, mỗi câu kèm câu trả lời mẫu 3–5 câu, bám đúng số liệu và kết luận.
-
-Ràng buộc bắt buộc:
-- CHỈ dùng số liệu, cấu hình, kết quả có trong bản tóm tắt. Không bịa thêm con số, tên mô hình, bài báo hay kết quả.
-  Nếu cần ví dụ minh hoạ ngoài đồ án, ghi rõ "ví dụ minh hoạ" và dùng số nhỏ dễ tính.
-- Không được viết NeuMF-F là mô hình tốt nhất: LateFusion-F cao nhất trên cả hai bộ dữ liệu; trên H&M NeuMF-F ngang
-  GMF-F và LateFusion-F, trên Amazon LateFusion-F tốt hơn NeuMF-F có ý nghĩa.
-- Thuật ngữ: tiếng Việt, kèm tiếng Anh in nghiêng ở lần xuất hiện đầu; riêng "cold start" giữ tiếng Anh. Dùng "lớp" cho
-  mạng nơ-ron; dùng "hợp nhất sớm / hợp nhất muộn".
-- Số thập phân viết theo kiểu Việt Nam (dấu phẩy: 0,04003; dấu chấm ngăn nghìn: 6.749).
-- Trình bày Markdown: tiêu đề rõ ràng, bảng khi so sánh, công thức LaTeX ($...$ và $$...$$), câu ngắn, dễ đọc.
-- Nếu tài liệu quá dài cho một lần trả lời, viết lần lượt từng cấp và dừng sau mỗi cấp để tôi gõ "tiếp".
-
-PHẦN A — TÓM TẮT ĐỒ ÁN:
-[dán Phần A vào đây]
-```

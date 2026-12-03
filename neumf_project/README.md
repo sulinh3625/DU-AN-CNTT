@@ -207,7 +207,7 @@ ra quyết định. Hướng mới là bổ sung đặc trưng cho mô hình lai
 mẫu thiết kế (`product_code`) và bỏ sản phẩm chưa có người mua khỏi tập ứng viên. Vì các thay đổi này được quyết định
 sau khi đã xem kết quả khối 1, khối 1 không còn dùng để kết luận; mô hình được tinh chỉnh lại và đánh giá cuối trên khối
 2 với kế hoạch commit trước khi dựng tập kiểm thử. Mã và kết quả của hai giai đoạn trước nằm trong lịch sử git (commit
-`9799f1a`, tag cục bộ `truoc-don-dep`).
+`c4bb0c1`; mã commit cũ ghi trong `audit/` và `outputs/` đối chiếu ở `audit/doi_ma_commit.csv`).
 
 | Tiêu chí | Giai đoạn đầu | Bản cuối |
 |---|---|---|

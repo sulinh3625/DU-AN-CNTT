@@ -1,6 +1,6 @@
 # Tài liệu học chi tiết — Đồ án NeuMF-F
 
-Tài liệu viết từ bản tóm tắt `on_tap_kien_thuc.md` (Phần A). Mỗi khái niệm có 5 ý: **(a)** định nghĩa, **(b)** trực
+Tài liệu viết từ bản tóm tắt `on_tap_kien_thuc.md`. Mỗi khái niệm có 5 ý: **(a)** định nghĩa, **(b)** trực
 giác, **(c)** công thức, **(d)** ví dụ tính tay, **(e)** liên hệ với đồ án. Số liệu của đồ án chỉ lấy từ bản tóm tắt; số
 dùng để minh hoạ ghi rõ "ví dụ minh hoạ".
 

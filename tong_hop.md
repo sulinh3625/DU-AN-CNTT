@@ -8,6 +8,9 @@ và demo theo góp ý buổi họp ngày 23/10/2026. Trước nữa
 (14/10, commit `fcf33f3`): sửa theo góp ý buổi họp 04/10, thêm mô hình lai truyền thống Hybrid-CBCF cho nhóm baseline
 "học máy truyền thống" (mục 8.5; kết quả ở mục 3.7 và 4.6), và viết lại văn phong báo cáo (mục 10.4).
 
+Mã commit trong file này, trong `neumf_project/audit/` và trong `provenance` của kết quả là mã trước ngày 03/12/2026, khi
+lịch sử git được viết lại. Mã tương ứng hiện tại tra ở `neumf_project/audit/doi_ma_commit.csv`.
+
 File này thay cho hai file cũ `neumf_project/pham_vi_du_an.md` (phạm vi, phương pháp) và `tong_hop_thay_doi_v2.md`
 (kết quả, tiến độ). Tài liệu khác:
 
