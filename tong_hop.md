@@ -1083,7 +1083,7 @@ chỉ ảnh hưởng nếu chạy lại `5_final.py`/`6_bosung.py final` (đã c
 | Nhật ký mở tập kiểm thử | `audit/test_access_log.csv` | — |
 | Code | `src/data_pipeline/{features,protocol_v2,feature_dataset}.py`, `src/data_pipeline/adapters/{hm,amazon}.py`, `src/models/hybrid_features.py`, `src/evaluation/v2.py`, `scripts/{1_sample,2_prepare,3_features,4_tune,5_final,6_bosung,7_report,8_check_report,common}.py`, `configs/{v2,amazon}.yaml` | Chương 3 |
 | Test | `tests/`, `demo/tests/` | — |
-| Báo cáo | `Report DACNTT/` (bảng: `content/tables/v2/`, `content/tables/amazon/`; hình: `media/figures/v2/`, `media/figures/amazon/`, `media/figures/demo/`) | — |
+| Báo cáo | `Report DACNTT/` (bảng: `content/tables/v2/`, `content/tables/amazon/`; hình: `media/figures/v2/`, `media/figures/demo/`) | — |
 | Bổ sung: mô hình lai truyền thống | `audit/PREREG_bosung.md`, `audit/v2/bosung_tuning_log.csv`, `audit/v2/bosung_best_configs.json`, `src/baselines/hybrid.py`, `scripts/6_bosung.py`, `tests/test_bosung.py`; kết quả (sau khi chấm): `outputs/v2/final/bosung/`, `outputs/amazon/final/bosung/` | 4.2–4.5 |
 | Lịch sử | `audit/PREREG.md` (giai đoạn phát triển ban đầu), `audit/PREREG_v2_cu.md` (bản đầu của kế hoạch); mã và kết quả trong lịch sử git (commit `9799f1a`) | 4.6 |
 

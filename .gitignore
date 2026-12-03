@@ -15,6 +15,10 @@
 *.xdv
 Report DACNTT/*.log
 texput.log
+# Bảng/hình do scripts/7_report.py sinh nhưng báo cáo không dùng
+Report DACNTT/content/tables/v2/tab_v2_hybrid.tex
+Report DACNTT/content/tables/amazon/tab_amz_beyond.tex
+Report DACNTT/media/figures/amazon/
 
 # Python và tệp tạm
 __pycache__/
