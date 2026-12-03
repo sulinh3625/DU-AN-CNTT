@@ -1,4 +1,4 @@
-# Đồ án CNTT — Mô hình khuyến nghị lai NeuMF-F trên dữ liệu H&M
+# Dự án CNTT — Mô hình khuyến nghị lai NeuMF-F trên dữ liệu H&M
 
 **Đề tài:** Xây dựng mô hình khuyến nghị lai kết hợp nhân tử hoá ma trận và mạng lưới thần kinh sâu.
 **Sinh viên:** Lê Minh Lý (52300220), Sử Thị Yến Linh (52300218). **GVHD:** TS. Hồ Thị Linh.
